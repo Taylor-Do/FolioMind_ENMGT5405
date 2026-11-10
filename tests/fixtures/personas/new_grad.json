@@ -1,0 +1,70 @@
+{
+  "id": "new_grad",
+  "request": "I just started my first job. Where should I put my extra savings each month?",
+  "profile": {
+    "name": "Jordan (new grad)",
+    "age": 23,
+    "annual_income": 85000,
+    "monthly_expenses": 3200,
+    "monthly_savings": 1200,
+    "emergency_fund_months": 6,
+    "risk_tolerance": "growth",
+    "max_drawdown_tolerance": 0.30,
+    "investment_horizon_years": 35,
+    "filing_status": "single",
+    "state": "NY",
+    "employer": "Apple",
+    "employer_ticker": "AAPL",
+    "employer_industry": "Technology",
+    "planned_purchases": [
+      { "name": "Apartment security deposit", "amount": 4000, "target_date": "2027-06-01" }
+    ]
+  },
+  "accounts": [
+    {
+      "id": "taxable-1",
+      "name": "Brokerage",
+      "type": "taxable",
+      "institution": "Fidelity",
+      "cash_balance": 2500,
+      "lots": [
+        { "ticker": "VTI", "shares": 12, "cost_basis_per_share": 255.0, "acquired": "2025-08-15" },
+        { "ticker": "AAPL", "shares": 15, "cost_basis_per_share": 190.0, "acquired": "2026-02-01" }
+      ]
+    },
+    {
+      "id": "roth-1",
+      "name": "Roth IRA",
+      "type": "roth_ira",
+      "institution": "Fidelity",
+      "cash_balance": 0,
+      "annual_contribution_room": 4500,
+      "lots": [
+        { "ticker": "QQQ", "shares": 3, "cost_basis_per_share": 470.0, "acquired": "2026-01-10" }
+      ]
+    },
+    {
+      "id": "401k-1",
+      "name": "Employer 401(k)",
+      "type": "traditional_401k",
+      "institution": "Fidelity",
+      "cash_balance": 0,
+      "lots": [
+        { "ticker": "VFIFX", "shares": 60, "cost_basis_per_share": 52.0, "acquired": "2025-09-30" }
+      ]
+    },
+    {
+      "id": "cash-1",
+      "name": "High-yield savings",
+      "type": "cash",
+      "cash_balance": 14000,
+      "lots": []
+    }
+  ],
+  "constraints": [
+    { "id": "ef", "kind": "emergency_fund", "hard": true, "value": 6, "description": "Keep 6 months of expenses in cash" },
+    { "id": "deposit", "kind": "planned_purchase", "hard": true, "value": 4000, "description": "Reserve $4,000 for the June 2027 security deposit" },
+    { "id": "dd", "kind": "max_drawdown", "hard": true, "value": 0.30, "description": "Portfolio should not lose more than 30% in a 2022-style decline" },
+    { "id": "aapl-cap", "kind": "max_position_weight", "hard": false, "value": 0.10, "ticker": "AAPL", "description": "Keep employer stock under 10% (look-through)" }
+  ]
+}

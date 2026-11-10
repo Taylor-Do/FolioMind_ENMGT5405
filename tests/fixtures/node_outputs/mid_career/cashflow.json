@@ -1,0 +1,41 @@
+{
+  "cashflow": {
+    "monthly_surplus": 3000.0,
+    "emergency_fund_target": 36000.0,
+    "emergency_fund_current": 70000.0,
+    "emergency_fund_gap": 0.0,
+    "reserved_for_purchases": 80000.0,
+    "investable_now": 12000.0,
+    "notes": [
+      "Placeholder cash-flow math"
+    ],
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "cashflow",
+      "severity": "info",
+      "title": "Investable now: $12,000",
+      "detail": "Emergency fund gap $0",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "placeholder",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Fake scaffold data",
+          "is_placeholder": true
+        }
+      ]
+    }
+  ]
+}

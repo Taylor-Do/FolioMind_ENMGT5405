@@ -1,0 +1,15 @@
+# Which Claude model each agent uses. Read by app/llm.py -> get_llm("<agent>").
+# Override any entry at runtime with an env var, e.g. FOLIOMIND_MODEL_ADVISOR=claude-opus-5-5
+provider: anthropic
+default:
+  model: claude-sonnet-5-5
+  temperature: 0.0
+  max_tokens: 4096
+agents:
+  advisor:          { model: claude-sonnet-5-5, max_tokens: 8192 }
+  vehicle_scout:    { model: claude-sonnet-5-5 }
+  equity_analyst:   { model: claude-sonnet-5-5, max_tokens: 8192 }
+  risk:             { model: claude-sonnet-5-5 }
+  optimizer:        { model: claude-sonnet-5-5 }
+  verifier:         { model: claude-sonnet-5-5 }
+  sanitizer:        { model: claude-haiku-5-5, max_tokens: 1024 }

@@ -1,0 +1,146 @@
+{
+  "recommendation": {
+    "headline": "Placeholder recommendation",
+    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+    "securities": [
+      {
+        "ticker": "VXUS",
+        "name": "VXUS",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VXUS",
+          "dollars": 10200.0,
+          "weight": 0.0791,
+          "months_of_expenses": 1.7,
+          "stress_loss_dollars": 2076.72,
+          "limiting_factor": "investable_cash",
+          "limiting_constraint_id": null,
+          "explanation": "1.7 months of expenses; could lose about $2,077 in a 2022-style decline (placeholder; portfolio $116,950)"
+        },
+        "rationale": "Placeholder rationale",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      },
+      {
+        "ticker": "MSFT",
+        "name": "MSFT",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "MSFT",
+          "dollars": 1800.0,
+          "weight": 0.1473,
+          "months_of_expenses": 0.3,
+          "stress_loss_dollars": 570.96,
+          "limiting_factor": "investable_cash",
+          "limiting_constraint_id": null,
+          "explanation": "0.3 months of expenses; could lose about $571 in a 2022-style decline (placeholder; portfolio $116,950)"
+        },
+        "rationale": "Placeholder rationale",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [],
+        "has_equity_report": true,
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
+    "target_weights": {
+      "NVDA": 0.1303,
+      "MSFT": 0.1473,
+      "VOO": 0.2513,
+      "QQQ": 0.0989,
+      "BND": 0.1132,
+      "VTI": 0.1799,
+      "VXUS": 0.0791
+    },
+    "expected_return": 0.065,
+    "expected_volatility": 0.15,
+    "stress_loss_dollars": 19904.89,
+    "constraint_statuses": [
+      {
+        "constraint_id": "ef",
+        "met": true,
+        "binding": true,
+        "relaxed": false,
+        "detail": "Keep 6 months of expenses in cash (placeholder check)"
+      },
+      {
+        "constraint_id": "house",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Reserve $80,000 for the Sept 2028 down payment (placeholder check)"
+      },
+      {
+        "constraint_id": "dd",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Portfolio should not lose more than 20% in a 2022-style decline (placeholder check)"
+      },
+      {
+        "constraint_id": "tax",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Realize at most $5,000 in taxes this year (placeholder check)"
+      },
+      {
+        "constraint_id": "turnover",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Trade at most 25% of the portfolio (placeholder check)"
+      }
+    ],
+    "tradeoffs": [
+      "Placeholder trade-off"
+    ],
+    "benchmark_ticker": null,
+    "benchmark_expected_return": null,
+    "benchmark_expected_volatility": null,
+    "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "advisor",
+      "severity": "info",
+      "title": "Recommendation explained (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

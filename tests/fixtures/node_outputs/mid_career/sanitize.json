@@ -1,0 +1,14 @@
+{
+  "sanitized_request": "I have a house down payment coming up in two years and some big tech winners. Should I rebalance?",
+  "activity": [
+    {
+      "agent": "sanitizer",
+      "severity": "info",
+      "title": "Request checked for prompt injection (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

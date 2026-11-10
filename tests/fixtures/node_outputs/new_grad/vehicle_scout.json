@@ -1,0 +1,42 @@
+{
+  "vehicle_shortlist": {
+    "gaps": [
+      "international_equity"
+    ],
+    "candidates": [
+      {
+        "ticker": "VXUS",
+        "name": "Vanguard Total International Stock ETF",
+        "asset_class": "international_equity",
+        "expense_ratio": 0.0005,
+        "fills_gap": "international_equity",
+        "lens": "cost",
+        "rationale": "Placeholder: low-cost broad international exposure",
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "findings": []
+  },
+  "activity": [
+    {
+      "agent": "vehicle_scout",
+      "severity": "info",
+      "title": "Shortlisted 1 instrument(s) (placeholder)",
+      "detail": "",
+      "tickers": [
+        "VXUS"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

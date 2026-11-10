@@ -1,0 +1,14 @@
+{
+  "sanitized_request": "I just started my first job. Where should I put my extra savings each month?",
+  "activity": [
+    {
+      "agent": "sanitizer",
+      "severity": "info",
+      "title": "Request checked for prompt injection (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

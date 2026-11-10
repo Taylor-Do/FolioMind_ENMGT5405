@@ -1,0 +1,81 @@
+{
+  "equity_reports": [
+    {
+      "ticker": "AAPL",
+      "company_name": "AAPL Inc. (placeholder)",
+      "summary": "Placeholder deep dive.",
+      "quality": {
+        "piotroski_f": 6,
+        "altman_z": 4.2,
+        "roic": 0.1763
+      },
+      "valuation": {
+        "current_price": 230.0,
+        "bear_value": 161.0,
+        "base_value": 241.5,
+        "bull_value": 322.0,
+        "reverse_dcf_implied_growth": 0.09,
+        "assumptions": {}
+      },
+      "risk_factors": [
+        {
+          "title": "Competition",
+          "summary": "Placeholder risk factor",
+          "category": "market"
+        }
+      ],
+      "analyst_signals": {
+        "consensus": "buy",
+        "target_price_mean": 253.0,
+        "num_analysts": 30,
+        "insider_net_shares_90d": null
+      },
+      "views": [
+        {
+          "id": "eq-AAPL-1",
+          "kind": "absolute",
+          "long": [
+            "AAPL"
+          ],
+          "short": [],
+          "expected_return": 0.06,
+          "confidence": 0.4,
+          "rationale": "Placeholder view",
+          "source_agent": "equity_analyst",
+          "sources": [
+            {
+              "name": "placeholder",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Fake scaffold data",
+              "is_placeholder": true
+            }
+          ]
+        }
+      ],
+      "findings": [],
+      "sources": [
+        {
+          "name": "placeholder",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Fake scaffold data",
+          "is_placeholder": true
+        }
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "Deep-dived 1 stock(s) (placeholder)",
+      "detail": "",
+      "tickers": [
+        "AAPL"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

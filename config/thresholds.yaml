@@ -1,0 +1,20 @@
+# Numeric limits shared across agents. Decimals: 0.10 = 10%.
+negotiation:
+  max_rounds: 3               # optimizer <-> risk_post loop before we stop and explain
+views:
+  max_abs_expected_return: 0.15   # cap on any single View's expected return
+  max_confidence: 0.8
+position_limits:
+  max_single_stock_weight: 0.10   # look-through, applies unless the user sets a tighter one
+  max_single_fund_weight: 0.60
+  max_sector_weight: 0.35
+  employer_stock_max_weight: 0.05 # job-risk flag triggers above this
+exposure:
+  fund_overlap_warning: 0.50
+risk:
+  stress_scenario: "2022"         # Jan 3 - Oct 12, 2022
+  var_confidence: 0.95
+  lookback_years: 5
+defaults:
+  emergency_fund_months: 6
+  max_turnover: 0.30

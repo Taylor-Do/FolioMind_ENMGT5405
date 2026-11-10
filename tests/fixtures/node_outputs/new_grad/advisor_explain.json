@@ -1,0 +1,137 @@
+{
+  "recommendation": {
+    "headline": "Placeholder recommendation",
+    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+    "securities": [
+      {
+        "ticker": "VXUS",
+        "name": "VXUS",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VXUS",
+          "dollars": 2125.0,
+          "weight": 0.149,
+          "months_of_expenses": 0.66,
+          "stress_loss_dollars": 432.65,
+          "limiting_factor": "investable_cash",
+          "limiting_constraint_id": null,
+          "explanation": "0.7 months of expenses; could lose about $433 in a 2022-style decline (placeholder; portfolio $11,760)"
+        },
+        "rationale": "Placeholder rationale",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      },
+      {
+        "ticker": "AAPL",
+        "name": "AAPL",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "AAPL",
+          "dollars": 375.0,
+          "weight": 0.2682,
+          "months_of_expenses": 0.12,
+          "stress_loss_dollars": 100.95,
+          "limiting_factor": "investable_cash",
+          "limiting_constraint_id": null,
+          "explanation": "0.1 months of expenses; could lose about $101 in a 2022-style decline (placeholder; portfolio $11,760)"
+        },
+        "rationale": "Placeholder rationale",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [],
+        "has_equity_report": true,
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
+    "target_weights": {
+      "VTI": 0.244,
+      "AAPL": 0.2682,
+      "QQQ": 0.1073,
+      "VFIFX": 0.2314,
+      "VXUS": 0.149
+    },
+    "expected_return": 0.065,
+    "expected_volatility": 0.15,
+    "stress_loss_dollars": 1659.34,
+    "constraint_statuses": [
+      {
+        "constraint_id": "ef",
+        "met": true,
+        "binding": true,
+        "relaxed": false,
+        "detail": "Keep 6 months of expenses in cash (placeholder check)"
+      },
+      {
+        "constraint_id": "deposit",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Reserve $4,000 for the June 2027 security deposit (placeholder check)"
+      },
+      {
+        "constraint_id": "dd",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Portfolio should not lose more than 30% in a 2022-style decline (placeholder check)"
+      },
+      {
+        "constraint_id": "aapl-cap",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Keep employer stock under 10% (look-through) (placeholder check)"
+      }
+    ],
+    "tradeoffs": [
+      "Placeholder trade-off"
+    ],
+    "benchmark_ticker": null,
+    "benchmark_expected_return": null,
+    "benchmark_expected_volatility": null,
+    "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "advisor",
+      "severity": "info",
+      "title": "Recommendation explained (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

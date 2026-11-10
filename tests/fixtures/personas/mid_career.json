@@ -1,0 +1,62 @@
+{
+  "id": "mid_career",
+  "request": "I have a house down payment coming up in two years and some big tech winners. Should I rebalance?",
+  "profile": {
+    "name": "Sam (mid-career)",
+    "age": 34,
+    "annual_income": 160000,
+    "monthly_expenses": 6000,
+    "monthly_savings": 3000,
+    "emergency_fund_months": 6,
+    "risk_tolerance": "moderate",
+    "max_drawdown_tolerance": 0.20,
+    "investment_horizon_years": 25,
+    "filing_status": "married_joint",
+    "state": "CA",
+    "employer": "Kaiser Permanente",
+    "employer_industry": "Health Care",
+    "planned_purchases": [
+      { "name": "House down payment", "amount": 80000, "target_date": "2028-09-01" }
+    ]
+  },
+  "accounts": [
+    {
+      "id": "taxable-1",
+      "name": "Brokerage",
+      "type": "taxable",
+      "institution": "Schwab",
+      "cash_balance": 10000,
+      "lots": [
+        { "ticker": "NVDA", "shares": 120, "cost_basis_per_share": 30.0, "acquired": "2022-11-01" },
+        { "ticker": "MSFT", "shares": 40, "cost_basis_per_share": 280.0, "acquired": "2023-03-15" },
+        { "ticker": "VOO", "shares": 60, "cost_basis_per_share": 420.0, "acquired": "2024-05-20" },
+        { "ticker": "QQQ", "shares": 25, "cost_basis_per_share": 440.0, "acquired": "2025-12-01" }
+      ]
+    },
+    {
+      "id": "trad-ira-1",
+      "name": "Rollover IRA",
+      "type": "traditional_ira",
+      "institution": "Schwab",
+      "cash_balance": 2000,
+      "lots": [
+        { "ticker": "BND", "shares": 200, "cost_basis_per_share": 75.0, "acquired": "2021-06-01" },
+        { "ticker": "VTI", "shares": 80, "cost_basis_per_share": 210.0, "acquired": "2021-06-01" }
+      ]
+    },
+    {
+      "id": "cash-1",
+      "name": "Savings",
+      "type": "cash",
+      "cash_balance": 70000,
+      "lots": []
+    }
+  ],
+  "constraints": [
+    { "id": "ef", "kind": "emergency_fund", "hard": true, "value": 6, "description": "Keep 6 months of expenses in cash" },
+    { "id": "house", "kind": "planned_purchase", "hard": true, "value": 80000, "description": "Reserve $80,000 for the Sept 2028 down payment" },
+    { "id": "dd", "kind": "max_drawdown", "hard": true, "value": 0.20, "description": "Portfolio should not lose more than 20% in a 2022-style decline" },
+    { "id": "tax", "kind": "max_tax_cost", "hard": false, "value": 5000, "description": "Realize at most $5,000 in taxes this year" },
+    { "id": "turnover", "kind": "max_turnover", "hard": false, "value": 0.25, "description": "Trade at most 25% of the portfolio" }
+  ]
+}

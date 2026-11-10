@@ -1,0 +1,23 @@
+# Simplified US federal tax tables for estimates only. Year: 2026. Verify before relying on them.
+# Owner of the tax engine (app/engines/tax.py): Anastasia. Update numbers here, not in code.
+year: 2026
+long_term_capital_gains:      # rate applies to taxable income above `over`
+  single:
+    - { over: 0, rate: 0.00 }
+    - { over: 49450, rate: 0.15 }
+    - { over: 545500, rate: 0.20 }
+  married_joint:
+    - { over: 0, rate: 0.00 }
+    - { over: 98900, rate: 0.15 }
+    - { over: 613700, rate: 0.20 }
+  head_of_household:
+    - { over: 0, rate: 0.00 }
+    - { over: 66200, rate: 0.15 }
+    - { over: 579600, rate: 0.20 }
+net_investment_income_tax: { rate: 0.038, threshold_single: 200000, threshold_married_joint: 250000 }
+short_term_gains_taxed_as_ordinary: true
+state_flat_rate_estimates:    # rough top-of-income-band placeholders; TODO(Anastasia) replace
+  NY: 0.0685
+  CA: 0.093
+  TX: 0.0
+  default: 0.05

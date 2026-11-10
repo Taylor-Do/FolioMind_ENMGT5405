@@ -1,0 +1,1 @@
+"""FolioMind application package."""

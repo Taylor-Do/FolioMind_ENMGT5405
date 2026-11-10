@@ -1,0 +1,92 @@
+{
+  "exposure": {
+    "total_value": 116950.0,
+    "holdings_weights": {
+      "NVDA": 0.1437,
+      "MSFT": 0.1471,
+      "VOO": 0.277,
+      "QQQ": 0.109,
+      "BND": 0.1248,
+      "VTI": 0.1984
+    },
+    "top_underlying": [
+      {
+        "ticker": "AAPL",
+        "total_weight": 0.06,
+        "via": {
+          "VOO": 0.02,
+          "QQQ": 0.02,
+          "BND": 0.02
+        }
+      }
+    ],
+    "sector_weights": {
+      "Technology": 0.32,
+      "Financials": 0.12,
+      "Health Care": 0.11,
+      "Other": 0.45
+    },
+    "asset_class_weights": {
+      "us_equity": 0.8,
+      "international_equity": 0.05,
+      "bonds": 0.15
+    },
+    "fund_overlaps": [
+      {
+        "fund_a": "VOO",
+        "fund_b": "QQQ",
+        "overlap": 0.745
+      },
+      {
+        "fund_a": "VOO",
+        "fund_b": "BND",
+        "overlap": 0.6999
+      },
+      {
+        "fund_a": "VOO",
+        "fund_b": "VTI",
+        "overlap": 0.4172
+      },
+      {
+        "fund_a": "QQQ",
+        "fund_b": "BND",
+        "overlap": 0.2684
+      },
+      {
+        "fund_a": "QQQ",
+        "fund_b": "VTI",
+        "overlap": 0.3413
+      },
+      {
+        "fund_a": "BND",
+        "fund_b": "VTI",
+        "overlap": 0.5244
+      }
+    ],
+    "job_risk_flag": null,
+    "exposure_gaps": [
+      "international_equity"
+    ],
+    "findings": [],
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "risk",
+      "severity": "info",
+      "title": "Look-through exposure computed (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

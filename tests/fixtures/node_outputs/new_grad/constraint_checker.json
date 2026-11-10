@@ -1,0 +1,46 @@
+{
+  "constraint_check": {
+    "passed": true,
+    "statuses": [
+      {
+        "constraint_id": "ef",
+        "met": true,
+        "binding": true,
+        "relaxed": false,
+        "detail": "Keep 6 months of expenses in cash (placeholder check)"
+      },
+      {
+        "constraint_id": "deposit",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Reserve $4,000 for the June 2027 security deposit (placeholder check)"
+      },
+      {
+        "constraint_id": "dd",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Portfolio should not lose more than 30% in a 2022-style decline (placeholder check)"
+      },
+      {
+        "constraint_id": "aapl-cap",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Keep employer stock under 10% (look-through) (placeholder check)"
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "constraint_checker",
+      "severity": "info",
+      "title": "4/4 constraints met (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

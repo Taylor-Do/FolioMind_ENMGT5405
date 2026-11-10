@@ -1,0 +1,16 @@
+# Curated investment universe. Owner: Lakshmi (v1 merges Nov 11).
+# Every instrument the Vehicle Scout may recommend must be listed here.
+#
+# Format:
+# asset_classes:
+#   us_equity:
+#     description: Broad US stock market
+#     instruments:
+#       - ticker: VTI
+#         name: Vanguard Total Stock Market ETF
+#         type: etf            # etf | mutual_fund | stock | bond
+#         expense_ratio: 0.0003
+#         notes: ""
+benchmark:
+  ticker: null                 # target-date fund used as the baseline, e.g. a 2065 fund
+asset_classes: {}

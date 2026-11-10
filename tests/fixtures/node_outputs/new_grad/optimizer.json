@@ -1,0 +1,68 @@
+{
+  "proposal": {
+    "round": 2,
+    "objective": "max_sharpe",
+    "trades": [
+      {
+        "account_id": "taxable-1",
+        "ticker": "VXUS",
+        "action": "buy",
+        "dollars": 2125.0,
+        "shares": 32.197,
+        "est_tax_cost": 0.0,
+        "rationale": "Placeholder allocation"
+      },
+      {
+        "account_id": "taxable-1",
+        "ticker": "AAPL",
+        "action": "buy",
+        "dollars": 375.0,
+        "shares": 1.6304,
+        "est_tax_cost": 0.0,
+        "rationale": "Placeholder allocation"
+      }
+    ],
+    "target_weights": {
+      "VTI": 0.244,
+      "AAPL": 0.2682,
+      "QQQ": 0.1073,
+      "VFIFX": 0.2314,
+      "VXUS": 0.149
+    },
+    "expected_return": 0.065,
+    "expected_volatility": 0.15,
+    "turnover": 0.1753,
+    "total_tax_cost": 0.0,
+    "binding_constraints": [
+      "ef"
+    ],
+    "relaxed_constraints": [],
+    "notes": [
+      "Placeholder proposal, round 2"
+    ],
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "negotiation_round": 2,
+  "activity": [
+    {
+      "agent": "optimizer",
+      "severity": "info",
+      "title": "Proposal round 2: 2 trade(s) (placeholder)",
+      "detail": "",
+      "tickers": [
+        "VXUS",
+        "AAPL"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

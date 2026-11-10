@@ -1,0 +1,29 @@
+{
+  "plan": {
+    "goal_summary": "Placeholder plan for Sam (mid-career): I have a house down payment coming up in two years and some big tech winners. Should I rebalance?",
+    "steps": [
+      "Check exposure",
+      "Review risk",
+      "Scout vehicles",
+      "Research stocks",
+      "Optimize",
+      "Explain"
+    ],
+    "tickers_to_research": [
+      "MSFT",
+      "NVDA"
+    ],
+    "questions_for_user": []
+  },
+  "activity": [
+    {
+      "agent": "advisor",
+      "severity": "info",
+      "title": "Plan drafted (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

@@ -26,7 +26,8 @@ pytest
 ## Shared data formats (`app/schemas/`)
 
 These are the contracts between parts. **Do not edit them in a feature PR.** Open a separate small PR
-that changes only `app/schemas/` (plus fixtures if needed) and tag Taylor. CODEOWNERS enforces this.
+that changes only `app/schemas/` (plus fixtures if needed) and tag Taylor. CODEOWNERS adds Taylor as a
+reviewer automatically; wait for Taylor's approval before merging.
 
 If a field you need is missing, open that small PR early. Don't work around it with extra keys
 (models reject unknown fields).

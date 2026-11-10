@@ -1,6 +1,6 @@
 """Shared data formats (the contracts between parts). Import from here: `from app.schemas import View`.
 
-Owner: Taylor Do. Do not edit in a feature PR; open a separate small PR and tag Taylor.
+Owner: Taylor Do. Do not edit in a feature PR; open a separate small PR (see CONTRIBUTING.md).
 """
 
 from app.schemas.agents import (

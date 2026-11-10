@@ -1,6 +1,6 @@
 """Shared building blocks used by every other schema module.
 
-Owner: Taylor Do. Changing anything in app/schemas/ needs its own small PR tagged to Taylor.
+Owner: Taylor Do. Changing anything in app/schemas/ needs its own small PR (see CONTRIBUTING.md).
 """
 
 from __future__ import annotations

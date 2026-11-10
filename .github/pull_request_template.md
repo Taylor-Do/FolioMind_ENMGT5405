@@ -12,7 +12,7 @@
 ## Checklist
 - [ ] Rebased on the latest `main`
 - [ ] `pytest` and `ruff check . && ruff format --check .` pass locally
-- [ ] No changes to `app/schemas/` (schema changes go in their own PR, tagged to Taylor)
+- [ ] No changes to `app/schemas/` (schema changes go in their own small PR)
 - [ ] Node functions keep their names and signatures (`fn(state: FolioState) -> dict`)
 - [ ] New packages are pinned in `requirements.txt`
 - [ ] No API keys, `.env`, or cache files committed

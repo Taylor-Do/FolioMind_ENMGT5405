@@ -17,9 +17,11 @@ pytest
 
 ## Pull requests
 
-- `main` is protected: every change goes through a PR with **one approval** and **passing CI**
-  (pytest + ruff).
-- Ask the person whose part depends on yours to review. They will catch format mismatches.
+- Work on your branch and open a PR into `main`. **No approval is needed**: you can merge your own PR
+  whenever you are ready.
+- CI (pytest + ruff) runs on every PR. Make sure it is green before you merge.
+- Optional: ask the person whose part depends on yours to look it over. They are the most likely to
+  catch format mismatches.
 - Fill in the PR template checklist.
 - Before pushing: `ruff check . && ruff format . && pytest`.
 
@@ -27,7 +29,7 @@ pytest
 
 These are the contracts between parts. **Do not edit them in a feature PR.** Open a separate small PR
 that changes only `app/schemas/` (plus fixtures if needed), and tag the teammates whose parts use the
-models you changed so they can check nothing breaks. Any teammate can approve and merge it.
+models you changed so they know about it. Merge it yourself once CI passes.
 
 If a field you need is missing, open that small PR early. Don't work around it with extra keys
 (models reject unknown fields).

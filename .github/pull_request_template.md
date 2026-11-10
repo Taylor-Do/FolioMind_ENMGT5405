@@ -19,7 +19,7 @@
 - [ ] If I regenerated fixtures: ran `python scripts/regen_node_fixtures.py`
 - [ ] AI tools used and failures fixed are noted in `docs/ai_disclosure.md`
 
-## Reviewer
-<!-- Ask the person whose part depends on yours. They will catch format mismatches. -->
+## Heads-up (optional)
+<!-- No approval needed. @-mention anyone whose part this affects, e.g. the person who consumes your output. -->
 
 ## How to test

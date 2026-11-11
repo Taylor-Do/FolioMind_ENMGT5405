@@ -7,8 +7,8 @@
         "account_id": "taxable-1",
         "ticker": "VXUS",
         "action": "buy",
-        "dollars": 10200.0,
-        "shares": 154.5455,
+        "dollars": 1700.0,
+        "shares": 25.7576,
         "est_tax_cost": 0.0,
         "rationale": "Placeholder allocation"
       },
@@ -16,24 +16,24 @@
         "account_id": "taxable-1",
         "ticker": "MSFT",
         "action": "buy",
-        "dollars": 1800.0,
-        "shares": 4.186,
+        "dollars": 300.0,
+        "shares": 0.6977,
         "est_tax_cost": 0.0,
         "rationale": "Placeholder allocation"
       }
     ],
     "target_weights": {
-      "NVDA": 0.1303,
-      "MSFT": 0.1473,
-      "VOO": 0.2513,
-      "QQQ": 0.0989,
-      "BND": 0.1132,
-      "VTI": 0.1799,
-      "VXUS": 0.0791
+      "NVDA": 0.1412,
+      "MSFT": 0.1471,
+      "VOO": 0.2724,
+      "QQQ": 0.1072,
+      "BND": 0.1227,
+      "VTI": 0.195,
+      "VXUS": 0.0143
     },
     "expected_return": 0.065,
     "expected_volatility": 0.15,
-    "turnover": 0.0931,
+    "turnover": 0.0168,
     "total_tax_cost": 0.0,
     "binding_constraints": [
       "ef"

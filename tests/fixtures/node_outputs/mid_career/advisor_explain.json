@@ -10,13 +10,13 @@
         "account_id": "taxable-1",
         "sizing": {
           "ticker": "VXUS",
-          "dollars": 10200.0,
-          "weight": 0.0791,
-          "months_of_expenses": 1.7,
-          "stress_loss_dollars": 2076.72,
+          "dollars": 1700.0,
+          "weight": 0.0143,
+          "months_of_expenses": 0.28,
+          "stress_loss_dollars": 346.12,
           "limiting_factor": "investable_cash",
           "limiting_constraint_id": null,
-          "explanation": "1.7 months of expenses; could lose about $2,077 in a 2022-style decline (placeholder; portfolio $116,950)"
+          "explanation": "0.3 months of expenses; could lose about $346 in a 2022-style decline (placeholder; portfolio $116,950)"
         },
         "rationale": "Placeholder rationale",
         "risk_summary": "",
@@ -41,13 +41,13 @@
         "account_id": "taxable-1",
         "sizing": {
           "ticker": "MSFT",
-          "dollars": 1800.0,
-          "weight": 0.1473,
-          "months_of_expenses": 0.3,
-          "stress_loss_dollars": 570.96,
+          "dollars": 300.0,
+          "weight": 0.1471,
+          "months_of_expenses": 0.05,
+          "stress_loss_dollars": 95.16,
           "limiting_factor": "investable_cash",
           "limiting_constraint_id": null,
-          "explanation": "0.3 months of expenses; could lose about $571 in a 2022-style decline (placeholder; portfolio $116,950)"
+          "explanation": "0.1 months of expenses; could lose about $95 in a 2022-style decline (placeholder; portfolio $116,950)"
         },
         "rationale": "Placeholder rationale",
         "risk_summary": "",
@@ -67,13 +67,13 @@
       }
     ],
     "target_weights": {
-      "NVDA": 0.1303,
-      "MSFT": 0.1473,
-      "VOO": 0.2513,
-      "QQQ": 0.0989,
-      "BND": 0.1132,
-      "VTI": 0.1799,
-      "VXUS": 0.0791
+      "NVDA": 0.1412,
+      "MSFT": 0.1471,
+      "VOO": 0.2724,
+      "QQQ": 0.1072,
+      "BND": 0.1227,
+      "VTI": 0.195,
+      "VXUS": 0.0143
     },
     "expected_return": 0.065,
     "expected_volatility": 0.15,

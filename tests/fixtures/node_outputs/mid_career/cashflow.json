@@ -1,21 +1,23 @@
 {
   "cashflow": {
-    "monthly_surplus": 3000.0,
+    "monthly_surplus": 1285.71,
     "emergency_fund_target": 36000.0,
-    "emergency_fund_current": 70000.0,
+    "emergency_fund_current": 80000.0,
     "emergency_fund_gap": 0.0,
     "reserved_for_purchases": 80000.0,
-    "investable_now": 12000.0,
+    "investable_now": 2000.0,
     "notes": [
-      "Placeholder cash-flow math"
+      "Emergency fund target: 6 months x $6,000 = $36,000.",
+      "$80,000 for House down payment in 21 months stays in cash equivalents; $36,000 still to save ($1,714/month).",
+      "$2,000 of cash in retirement accounts is investable there, tax-free to trade."
     ],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "cashflow_engine",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
-        "is_placeholder": true
+        "detail": "User profile, planned purchases and account cash balances",
+        "is_placeholder": false
       }
     ]
   },
@@ -23,17 +25,36 @@
     {
       "agent": "cashflow",
       "severity": "info",
-      "title": "Investable now: $12,000",
-      "detail": "Emergency fund gap $0",
+      "title": "Investable now: $2,000",
+      "detail": "Emergency fund target: 6 months x $6,000 = $36,000. $80,000 for House down payment in 21 months stays in cash equivalents; $36,000 still to save ($1,714/month). $2,000 of cash in retirement accounts is investable there, tax-free to trade.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [
         {
-          "name": "placeholder",
+          "name": "cashflow_engine",
           "url": null,
           "retrieved_at": null,
-          "detail": "Fake scaffold data",
-          "is_placeholder": true
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "cashflow",
+      "severity": "warning",
+      "title": "Planned purchases not fully funded",
+      "detail": "Monthly surplus after goals: $1,286",
+      "tickers": [],
+      "constraint_ids": [
+        "house"
+      ],
+      "sources": [
+        {
+          "name": "cashflow_engine",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
         }
       ]
     }

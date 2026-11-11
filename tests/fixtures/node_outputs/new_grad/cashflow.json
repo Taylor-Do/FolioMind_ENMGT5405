@@ -1,21 +1,23 @@
 {
   "cashflow": {
-    "monthly_surplus": 1200.0,
+    "monthly_surplus": 308.33,
     "emergency_fund_target": 19200.0,
-    "emergency_fund_current": 14000.0,
-    "emergency_fund_gap": 5200.0,
+    "emergency_fund_current": 16500.0,
+    "emergency_fund_gap": 2700.0,
     "reserved_for_purchases": 4000.0,
-    "investable_now": 2500.0,
+    "investable_now": 0.0,
     "notes": [
-      "Placeholder cash-flow math"
+      "Emergency fund target: 6 months x $3,200 = $19,200.",
+      "Emergency fund is $2,700 short; fill it before investing more ($225/month over 12 months).",
+      "$4,000 for Apartment security deposit in 6 months stays in cash equivalents; $4,000 still to save ($667/month)."
     ],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "cashflow_engine",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
-        "is_placeholder": true
+        "detail": "User profile, planned purchases and account cash balances",
+        "is_placeholder": false
       }
     ]
   },
@@ -23,17 +25,55 @@
     {
       "agent": "cashflow",
       "severity": "info",
-      "title": "Investable now: $2,500",
-      "detail": "Emergency fund gap $5,200",
+      "title": "Investable now: $0",
+      "detail": "Emergency fund target: 6 months x $3,200 = $19,200. Emergency fund is $2,700 short; fill it before investing more ($225/month over 12 months). $4,000 for Apartment security deposit in 6 months stays in cash equivalents; $4,000 still to save ($667/month).",
       "tickers": [],
       "constraint_ids": [],
       "sources": [
         {
-          "name": "placeholder",
+          "name": "cashflow_engine",
           "url": null,
           "retrieved_at": null,
-          "detail": "Fake scaffold data",
-          "is_placeholder": true
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "cashflow",
+      "severity": "warning",
+      "title": "Emergency fund $2,700 below target",
+      "detail": "Build the reserve before adding risk.",
+      "tickers": [],
+      "constraint_ids": [
+        "ef"
+      ],
+      "sources": [
+        {
+          "name": "cashflow_engine",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "cashflow",
+      "severity": "warning",
+      "title": "Planned purchases not fully funded",
+      "detail": "Monthly surplus after goals: $308",
+      "tickers": [],
+      "constraint_ids": [
+        "deposit"
+      ],
+      "sources": [
+        {
+          "name": "cashflow_engine",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
         }
       ]
     }

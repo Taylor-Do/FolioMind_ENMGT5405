@@ -15,6 +15,9 @@ risk:
   stress_scenario: "2022"         # Jan 3 - Oct 12, 2022
   var_confidence: 0.95
   lookback_years: 5
+cashflow:
+  liquidity_horizon_months: 24     # purchases due sooner stay in cash equivalents
+  emergency_fund_refill_months: 12 # spread an emergency-fund gap over this many months of savings
 defaults:
   emergency_fund_months: 6
   max_turnover: 0.30

@@ -13,8 +13,9 @@ Nishitha Bodipati, Anastasia Patrikiadou, Anjana Solipuram.
 
 ## Status
 
-**Scaffold (Merge #1).** The full graph runs end to end with **placeholder data**. Each part replaces
-its placeholder on its scheduled merge date (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+**Merge #2 data layer implemented locally.** The graph still uses scaffold research nodes;
+the data demo independently exercises the new clients. Vehicle Scout remains scheduled for its
+later merge (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## Quick start
 
@@ -64,10 +65,55 @@ sanitize -> cashflow -> advisor_plan -> approve_plan -> exposure -> risk_pre
 
 ## Data sources
 
-yfinance, SEC EDGAR, Finnhub, FRED, Tavily. All free; all cached, with an offline demo mode.
+yfinance, SEC EDGAR, Finnhub, FRED, Tavily. Clients share caching, retries and offline replay.
+Live access depends on provider credentials and endpoint entitlements.
 
 ## Docs
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): branches, PRs, merge schedule
 - [docs/ai_disclosure.md](docs/ai_disclosure.md): AI tools used and failures fixed
 - [eval/iteration_log.md](eval/iteration_log.md): evaluation iterations
+
+## Merge #2 data demo
+
+After installing `requirements.txt`, run from the repository root with your Python 3.11
+virtual environment active:
+
+```bash
+python -m app.data.demo_mode
+```
+
+No `.env`, API keys, SEC contact User-Agent, or network access is needed for replay. The command
+forces offline mode, removes provider credentials from its process, and blocks connections and
+DNS lookups. It prints JSON for all five clients, derived returns and curated peers without an LLM.
+On this Windows workspace, the verified Python 3.11 command is:
+
+```powershell
+.cache/venv311/Scripts/python -m app.data.demo_mode
+```
+
+Responses in `data/recorded/responses.json` have explicit provenance:
+
+| Provider | Demo responses | Provenance |
+|---|---|---|
+| Yahoo/yfinance | AAPL adjusted prices, AAPL profile, VTI partial holdings | 3 genuine captures |
+| SEC EDGAR | Apple submissions and company facts | 2 genuine captures; HTTP 200 verified |
+| Finnhub | AAPL recommendations, price target, insider transactions | 3 illustrative examples |
+| FRED | DGS10 and CPIAUCSL observations | 2 illustrative examples |
+| Tavily | Apple annual report search | 1 illustrative example |
+
+Genuine captures retain their retrieval timestamps and `is_placeholder: false`. Illustrative
+examples have `is_placeholder: true`, no retrieval timestamp, and an explicit explanatory note.
+Derived returns inherit the price source; peers come from `config/universe.yaml`. The mixed
+cassette demonstrates interfaces; illustrative values are not verified investment research.
+Offline coverage is limited to the exact recorded arguments, not the full investment universe.
+
+**Remaining Merge #2 requirement:** capture and validate genuine Finnhub, FRED and Tavily responses
+when `FINNHUB_API_KEY`, `FRED_API_KEY` and `TAVILY_API_KEY` become available. Put credentials only
+in the ignored local `.env` or process environment. Then run `python -m app.data.record_demo`
+to capture accessible responses; unavailable entries retain their existing provenance.
+Replay remains usable without these keys.
+
+See [data interfaces](docs/data_interfaces.md) for Max/Nishitha integration examples, caching,
+retries, limitations and capture instructions, and [Taylor's handoff](docs/merge2_handoff.md)
+for the local review status.

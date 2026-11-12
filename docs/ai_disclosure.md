@@ -12,6 +12,13 @@ code, text or design, and whenever you fix a failure it caused.
 | Date | Person | Tool | What it was used for | Problem / failure | How it was fixed |
 |---|---|---|---|---|---|
 | 2026-11-09 | Taylor | Claude Code | Generated the initial scaffold (folder structure, schemas, placeholder graph, CI, docs) | | Reviewed and tested by Taylor |
+| 2026-11-11 | Lakshmi Anupama Tamarapalli | OpenAI Codex | Implemented Merge #2 data clients, cache/retries, offline examples, universe, peers, tests and documentation | Initial pytest temporary directory was inaccessible in the Windows sandbox; no provider credentials for genuine captures | Used a workspace-local pytest base temp; labeled all illustrative examples as placeholders and documented the live capture command; tested mocked providers and network-blocked replay |
+
+| 2026-11-11 | Lakshmi Anupama Tamarapalli | OpenAI Codex | Python 3.11 CI verification and genuine Yahoo capture | Other providers lack local credentials/contact User-Agent | Kept unavailable examples labeled; capture output suppresses provider errors and secrets; replay checked with sockets blocked |
+
+| 2026-11-11 | Lakshmi Anupama Tamarapalli | OpenAI Codex | Diagnosed SEC recorder configuration and added sanitized error reporting plus SEC-only capture | User-Agent loaded correctly but retained an example-domain contact, so both calls were rejected before HTTP | Preserved contact validation and exposed only allowlisted diagnostics; after local contact correction both SEC endpoints returned HTTP 200 and were captured; verified offline replay and regression tests |
+
+| 2026-11-11 | Lakshmi Anupama Tamarapalli | OpenAI Codex | Final local review against CONTRIBUTING and Merge #2 scope; clarified README provenance and wrote Taylor handoff | Genuine recordings remain unavailable for three providers without keys | Explicitly documented the six illustrative responses and outstanding live verification; reran Python 3.11 checks and blocked-network demo |
 
 ## Runtime AI (inside FolioMind)
 

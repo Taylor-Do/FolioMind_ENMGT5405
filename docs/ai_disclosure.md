@@ -20,6 +20,8 @@ code, text or design, and whenever you fix a failure it caused.
 
 | 2026-11-11 | Lakshmi Anupama Tamarapalli | OpenAI Codex | Final local review against CONTRIBUTING and Merge #2 scope; clarified README provenance and wrote Taylor handoff | Genuine recordings remain unavailable for three providers without keys | Explicitly documented the six illustrative responses and outstanding live verification; reran Python 3.11 checks and blocked-network demo |
 
+| 2026-11-12 | Max Charles | Claude (Cowork) | Merge #3: drafted risk_metrics.py, exposure.py, suitability.py and their unit tests (hand-computed expectations) from the design spec; reviewed teammates' interfaces | Package index blocked in the AI sandbox, so the pinned environment could not be installed there; spec (7%) and config (10%) disagreed on the concentration threshold | Ran the new tests with a minimal pytest stand-in on Python 3.13, then reran the full suite and ruff locally on Python 3.11 before the PR; added a 7% warning key to config and kept 10% as the cap |
+
 ## Runtime AI (inside FolioMind)
 
 <!-- Which agents call an LLM, which model (config/models.yaml), and what guardrails check them

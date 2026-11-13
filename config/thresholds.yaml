@@ -11,10 +11,13 @@ position_limits:
   employer_stock_max_weight: 0.05 # job-risk flag triggers above this
 exposure:
   fund_overlap_warning: 0.50
+  single_name_warning: 0.07       # look-through warning (design spec); max_single_stock_weight above is the cap
 risk:
   stress_scenario: "2022"         # Jan 3 - Oct 12, 2022
   var_confidence: 0.95
   lookback_years: 5
+  risk_free_rate: 0.0             # fallback annual rate for Sharpe/Sortino when none is passed; labeled as assumed
+  correlation_shift_warning: 0.30 # flag pairs whose correlation rose this much in the stress window
 cashflow:
   liquidity_horizon_months: 24     # purchases due sooner stay in cash equivalents
   emergency_fund_refill_months: 12 # spread an emergency-fund gap over this many months of savings

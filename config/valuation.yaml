@@ -1,0 +1,11 @@
+# DCF settings for app/tools/valuation.py (owner: Nishitha). Decimals: 0.05 = 5%.
+# View caps are NOT here: they come from thresholds.yaml `views`, shared with every agent.
+equity_risk_premium: 0.05       # CAPM: discount rate = risk-free + beta x ERP
+default_risk_free: 0.04         # used only when FRED DGS10 is unavailable; labeled as assumed
+terminal_growth: {bear: 0.02, base: 0.025, bull: 0.03}
+assumption_tolerance: 0.03      # proposed growth/margin may exceed the historical range by this much
+max_growth: 0.40
+max_terminal_growth: 0.04
+discount_rate_bounds: [0.05, 0.16]
+history_years: 10
+view_horizon_years: 3           # rule-based view: base-case gap closes over this many years

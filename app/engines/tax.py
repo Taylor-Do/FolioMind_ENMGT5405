@@ -8,17 +8,16 @@ What it does, all in plain code:
    rate, long-term gains the LTCG rate; both add the 3.8% NIIT above its threshold and a flat state rate.
    Tables live in config/tax_rates.yaml.
 2. Holding period. A lot is long-term once it has been held more than one year.
-3. Selling. Only taxable accounts owe tax. Within a position, lots are sold cheapest-tax-per-dollar first
-   (losses, then low-gain long-term lots, ...). With equal rates this is the same as highest-cost-first.
+3. Selling. Only taxable accounts owe tax. Within a position, lots are sold highest-cost first (spec §3.5.4),
+   oldest first on ties.
    Short- and long-term results are netted against each other the way Schedule D does it.
-4. Sell cost theta. Tax per dollar sold, for the optimizer. `sell_cost_curve` returns the per-lot steps in
-   increasing order, so the cost of selling is convex and piecewise linear; `sell_cost_per_dollar` is the
-   average over the whole position.
+4. Sell cost theta. Estimated tax per dollar if the whole position were sold, using the same lot order;
+   zero in tax-advantaged accounts. Feeds the optimizer's turnover-tax term.
 5. Warnings. Short-term lots with a gain that turn long-term soon ("wait N days to save $X"), and
    tax-loss harvesting candidates with a similar-but-not-identical replacement and a wash-sale check.
 
 Not modeled: AMT, the $3,000 loss deduction and carryforwards, state-specific rules beyond one rate,
-qualified-dividend timing, specific-lot elections other than the ordering above.
+qualified-dividend timing, specific-lot elections other than highest-cost-first.
 """
 
 from __future__ import annotations
@@ -187,18 +186,14 @@ def gains_tax(short_term: float, long_term: float, rates: TaxRates) -> float:
     return st * rates.short_term + lt * rates.long_term
 
 
-def _tax_per_dollar(g: LotGain, rates: TaxRates) -> float:
-    return (g.price - g.lot.cost_basis_per_share) / g.price * rates.rate(g.long_term) if g.price > 0 else 0.0
-
-
-def _ordered_lots(account: Account, ticker: str, price: float, rates: TaxRates, as_of: date) -> list[LotGain]:
+def _ordered_lots(account: Account, ticker: str, price: float, as_of: date) -> list[LotGain]:
     gains = [
         LotGain(account_id=account.id, lot=lot, price=price, long_term=is_long_term(lot, as_of))
         for lot in account.lots
         if lot.ticker == ticker
     ]
-    # Cheapest tax per dollar first; ties broken by highest cost, then oldest.
-    return sorted(gains, key=lambda g: (_tax_per_dollar(g, rates), -g.lot.cost_basis_per_share, g.lot.acquired))
+    # Highest cost first (design spec §3.5.4); oldest first on ties.
+    return sorted(gains, key=lambda g: (-g.lot.cost_basis_per_share, g.lot.acquired))
 
 
 @dataclass
@@ -227,7 +222,7 @@ def plan_sale(account: Account, ticker: str, dollars: float, price: float, rates
     """Which lots to sell to raise `dollars` of `ticker`, and the estimated tax. Raises if not enough is held."""
     if dollars < 0 or price <= 0:
         raise ValueError("dollars must be >= 0 and price > 0")
-    ordered = _ordered_lots(account, ticker, price, rates, as_of)
+    ordered = _ordered_lots(account, ticker, price, as_of)
     held = sum(g.value for g in ordered)
     if dollars > held * (1 + 1e-9) + 1e-6:
         raise ValueError(f"Cannot sell ${dollars:,.2f} of {ticker} in {account.id}: only ${held:,.2f} held")
@@ -250,21 +245,6 @@ def plan_sale(account: Account, ticker: str, dollars: float, price: float, rates
     if plan.taxable:
         plan.est_tax = round(gains_tax(plan.short_term_gain, plan.long_term_gain, rates), 2)
     return plan
-
-
-@dataclass(frozen=True)
-class CostSegment:
-    dollars: float  # proceeds available at this rate
-    tax_per_dollar: float  # negative for a loss (selling it saves tax, if gains exist to offset)
-
-
-def sell_cost_curve(account: Account, ticker: str, price: float, rates: TaxRates, as_of: date) -> list[CostSegment]:
-    """Tax-per-dollar steps for selling `ticker`, in increasing order (convex). Zero rate in tax-advantaged accounts."""
-    ordered = _ordered_lots(account, ticker, price, rates, as_of)
-    if not is_taxable(account):
-        total = sum(g.value for g in ordered)
-        return [CostSegment(dollars=total, tax_per_dollar=0.0)] if total > 0 else []
-    return [CostSegment(dollars=g.value, tax_per_dollar=_tax_per_dollar(g, rates)) for g in ordered]
 
 
 def sell_cost_per_dollar(account: Account, ticker: str, price: float, rates: TaxRates, as_of: date) -> float:

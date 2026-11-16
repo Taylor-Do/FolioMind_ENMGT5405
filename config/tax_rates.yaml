@@ -1,4 +1,7 @@
-# Simplified US federal tax tables for estimates only. Year: 2026. Verify before relying on them.
+# Simplified US federal tax tables for estimates only. Year: 2026.
+# Source: IRS Rev. Proc. 2025-32 (https://www.irs.gov/pub/irs-drop/rp-25-32.pdf): ordinary brackets §4.01
+# tables 1-3, LTCG thresholds §4.03, standard deduction §4.14. Checked against the document on 2026-11-15.
+# NIIT (3.8%, $200k/$250k) is statutory (IRC §1411), not inflation-adjusted. State rates are rough placeholders.
 # Owner of the tax engine (app/engines/tax.py): Anastasia. Update numbers here, not in code.
 year: 2026
 standard_deduction:           # taxable income ~= annual_income - standard deduction (no itemizing modeled)

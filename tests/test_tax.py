@@ -17,7 +17,6 @@ from app.engines.tax import (
     net_gains,
     plan_sale,
     recent_purchases,
-    sell_cost_curve,
     sell_cost_per_dollar,
     similar_tickers,
     tax_rates,
@@ -130,15 +129,21 @@ def test_cannot_sell_more_than_held():
         plan_sale(account(), "AAPL", 6001, PRICE, RATES, AS_OF)
 
 
-def test_sell_cost_theta_and_curve():
+def test_sell_cost_theta():
     # Whole position: ST -300, LT +1000 -> 700 * 21.85% = 152.95 over $6,000.
     assert sell_cost_per_dollar(account(), "AAPL", PRICE, RATES, AS_OF) == pytest.approx(152.95 / 6000)
     assert sell_cost_per_dollar(account(AccountType.ROTH_IRA), "AAPL", PRICE, RATES, AS_OF) == 0
-    curve = sell_cost_curve(account(), "AAPL", PRICE, RATES, AS_OF)
-    assert [c.dollars for c in curve] == [2000, 2000, 2000]
-    assert [c.tax_per_dollar for c in curve] == pytest.approx([-0.072125, 0.02885, 0.10925])
-    rates = [c.tax_per_dollar for c in curve]
-    assert rates == sorted(rates)  # convex
+
+
+def test_sale_order_is_highest_cost_first_even_when_another_lot_is_cheaper_in_tax():
+    # Low income: ST 12%, LT 0%. Selling the LT lot would cost $0, but the spec says highest cost first,
+    # so the $190 short-term lot goes: 10 sh x $10 gain x 12% = $12.00.
+    low = tax_rates(profile(annual_income=40000, state="TX"))
+    lt_lot = TaxLot(ticker="AAPL", shares=10, cost_basis_per_share=150, acquired=date(2024, 1, 1))
+    st_lot = TaxLot(ticker="AAPL", shares=10, cost_basis_per_share=190, acquired=date(2026, 6, 1))
+    plan = plan_sale(account(lots=[lt_lot, st_lot]), "AAPL", 2000, PRICE, low, AS_OF)
+    assert [s.lot for s in plan.lots] == [st_lot]
+    assert plan.est_tax == pytest.approx(12.00)
 
 
 def test_unrealized_gains_by_account():

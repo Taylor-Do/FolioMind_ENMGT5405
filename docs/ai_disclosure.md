@@ -28,6 +28,8 @@ code, text or design, and whenever you fix a failure it caused.
 
 | 2026-11-15 | Anastasia Patrikiadou | Claude (Claude Code) | Drafted app/engines/tax.py (rates from config, short/long-term holding period, highest-cost-first lot selection with Schedule D netting, per-dollar sell cost theta, "wait N days" warnings, tax-loss harvesting with wash-sale check) and tests with hand-computed values; added 2026 ordinary brackets and standard deductions to config/tax_rates.yaml | First draft sold lots lowest-tax-per-dollar first instead of the spec's highest-cost-first; the AI-supplied 2026 bracket figures came from model knowledge, not a cited source | Switched back to highest-cost-first as the spec (and teammates) expect, with a test where the two orders differ; checked all 30 bracket, deduction and LTCG figures against IRS Rev. Proc. 2025-32 (all matched) and cited it in the config |
 
+| 2026-11-15 | Anastasia Patrikiadou | Claude (Claude Code) | Drafted app/tools/black_litterman.py (Ledoit-Wolf covariance, market-implied prior, Views to P/Q, Idzorek confidences via PyPortfolioOpt, posterior) and tests against the closed-form formula; pinned pyportfolioopt and scikit-learn | A hand-computed test expectation was wrong (w.Pi summed incorrectly); spec caps views at 5%/0.6 but shared config says 15%/0.8 | Recomputed by hand and confirmed the code was right; kept config caps by my decision (to raise with the team); checked that the closed form and the Idzorek "confidence = fraction of the way" property hold exactly in tests |
+
 ## Runtime AI (inside FolioMind)
 
 <!-- Which agents call an LLM, which model (config/models.yaml), and what guardrails check them

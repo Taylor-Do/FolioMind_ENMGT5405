@@ -30,6 +30,8 @@ code, text or design, and whenever you fix a failure it caused.
 
 | 2026-11-15 | Anastasia Patrikiadou | Claude (Claude Code) | Drafted app/tools/black_litterman.py (Ledoit-Wolf covariance, market-implied prior, Views to P/Q, Idzorek confidences via PyPortfolioOpt, posterior) and tests against the closed-form formula; pinned pyportfolioopt and scikit-learn | A hand-computed test expectation was wrong (w.Pi summed incorrectly); spec caps views at 5%/0.6 but shared config says 15%/0.8 | Recomputed by hand and confirmed the code was right; kept config caps by my decision (to raise with the team); checked that the closed form and the Idzorek "confidence = fraction of the way" property hold exactly in tests |
 
+| 2026-11-15 | Anastasia Patrikiadou | Claude (Claude Code) | Drafted app/tools/optimize.py (cvxpy mean-variance from current holdings with per-account positions, turnover and tax costs, position/exclusion/liquidity/asset-class/income/CVaR/look-through/turnover/tax-budget constraints, soft-constraint slack, satisfied/binding/relaxed labels, minimal conflicting set when infeasible, minimum-trade rounding) and tests against hand-derived optima | A test caught a floating-point bug in historical CVaR: (1 - 0.95) * 100 rounds up to 6 tail scenarios instead of 5 | Rounded before taking the ceiling; the CVaR test (5 of 100 scenarios) now matches the hand value exactly |
+
 ## Runtime AI (inside FolioMind)
 
 <!-- Which agents call an LLM, which model (config/models.yaml), and what guardrails check them

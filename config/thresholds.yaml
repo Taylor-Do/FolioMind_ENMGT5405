@@ -21,6 +21,9 @@ risk:
 cashflow:
   liquidity_horizon_months: 24     # purchases due sooner stay in cash equivalents
   emergency_fund_refill_months: 12 # spread an emergency-fund gap over this many months of savings
+black_litterman:
+  risk_aversion: 2.5               # delta in Pi = delta * Sigma * w_mkt when no market index is supplied
+  tau: 0.05                        # uncertainty scaling of the prior covariance
 tax:
   harvest_min_loss: 500            # flag taxable positions with at least this unrealized loss (USD)
   long_term_wait_days: 60          # warn when a short-term lot turns long-term within this many days

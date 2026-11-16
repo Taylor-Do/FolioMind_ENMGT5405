@@ -1,6 +1,35 @@
 # Simplified US federal tax tables for estimates only. Year: 2026. Verify before relying on them.
 # Owner of the tax engine (app/engines/tax.py): Anastasia. Update numbers here, not in code.
 year: 2026
+standard_deduction:           # taxable income ~= annual_income - standard deduction (no itemizing modeled)
+  single: 16100
+  married_joint: 32200
+  head_of_household: 24150
+ordinary_income:              # marginal rate applies to taxable income above `over`; short-term gains use these
+  single:
+    - { over: 0, rate: 0.10 }
+    - { over: 12400, rate: 0.12 }
+    - { over: 50400, rate: 0.22 }
+    - { over: 105700, rate: 0.24 }
+    - { over: 201775, rate: 0.32 }
+    - { over: 256225, rate: 0.35 }
+    - { over: 640600, rate: 0.37 }
+  married_joint:
+    - { over: 0, rate: 0.10 }
+    - { over: 24800, rate: 0.12 }
+    - { over: 100800, rate: 0.22 }
+    - { over: 211400, rate: 0.24 }
+    - { over: 403550, rate: 0.32 }
+    - { over: 512450, rate: 0.35 }
+    - { over: 768700, rate: 0.37 }
+  head_of_household:
+    - { over: 0, rate: 0.10 }
+    - { over: 17700, rate: 0.12 }
+    - { over: 67450, rate: 0.22 }
+    - { over: 105700, rate: 0.24 }
+    - { over: 201750, rate: 0.32 }
+    - { over: 256200, rate: 0.35 }
+    - { over: 640600, rate: 0.37 }
 long_term_capital_gains:      # rate applies to taxable income above `over`
   single:
     - { over: 0, rate: 0.00 }

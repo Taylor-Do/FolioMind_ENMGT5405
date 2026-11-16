@@ -32,6 +32,8 @@ code, text or design, and whenever you fix a failure it caused.
 
 | 2026-11-15 | Anastasia Patrikiadou | Claude (Claude Code) | Drafted app/tools/optimize.py (cvxpy mean-variance from current holdings with per-account positions, turnover and tax costs, position/exclusion/liquidity/asset-class/income/CVaR/look-through/turnover/tax-budget constraints, soft-constraint slack, satisfied/binding/relaxed labels, minimal conflicting set when infeasible, minimum-trade rounding) and tests against hand-derived optima | A test caught a floating-point bug in historical CVaR: (1 - 0.95) * 100 rounds up to 6 tail scenarios instead of 5 | Rounded before taking the ceiling; the CVaR test (5 of 100 scenarios) now matches the hand value exactly |
 
+| 2026-11-15 | Anastasia Patrikiadou | Claude (Claude Code) | Drafted app/report/sizing.py (spec §4.3: recommended amount, near-optimal range within 1% of the optimum, sizing waterfall with each limit re-solved alone, risk budget by bisection, months of expenses, stress loss, risk contribution, size by confidence via Black-Litterman, staging plan, mapping to the PositionSizing schema) and tests with hand-derived caps | The PositionSizing schema has no fields for the range, waterfall or size-by-confidence the spec asks for; the spec gives no number for the risk budget | Kept the full result in a SizingDetail dataclass and mapped the shared fields onto the schema (schema change to be proposed to Taylor separately); set the risk budget to 25% in config as a placeholder for the team to confirm |
+
 ## Runtime AI (inside FolioMind)
 
 <!-- Which agents call an LLM, which model (config/models.yaml), and what guardrails check them

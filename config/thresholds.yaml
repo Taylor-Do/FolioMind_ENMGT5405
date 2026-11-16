@@ -24,6 +24,10 @@ cashflow:
 black_litterman:
   risk_aversion: 2.5               # delta in Pi = delta * Sigma * w_mkt when no market index is supplied
   tau: 0.05                        # uncertainty scaling of the prior covariance
+sizing:
+  near_optimal_epsilon: 0.01       # sizes whose objective is within 1% of the optimum count as near-optimal
+  max_risk_contribution: 0.25      # risk budget: one position's share of portfolio risk (team placeholder)
+  staging_months: 3                # longest plan offered for buying from the monthly surplus
 tax:
   harvest_min_loss: 500            # flag taxable positions with at least this unrealized loss (USD)
   long_term_wait_days: 60          # warn when a short-term lot turns long-term within this many days

@@ -29,6 +29,31 @@ class LimitingFactor(StrEnum):
     OPTIMIZER = "optimizer"  # unconstrained optimum; nothing bound
 
 
+class SizingLimit(FolioModel):
+    """One row of the sizing waterfall (spec §4.3.2): the largest position this limit allows on its own."""
+
+    name: str = Field(description="e.g. 'Investable cash', 'Look-through company cap (7%)', 'Risk budget'.")
+    cap_dollars: float = Field(ge=0, description="Position value this limit allows, other positions fixed.")
+    factor: LimitingFactor
+    constraint_id: str | None = None
+    binding: bool = Field(default=False, description="True for the limit that sets the recommended size.")
+
+
+class StagingStep(FolioModel):
+    """One month of an optional plan to buy from the monthly surplus (spec §4.3.5)."""
+
+    month: int = Field(ge=1)
+    dollars: float = Field(gt=0)
+
+
+class FundingSource(FolioModel):
+    """Where the money for a buy comes from (spec §4.3.5)."""
+
+    source: str = Field(description="'cash', 'surplus', or 'sell:<TICKER>' (e.g. 'sell:QQQ').")
+    account_id: str | None = None
+    dollars: float = Field(gt=0)
+
+
 class PositionSizing(FolioModel):
     ticker: str
     dollars: float = Field(ge=0)
@@ -40,6 +65,24 @@ class PositionSizing(FolioModel):
     explanation: str = Field(
         description="e.g. '1.4 months of expenses; could lose about $1,600 in a 2022-style decline'."
     )
+    # Full sizing panel (spec §4.3, §4.6). All optional so producers can fill them as they become available.
+    current_dollars: float = Field(default=0, ge=0, description="Value already held before the trade.")
+    trade_dollars: float | None = Field(default=None, description="dollars - current_dollars (negative = sell).")
+    pct_of_investable: float | None = Field(default=None, ge=0, description="Trade / investable cash, decimal.")
+    near_optimal_range: tuple[float, float] | None = Field(
+        default=None, description="(low, high) position value within 1% of the optimizer's best objective."
+    )
+    max_allowed_dollars: float | None = Field(default=None, ge=0, description="Tightest cap in `waterfall`.")
+    waterfall: list[SizingLimit] = Field(default_factory=list, description="Each limit alone, loosest first.")
+    risk_contribution: float | None = Field(
+        default=None, ge=0, le=1, description="Share of portfolio risk, w_i (Sigma w)_i / w' Sigma w."
+    )
+    size_by_confidence: dict[str, float] = Field(
+        default_factory=dict, description="Position value with views at 'none', 'current', 'high' confidence."
+    )
+    funding: list[FundingSource] = Field(default_factory=list)
+    staging_plan: list[StagingStep] = Field(default_factory=list)
+    sources: list[Source] = Field(default_factory=list)
 
 
 class RecommendationAction(StrEnum):

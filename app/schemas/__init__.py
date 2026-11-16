@@ -31,11 +31,14 @@ from app.schemas.recommendation import (
     ApprovalRecord,
     ConstraintCheckReport,
     ConstraintStatus,
+    FundingSource,
     LimitingFactor,
     PortfolioRecommendation,
     PositionSizing,
     RecommendationAction,
     SecurityRecommendation,
+    SizingLimit,
+    StagingStep,
     VerificationCheck,
     VerificationReport,
 )
@@ -54,7 +57,6 @@ from app.schemas.user import (
 )
 
 __all__ = [
-    "PLACEHOLDER_SOURCE",
     "Account",
     "AccountType",
     "AdvisorPlan",
@@ -75,7 +77,9 @@ __all__ = [
     "FolioModel",
     "FolioState",
     "FundOverlap",
+    "FundingSource",
     "LimitingFactor",
+    "PLACEHOLDER_SOURCE",
     "Persona",
     "PlannedPurchase",
     "PortfolioRecommendation",
@@ -88,7 +92,9 @@ __all__ = [
     "RiskTolerance",
     "SecurityRecommendation",
     "Severity",
+    "SizingLimit",
     "Source",
+    "StagingStep",
     "StressTestResult",
     "SuitabilityResult",
     "TaxLot",

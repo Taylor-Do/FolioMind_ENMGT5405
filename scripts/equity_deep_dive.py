@@ -2,6 +2,9 @@
 
 Usage:  python scripts/equity_deep_dive.py AAPL            # summary
         python scripts/equity_deep_dive.py AAPL --json     # full evidence bundle
+        python scripts/equity_deep_dive.py AAPL --agent    # the Equity Analyst's EquityReport
+                                                           # (uses Claude when FOLIOMIND_PLACEHOLDER=0 and
+                                                           # ANTHROPIC_API_KEY is set; templates otherwise)
 Live data: set FOLIOMIND_OFFLINE=0 and the keys in .env.
 """
 
@@ -14,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.agents.research_equity import collect_evidence  # noqa: E402
+from app.agents.research_equity import analyze, collect_evidence  # noqa: E402
 
 
 def pct(value):
@@ -25,7 +28,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ticker")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--agent", action="store_true", help="run the Equity Analyst and print its report")
     args = parser.parse_args()
+    if args.agent:
+        report, finding = analyze(args.ticker)
+        print(finding.title, "|", finding.detail)
+        print(json.dumps(report.model_dump(mode="json"), indent=2))
+        return
     e = collect_evidence(args.ticker)
     if args.json:
         print(json.dumps(e, indent=2, allow_nan=False))

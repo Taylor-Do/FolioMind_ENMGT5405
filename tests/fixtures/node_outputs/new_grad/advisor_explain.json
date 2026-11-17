@@ -2,21 +2,112 @@
   "recommendation": {
     "headline": "Placeholder recommendation",
     "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
-    "securities": [],
+    "securities": [
+      {
+        "ticker": "VXUS",
+        "name": "VXUS",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VXUS",
+          "dollars": 5928.45,
+          "weight": 0.50412,
+          "months_of_expenses": 1.85,
+          "stress_loss_dollars": 1207.03,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "1.9 months of expenses; could lose about $1,207 in a 2022-style decline; 50% of dollars but 54% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 5928.45,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            4762.62,
+            7056.47
+          ],
+          "max_allowed_dollars": 1825.71,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 5928.45,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 1825.71,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.5374,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 3450.0
+            },
+            {
+              "source": "sell:QQQ",
+              "account_id": "roth-1",
+              "dollars": 1530.0
+            },
+            {
+              "source": "sell:VFIFX",
+              "account_id": "401k-1",
+              "dollars": 948.45
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Placeholder rationale",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
     "target_weights": {
+      "VFIFX": 0.2,
       "VTI": 0.2959,
-      "AAPL": 0.2934,
-      "QQQ": 0.1301,
-      "VFIFX": 0.2806
+      "VXUS": 0.5041
     },
-    "expected_return": 0.065,
-    "expected_volatility": 0.15,
+    "expected_return": 0.047237,
+    "expected_volatility": 0.155257,
     "stress_loss_dollars": 1659.34,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
-        "binding": true,
+        "binding": false,
         "relaxed": false,
         "detail": "Keep 6 months of expenses in cash (placeholder check)"
       },
@@ -40,6 +131,13 @@
         "binding": false,
         "relaxed": false,
         "detail": "Keep employer stock under 10% (look-through) (placeholder check)"
+      },
+      {
+        "constraint_id": "veto-r1-1",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
       }
     ],
     "tradeoffs": [

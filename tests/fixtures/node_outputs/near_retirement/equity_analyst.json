@@ -1,0 +1,14 @@
+{
+  "equity_reports": [],
+  "activity": [
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "No individual stocks to research",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

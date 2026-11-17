@@ -14,7 +14,7 @@ def test_incomplete_state_has_no_cards():
 def test_card_evidence_and_account_rows():
     state = FolioState.from_persona(load_persona("new_grad"))
     for node in ("advisor_explain", "risk_post", "exposure", "equity_analyst"):
-        update = json.loads((NODE_OUTPUTS_DIR / "mid_career" / f"{node}.json").read_text())
+        update = json.loads((NODE_OUTPUTS_DIR / "new_grad" / f"{node}.json").read_text())
         state = FolioState.model_validate(
             {**state.model_dump(), **{k: v for k, v in update.items() if k != "activity"}}
         )

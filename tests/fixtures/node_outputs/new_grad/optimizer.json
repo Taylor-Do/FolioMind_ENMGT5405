@@ -1,32 +1,166 @@
 {
   "proposal": {
     "round": 2,
-    "objective": "max_sharpe",
-    "trades": [],
-    "target_weights": {
-      "VTI": 0.2959,
-      "AAPL": 0.2934,
-      "QQQ": 0.1301,
-      "VFIFX": 0.2806
-    },
-    "expected_return": 0.065,
-    "expected_volatility": 0.15,
-    "turnover": 0.0,
-    "total_tax_cost": 0.0,
-    "binding_constraints": [
-      "ef"
+    "objective": "mean_variance",
+    "trades": [
+      {
+        "account_id": "taxable-1",
+        "ticker": "AAPL",
+        "action": "sell",
+        "dollars": 3450.0,
+        "shares": 15.0,
+        "est_tax_cost": 173.1,
+        "rationale": "Trim AAPL to 0.0% of the portfolio (taxable-1); estimated tax $173."
+      },
+      {
+        "account_id": "taxable-1",
+        "ticker": "VXUS",
+        "action": "buy",
+        "dollars": 3450.0,
+        "shares": 52.2727,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy to bring VXUS to 50.4% of the portfolio (taxable-1)."
+      },
+      {
+        "account_id": "roth-1",
+        "ticker": "QQQ",
+        "action": "sell",
+        "dollars": 1530.0,
+        "shares": 3.0,
+        "est_tax_cost": 0.0,
+        "rationale": "Trim QQQ to 0.0% of the portfolio (roth-1); no tax in this account."
+      },
+      {
+        "account_id": "roth-1",
+        "ticker": "VXUS",
+        "action": "buy",
+        "dollars": 1530.0,
+        "shares": 23.1818,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy to bring VXUS to 50.4% of the portfolio (roth-1)."
+      },
+      {
+        "account_id": "401k-1",
+        "ticker": "VFIFX",
+        "action": "sell",
+        "dollars": 948.45,
+        "shares": 17.2445,
+        "est_tax_cost": 0.0,
+        "rationale": "Trim VFIFX to 20.0% of the portfolio (401k-1); no tax in this account."
+      },
+      {
+        "account_id": "401k-1",
+        "ticker": "VXUS",
+        "action": "buy",
+        "dollars": 948.45,
+        "shares": 14.3705,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy to bring VXUS to 50.4% of the portfolio (401k-1)."
+      }
     ],
+    "target_weights": {
+      "VFIFX": 0.2,
+      "VTI": 0.2959,
+      "VXUS": 0.5041
+    },
+    "expected_return": 0.047237,
+    "expected_volatility": 0.155257,
+    "turnover": 1.00824,
+    "total_tax_cost": 173.1,
+    "binding_constraints": [],
     "relaxed_constraints": [],
     "notes": [
-      "Placeholder proposal, round 2"
+      "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
+      "Expected return is the Black-Litterman excess return over cash, with 1 agent view(s).",
+      "Assumed market inputs (illustrative, not market data): prices for AAPL, QQQ, VFIFX, VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "ef: met by the cash-flow engine (money set aside before optimizing).",
+      "deposit: met by the cash-flow engine (money set aside before optimizing).",
+      "Constraints: dd satisfied, aapl-cap satisfied, veto-r1-1 satisfied, risk-cap-AAPL satisfied, default-fund-cap satisfied."
     ],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "optimizer_agent",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
+      },
+      {
+        "name": "tax_engine",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+        "is_placeholder": false
+      },
+      {
+        "name": "market_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
         "is_placeholder": true
+      },
+      {
+        "name": "yfinance",
+        "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+        "retrieved_at": "2026-11-12T01:33:00.681204Z",
+        "detail": "holdings: {\"ticker\": \"VTI\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "market_inputs",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+        "is_placeholder": false
+      },
+      {
+        "name": "black_litterman",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "delta=2.5, tau=0.05, 1 view(s) used, 0 dropped",
+        "is_placeholder": false
+      },
+      {
+        "name": "SEC EDGAR",
+        "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "retrieved_at": "2026-11-12T01:37:11.181014Z",
+        "detail": "company_facts: {\"cik\": \"0000320193\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "SEC EDGAR",
+        "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+        "retrieved_at": "2026-11-12T01:37:10.859156Z",
+        "detail": "submissions: {\"cik\": \"0000320193\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "yfinance",
+        "url": "https://finance.yahoo.com/quote/AAPL/",
+        "retrieved_at": "2026-11-12T01:33:00.596518Z",
+        "detail": "profile: {\"ticker\": \"AAPL\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "SEC EDGAR 10-K (XBRL)",
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
+        "retrieved_at": "2026-11-12T01:37:11.181014Z",
+        "detail": "accession 0000320193-26-000026, filed 2026-11-03",
+        "is_placeholder": false
+      },
+      {
+        "name": "valuation",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "rule_based_view: base gap -55.9% over 3y",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "cvxpy (CLARABEL)",
+        "is_placeholder": false
       }
     ]
   },
@@ -35,11 +169,104 @@
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Proposal round 2: 0 trade(s) (placeholder)",
-      "detail": "",
+      "title": "Round 2: Risk veto turned into 1 new constraint(s)",
+      "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
+      "tickers": [],
+      "constraint_ids": [
+        "veto-r1-1"
+      ],
+      "sources": []
+    },
+    {
+      "agent": "optimizer",
+      "severity": "info",
+      "title": "Proposal round 2: 6 trade(s), expected excess return 4.7%, volatility 15.5%",
+      "detail": "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
+      "tickers": [
+        "AAPL",
+        "QQQ",
+        "VFIFX",
+        "VXUS"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "optimizer_agent",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "optimizer",
+      "severity": "warning",
+      "title": "Optimizer used assumed market inputs",
+      "detail": "prices for AAPL, QQQ, VFIFX, VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "market_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+          "is_placeholder": true
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "ef",
+      "kind": "emergency_fund",
+      "hard": true,
+      "value": 6.0,
+      "ticker": null,
+      "sector": null,
+      "description": "Keep 6 months of expenses in cash",
+      "source": "user"
+    },
+    {
+      "id": "deposit",
+      "kind": "planned_purchase",
+      "hard": true,
+      "value": 4000.0,
+      "ticker": null,
+      "sector": null,
+      "description": "Reserve $4,000 for the June 2027 security deposit",
+      "source": "user"
+    },
+    {
+      "id": "dd",
+      "kind": "max_drawdown",
+      "hard": true,
+      "value": 0.3,
+      "ticker": null,
+      "sector": null,
+      "description": "Portfolio should not lose more than 30% in a 2022-style decline",
+      "source": "user"
+    },
+    {
+      "id": "aapl-cap",
+      "kind": "max_position_weight",
+      "hard": false,
+      "value": 0.1,
+      "ticker": "AAPL",
+      "sector": null,
+      "description": "Keep employer stock under 10% (look-through)",
+      "source": "user"
+    },
+    {
+      "id": "veto-r1-1",
+      "kind": "max_drawdown",
+      "hard": true,
+      "value": 0.24,
+      "ticker": null,
+      "sector": null,
+      "description": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
+      "source": "risk"
     }
   ]
 }

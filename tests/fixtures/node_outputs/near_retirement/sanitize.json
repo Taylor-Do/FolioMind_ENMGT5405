@@ -1,0 +1,14 @@
+{
+  "sanitized_request": "I plan to retire in five years. Help me reduce portfolio risk.",
+  "activity": [
+    {
+      "agent": "sanitizer",
+      "severity": "info",
+      "title": "Request checked for prompt injection (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

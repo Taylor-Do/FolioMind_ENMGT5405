@@ -1,0 +1,41 @@
+{
+  "cashflow": {
+    "monthly_surplus": 4500.0,
+    "emergency_fund_target": 39000.0,
+    "emergency_fund_current": 60000.0,
+    "emergency_fund_gap": 0.0,
+    "reserved_for_purchases": 0.0,
+    "investable_now": 21000.0,
+    "notes": [
+      "Emergency fund target: 6 months x $6,500 = $39,000."
+    ],
+    "sources": [
+      {
+        "name": "cashflow_engine",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "User profile, planned purchases and account cash balances",
+        "is_placeholder": false
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "cashflow",
+      "severity": "info",
+      "title": "Investable now: $21,000",
+      "detail": "Emergency fund target: 6 months x $6,500 = $39,000.",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "cashflow_engine",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
+        }
+      ]
+    }
+  ]
+}

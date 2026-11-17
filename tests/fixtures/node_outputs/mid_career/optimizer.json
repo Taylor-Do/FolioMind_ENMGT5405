@@ -1,54 +1,113 @@
 {
   "proposal": {
     "round": 2,
-    "objective": "max_sharpe",
+    "objective": "mean_variance",
     "trades": [
       {
         "account_id": "taxable-1",
-        "ticker": "VXUS",
-        "action": "buy",
-        "dollars": 1700.0,
-        "shares": 25.7576,
-        "est_tax_cost": 0.0,
-        "rationale": "Placeholder allocation"
+        "ticker": "MSFT",
+        "action": "sell",
+        "dollars": 8224.14,
+        "shares": 19.1259,
+        "est_tax_cost": 697.14,
+        "rationale": "Trim MSFT to 7.5% of the portfolio (taxable-1); estimated tax $697."
       },
       {
         "account_id": "taxable-1",
-        "ticker": "MSFT",
-        "action": "buy",
-        "dollars": 300.0,
-        "shares": 0.6977,
+        "ticker": "NVDA",
+        "action": "sell",
+        "dollars": 5411.4,
+        "shares": 38.6529,
+        "est_tax_cost": 1033.19,
+        "rationale": "Trim NVDA to 9.6% of the portfolio (taxable-1); estimated tax $1,033."
+      },
+      {
+        "account_id": "trad-ira-1",
+        "ticker": "VTI",
+        "action": "sell",
+        "dollars": 16101.96,
+        "shares": 55.524,
         "est_tax_cost": 0.0,
-        "rationale": "Placeholder allocation"
+        "rationale": "Trim VTI to 6.0% of the portfolio (trad-ira-1); no tax in this account."
       }
     ],
     "target_weights": {
-      "NVDA": 0.1412,
-      "MSFT": 0.1471,
-      "VOO": 0.2724,
-      "QQQ": 0.1072,
       "BND": 0.1227,
-      "VTI": 0.195,
-      "VXUS": 0.0143
+      "MSFT": 0.0755,
+      "NVDA": 0.0957,
+      "QQQ": 0.1072,
+      "VOO": 0.2724,
+      "VTI": 0.0597,
+      "CASH": 0.2668
     },
-    "expected_return": 0.065,
-    "expected_volatility": 0.15,
-    "turnover": 0.0168,
-    "total_tax_cost": 0.0,
+    "expected_return": 0.034671,
+    "expected_volatility": 0.118644,
+    "turnover": 0.25,
+    "total_tax_cost": 1730.33,
     "binding_constraints": [
-      "ef"
+      "turnover",
+      "veto-r1-1",
+      "risk-cap-NVDA",
+      "default-stock-cap"
     ],
     "relaxed_constraints": [],
     "notes": [
-      "Placeholder proposal, round 2"
+      "Objective: maximize risk-adjusted return (risk aversion 1.25; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated moderate tolerance.",
+      "Expected return is the Black-Litterman excess return over cash, with 0 agent view(s).",
+      "Assumed market inputs (illustrative, not market data): prices for BND, MSFT, NVDA, QQQ, VOO, VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "ef: met by the cash-flow engine (money set aside before optimizing).",
+      "house: met by the cash-flow engine (money set aside before optimizing).",
+      "Constraints: dd satisfied, tax satisfied, turnover binding, veto-r1-1 binding, risk-cap-MSFT satisfied, risk-cap-NVDA binding, default-stock-cap binding, default-fund-cap satisfied."
     ],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "optimizer_agent",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
+      },
+      {
+        "name": "tax_engine",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+        "is_placeholder": false
+      },
+      {
+        "name": "market_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
         "is_placeholder": true
+      },
+      {
+        "name": "yfinance",
+        "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+        "retrieved_at": "2026-11-12T01:33:00.681204Z",
+        "detail": "holdings: {\"ticker\": \"VTI\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "market_inputs",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+        "is_placeholder": false
+      },
+      {
+        "name": "black_litterman",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "delta=2.5, tau=0.05, 0 view(s) used, 0 dropped",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "cvxpy (CLARABEL)",
+        "is_placeholder": false
       }
     ]
   },
@@ -57,14 +116,120 @@
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Proposal round 2: 2 trade(s) (placeholder)",
-      "detail": "",
+      "title": "Round 2: Risk veto turned into 1 new constraint(s)",
+      "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8%",
       "tickers": [
-        "VXUS",
         "MSFT"
       ],
-      "constraint_ids": [],
+      "constraint_ids": [
+        "veto-r1-1"
+      ],
       "sources": []
+    },
+    {
+      "agent": "optimizer",
+      "severity": "info",
+      "title": "Proposal round 2: 3 trade(s), expected excess return 3.5%, volatility 11.9%",
+      "detail": "Objective: maximize risk-adjusted return (risk aversion 1.25; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated moderate tolerance.",
+      "tickers": [
+        "MSFT",
+        "NVDA",
+        "VTI"
+      ],
+      "constraint_ids": [
+        "turnover",
+        "veto-r1-1",
+        "risk-cap-NVDA",
+        "default-stock-cap"
+      ],
+      "sources": [
+        {
+          "name": "optimizer_agent",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "optimizer",
+      "severity": "warning",
+      "title": "Optimizer used assumed market inputs",
+      "detail": "prices for BND, MSFT, NVDA, QQQ, VOO, VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "market_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+          "is_placeholder": true
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "ef",
+      "kind": "emergency_fund",
+      "hard": true,
+      "value": 6.0,
+      "ticker": null,
+      "sector": null,
+      "description": "Keep 6 months of expenses in cash",
+      "source": "user"
+    },
+    {
+      "id": "house",
+      "kind": "planned_purchase",
+      "hard": true,
+      "value": 80000.0,
+      "ticker": null,
+      "sector": null,
+      "description": "Reserve $80,000 for the Sept 2028 down payment",
+      "source": "user"
+    },
+    {
+      "id": "dd",
+      "kind": "max_drawdown",
+      "hard": true,
+      "value": 0.2,
+      "ticker": null,
+      "sector": null,
+      "description": "Portfolio should not lose more than 20% in a 2022-style decline",
+      "source": "user"
+    },
+    {
+      "id": "tax",
+      "kind": "max_tax_cost",
+      "hard": false,
+      "value": 5000.0,
+      "ticker": null,
+      "sector": null,
+      "description": "Realize at most $5,000 in taxes this year",
+      "source": "user"
+    },
+    {
+      "id": "turnover",
+      "kind": "max_turnover",
+      "hard": false,
+      "value": 0.25,
+      "ticker": null,
+      "sector": null,
+      "description": "Trade at most 25% of the portfolio",
+      "source": "user"
+    },
+    {
+      "id": "veto-r1-1",
+      "kind": "max_position_weight",
+      "hard": true,
+      "value": 0.07856,
+      "ticker": "MSFT",
+      "sector": null,
+      "description": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8%",
+      "source": "risk"
     }
   ]
 }

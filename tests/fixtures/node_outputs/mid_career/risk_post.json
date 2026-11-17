@@ -12,13 +12,12 @@
       "portfolio_loss": 0.1702,
       "portfolio_loss_dollars": 19904.89,
       "per_ticker_loss": {
-        "NVDA": 0.1408,
-        "MSFT": 0.3172,
-        "VOO": 0.3545,
-        "QQQ": 0.3031,
         "BND": 0.2053,
-        "VTI": 0.1136,
-        "VXUS": 0.2036
+        "MSFT": 0.3172,
+        "NVDA": 0.1408,
+        "QQQ": 0.3031,
+        "VOO": 0.3545,
+        "VTI": 0.1136
       }
     },
     "suitability": {

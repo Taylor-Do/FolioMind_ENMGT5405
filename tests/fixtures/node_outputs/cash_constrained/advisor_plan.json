@@ -1,0 +1,26 @@
+{
+  "plan": {
+    "goal_summary": "Placeholder plan for Morgan (cash reserve gap): My emergency savings are low. Should I invest my next paycheck?",
+    "steps": [
+      "Check exposure",
+      "Review risk",
+      "Scout vehicles",
+      "Research stocks",
+      "Optimize",
+      "Explain"
+    ],
+    "tickers_to_research": [],
+    "questions_for_user": []
+  },
+  "activity": [
+    {
+      "agent": "advisor",
+      "severity": "info",
+      "title": "Plan drafted (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

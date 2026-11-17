@@ -1,0 +1,177 @@
+{
+  "recommendation": {
+    "headline": "Placeholder recommendation",
+    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+    "securities": [
+      {
+        "ticker": "VXUS",
+        "name": "VXUS",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VXUS",
+          "dollars": 4705.95,
+          "weight": 0.184547,
+          "months_of_expenses": 1.18,
+          "stress_loss_dollars": 958.13,
+          "limiting_factor": "drawdown",
+          "limiting_constraint_id": "veto-r1-1",
+          "explanation": "1.2 months of expenses; could lose about $958 in a 2022-style decline; 18% of dollars but 24% of portfolio risk; capped at $4,706 by drawdown",
+          "current_dollars": 0.0,
+          "trade_dollars": 4705.95,
+          "pct_of_investable": 0.4278,
+          "near_optimal_range": [
+            3628.9,
+            4773.82
+          ],
+          "max_allowed_dollars": 4705.97,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 11000.01,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance",
+              "cap_dollars": 9243.22,
+              "factor": "drawdown",
+              "constraint_id": "dd",
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 4910.11,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
+              "cap_dollars": 4705.97,
+              "factor": "drawdown",
+              "constraint_id": "veto-r1-1",
+              "binding": true
+            }
+          ],
+          "risk_contribution": 0.2416,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "cash",
+              "account_id": "taxable-1",
+              "dollars": 4705.95
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 2500.0
+            },
+            {
+              "month": 2,
+              "dollars": 2205.95
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Placeholder rationale",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
+    "target_weights": {
+      "VTI": 0.5686,
+      "VXUS": 0.1845,
+      "CASH": 0.2468
+    },
+    "expected_return": 0.046715,
+    "expected_volatility": 0.118803,
+    "stress_loss_dollars": 1980.7,
+    "constraint_statuses": [
+      {
+        "constraint_id": "ef",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Keep six months of essential expenses in cash (placeholder check)"
+      },
+      {
+        "constraint_id": "dd",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Respect the profile drawdown tolerance (placeholder check)"
+      },
+      {
+        "constraint_id": "house",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Reserve the home down payment (placeholder check)"
+      },
+      {
+        "constraint_id": "veto-r1-1",
+        "met": true,
+        "binding": true,
+        "relaxed": false,
+        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+      }
+    ],
+    "tradeoffs": [
+      "Placeholder trade-off"
+    ],
+    "benchmark_ticker": null,
+    "benchmark_expected_return": null,
+    "benchmark_expected_volatility": null,
+    "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "advisor",
+      "severity": "info",
+      "title": "Recommendation explained (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

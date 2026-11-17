@@ -1,0 +1,115 @@
+# Optimizer market inputs. Owner: Anastasia Patrikiadou. Read by app/tools/market_inputs.py.
+#
+# The optimizer always tries real data first (5 years of daily prices from the data layer -> Ledoit-Wolf
+# covariance, rolling-quarter CVaR scenarios, last close as price). Only when a ticker has no usable history
+# (offline mode without a recording, or a provider failure) does it fall back to the ASSUMED numbers below.
+# Every proposal built on them says so in its sources and in the activity feed. These are round, long-run
+# illustrative figures for an educational demo, not forecasts and not live data.
+
+real_data:
+  min_observations: 500        # overlapping daily returns needed for every ticker (about 2 years)
+  scenario_horizon_days: 63    # CVaR scenarios are rolling one-quarter returns ...
+  scenario_step_days: 5        # ... sampled weekly, which keeps the LP small
+
+assumed:
+  scenario_count: 500          # synthetic one-quarter scenarios drawn from the assumed covariance
+  scenario_seed: 7             # fixed so results are reproducible
+  # Annual volatility per asset class (same class names as config/universe.yaml).
+  volatility:
+    us_equity: 0.16
+    international_equity: 0.17
+    us_bonds: 0.055
+    international_bonds: 0.045
+    cash_equivalents: 0.005
+    inflation_protected_bonds: 0.06
+    real_estate: 0.20
+    target_date: 0.14
+    technology_equity: 0.22
+    technology_stocks: 0.30
+  default_class: technology_stocks   # tickers not in the universe are treated as single stocks
+  # Correlation between two tickers of the same class (e.g. VTI and VOO; two individual stocks).
+  within_class_correlation:
+    us_equity: 0.98
+    international_equity: 0.97
+    us_bonds: 0.97
+    international_bonds: 0.95
+    cash_equivalents: 0.90
+    inflation_protected_bonds: 0.97
+    real_estate: 0.95
+    target_date: 0.97
+    technology_equity: 0.99
+    technology_stocks: 0.55
+  # Correlation between classes; order matches `classes`. Checked positive semi-definite.
+  classes: [us_equity, international_equity, us_bonds, international_bonds, cash_equivalents,
+            inflation_protected_bonds, real_estate, target_date, technology_equity, technology_stocks]
+  correlation:
+    - [1.00, 0.85, 0.15, 0.15, 0.00, 0.25, 0.75, 0.95, 0.90, 0.75]
+    - [0.85, 1.00, 0.15, 0.20, 0.00, 0.25, 0.70, 0.90, 0.78, 0.65]
+    - [0.15, 0.15, 1.00, 0.75, 0.20, 0.75, 0.30, 0.30, 0.10, 0.10]
+    - [0.15, 0.20, 0.75, 1.00, 0.20, 0.60, 0.30, 0.30, 0.10, 0.10]
+    - [0.00, 0.00, 0.20, 0.20, 1.00, 0.10, 0.00, 0.00, 0.00, 0.00]
+    - [0.25, 0.25, 0.75, 0.60, 0.10, 1.00, 0.35, 0.35, 0.20, 0.20]
+    - [0.75, 0.70, 0.30, 0.30, 0.00, 0.35, 1.00, 0.75, 0.65, 0.55]
+    - [0.95, 0.90, 0.30, 0.30, 0.00, 0.35, 0.75, 1.00, 0.85, 0.70]
+    - [0.90, 0.78, 0.10, 0.10, 0.00, 0.20, 0.65, 0.85, 1.00, 0.85]
+    - [0.75, 0.65, 0.10, 0.10, 0.00, 0.20, 0.55, 0.70, 0.85, 1.00]
+  # Indicative prices (USD) used only when no recent close is available. Unknown tickers use default_price.
+  default_price: 100.0
+  prices:
+    VTI: 290.0
+    ITOT: 125.0
+    SCHB: 23.0
+    VOO: 540.0
+    VXUS: 66.0
+    IXUS: 72.0
+    BND: 73.0
+    AGG: 99.0
+    BNDX: 49.0
+    IAGG: 50.0
+    SGOV: 100.5
+    BIL: 91.5
+    TIP: 110.0
+    SCHP: 27.0
+    VNQ: 92.0
+    SCHH: 22.0
+    VLXVX: 30.0
+    VFIFX: 55.0
+    QQQ: 510.0
+    QQQM: 210.0
+    AAPL: 230.0
+    MSFT: 430.0
+    NVDA: 140.0
+
+# Black-Litterman market reference portfolio (w_mkt). A rough global multi-asset split by class; tickers of
+# the same class share their class weight equally. Classes that repackage other classes (target-date funds,
+# a technology index) get 0: Black-Litterman still gives them an implied return through the covariance.
+# Individual stocks use market cap / world_market_value when a profile is available, else default_stock_weight.
+# The result is renormalized to sum to 1 over the tickers in each optimization.
+market_reference:
+  class_weights:
+    us_equity: 0.36
+    international_equity: 0.24
+    us_bonds: 0.20
+    international_bonds: 0.14
+    inflation_protected_bonds: 0.02
+    real_estate: 0.03
+    cash_equivalents: 0.01
+    target_date: 0.0
+    technology_equity: 0.0
+  world_market_value: 250.0e12   # rough value of global stocks + bonds, USD
+  default_stock_weight: 0.01
+
+# Indicative annual income yield per class, used only by the income-oriented objective.
+income:
+  target_yield: 0.03
+  yields:
+    us_equity: 0.013
+    international_equity: 0.03
+    us_bonds: 0.042
+    international_bonds: 0.035
+    cash_equivalents: 0.045
+    inflation_protected_bonds: 0.04
+    real_estate: 0.038
+    target_date: 0.02
+    technology_equity: 0.006
+    technology_stocks: 0.005

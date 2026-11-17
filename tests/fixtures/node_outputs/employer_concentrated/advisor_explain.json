@@ -1,0 +1,154 @@
+{
+  "recommendation": {
+    "headline": "Placeholder recommendation",
+    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+    "securities": [
+      {
+        "ticker": "VXUS",
+        "name": "VXUS",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VXUS",
+          "dollars": 109200.0,
+          "weight": 0.6,
+          "months_of_expenses": 16.8,
+          "stress_loss_dollars": 22233.12,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "16.8 months of expenses; could lose about $22,233 in a 2022-style decline; 60% of dollars but 85% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 109200.0,
+          "pct_of_investable": 5.2,
+          "near_optimal_range": [
+            106383.06,
+            109284.34
+          ],
+          "max_allowed_dollars": 10277.65,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 167440.0,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 10277.65,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.847,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 109200.0
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Placeholder rationale",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
+    "target_weights": {
+      "AAPL": 0.08,
+      "VXUS": 0.6,
+      "CASH": 0.32
+    },
+    "expected_return": 0.041457,
+    "expected_volatility": 0.119006,
+    "stress_loss_dollars": 34244.7,
+    "constraint_statuses": [
+      {
+        "constraint_id": "ef",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Keep six months of essential expenses in cash (placeholder check)"
+      },
+      {
+        "constraint_id": "dd",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Respect the profile drawdown tolerance (placeholder check)"
+      },
+      {
+        "constraint_id": "employer-cap",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Cap employer exposure at 10 percent (placeholder check)"
+      },
+      {
+        "constraint_id": "veto-r1-1",
+        "met": true,
+        "binding": true,
+        "relaxed": false,
+        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; AAPL capped 20% below its proposed 10.0% (placeholder check)"
+      }
+    ],
+    "tradeoffs": [
+      "Placeholder trade-off"
+    ],
+    "benchmark_ticker": null,
+    "benchmark_expected_return": null,
+    "benchmark_expected_volatility": null,
+    "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "advisor",
+      "severity": "info",
+      "title": "Recommendation explained (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "cashflow": {
+    "monthly_surplus": -1441.67,
+    "emergency_fund_target": 21000.0,
+    "emergency_fund_current": 2500.0,
+    "emergency_fund_gap": 18500.0,
+    "reserved_for_purchases": 0.0,
+    "investable_now": 0.0,
+    "notes": [
+      "Emergency fund target: 6 months x $3,500 = $21,000.",
+      "Emergency fund is $18,500 short; fill it before investing more ($1,542/month over 12 months).",
+      "Goals need $1,442/month more than current savings allow."
+    ],
+    "sources": [
+      {
+        "name": "cashflow_engine",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "User profile, planned purchases and account cash balances",
+        "is_placeholder": false
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "cashflow",
+      "severity": "info",
+      "title": "Investable now: $0",
+      "detail": "Emergency fund target: 6 months x $3,500 = $21,000. Emergency fund is $18,500 short; fill it before investing more ($1,542/month over 12 months). Goals need $1,442/month more than current savings allow.",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "cashflow_engine",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "cashflow",
+      "severity": "warning",
+      "title": "Emergency fund $18,500 below target",
+      "detail": "Build the reserve before adding risk.",
+      "tickers": [],
+      "constraint_ids": [
+        "ef"
+      ],
+      "sources": [
+        {
+          "name": "cashflow_engine",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "cashflow",
+      "severity": "warning",
+      "title": "Goals exceed monthly savings",
+      "detail": "Monthly surplus after goals: $-1,442",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "cashflow_engine",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "User profile, planned purchases and account cash balances",
+          "is_placeholder": false
+        }
+      ]
+    }
+  ]
+}

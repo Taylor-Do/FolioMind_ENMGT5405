@@ -1,0 +1,47 @@
+{
+  "risk_post": {
+    "stage": "post",
+    "annual_volatility": 0.165,
+    "var_95": 0.011,
+    "cvar_95": 0.0215,
+    "max_drawdown": 0.2674,
+    "beta": 1.0,
+    "sharpe": 0.6,
+    "stress_test": {
+      "scenario": "2022",
+      "portfolio_loss": 0.1366,
+      "portfolio_loss_dollars": 1980.7,
+      "per_ticker_loss": {
+        "VTI": 0.1136,
+        "VXUS": 0.2036
+      }
+    },
+    "suitability": {
+      "passed": true,
+      "issues": []
+    },
+    "position_caps": {},
+    "veto": null,
+    "findings": [],
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "risk",
+      "severity": "info",
+      "title": "Proposal approved by Risk (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

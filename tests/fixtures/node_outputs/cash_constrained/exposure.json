@@ -1,0 +1,54 @@
+{
+  "exposure": {
+    "total_value": 580.0,
+    "holdings_weights": {
+      "VTI": 1.0
+    },
+    "top_underlying": [
+      {
+        "ticker": "AAPL",
+        "total_weight": 0.06,
+        "via": {
+          "VTI": 0.02
+        }
+      }
+    ],
+    "sector_weights": {
+      "Technology": 0.32,
+      "Financials": 0.12,
+      "Health Care": 0.11,
+      "Other": 0.45
+    },
+    "asset_class_weights": {
+      "us_equity": 0.8,
+      "international_equity": 0.05,
+      "bonds": 0.15
+    },
+    "fund_overlaps": [],
+    "job_risk_flag": null,
+    "exposure_gaps": [
+      "international_equity"
+    ],
+    "findings": [],
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "risk",
+      "severity": "info",
+      "title": "Look-through exposure computed (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

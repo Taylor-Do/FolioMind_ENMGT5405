@@ -1,0 +1,259 @@
+{
+  "equity_reports": [
+    {
+      "ticker": "AAPL",
+      "company_name": "Apple Inc.",
+      "summary": "Apple Inc., fiscal year ending 2026-09-26: revenue changed 15.1% last year and 5.5% a year over five years; free-cash-flow margin 28.4%, return on invested capital 103.6%. Piotroski score 9 of 9; Altman zone safe. Fair value range $88-$317 (base $157) vs price $355.63. The price implies 20.5% annual revenue growth for five years, versus 5.5% over the last five. The company grew that fast in 4 of 15 past five-year periods.",
+      "quality": {
+        "piotroski_f": 9,
+        "altman_z": 13.13,
+        "roic": 1.0364413459517106
+      },
+      "valuation": {
+        "current_price": 355.63,
+        "bear_value": 87.74,
+        "base_value": 156.7,
+        "bull_value": 316.62,
+        "reverse_dcf_implied_growth": 0.20512581829087187,
+        "assumptions": {
+          "growth_bear": 0.012093797459059412,
+          "growth_base": 0.05532012269212494,
+          "growth_bull": 0.15220228785345294,
+          "fcf_margin_base": 0.27825386474356517,
+          "discount_rate": 0.09445,
+          "terminal_growth": 0.025,
+          "net_debt": 23389000000.0,
+          "shares": 14720306000.0,
+          "historical_cagr_5y": 0.05532012269212494,
+          "implied_growth_base_rate": 0.26666666666666666
+        }
+      },
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [
+        {
+          "id": "eq-AAPL-1",
+          "kind": "absolute",
+          "long": [
+            "AAPL"
+          ],
+          "short": [],
+          "expected_return": -0.15,
+          "confidence": 0.4,
+          "rationale": "Fair value range $88-$317 (base $157) vs price $355.63. The price implies 20.5% annual revenue growth for five years, versus 5.5% over the last five. The company grew that fast in 4 of 15 past five-year periods. Piotroski F 9/9.",
+          "source_agent": "equity_analyst",
+          "sources": [
+            {
+              "name": "SEC EDGAR",
+              "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "retrieved_at": "2026-11-12T01:37:11.181014Z",
+              "detail": "company_facts: {\"cik\": \"0000320193\"}",
+              "is_placeholder": false
+            },
+            {
+              "name": "SEC EDGAR",
+              "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+              "retrieved_at": "2026-11-12T01:37:10.859156Z",
+              "detail": "submissions: {\"cik\": \"0000320193\"}",
+              "is_placeholder": false
+            },
+            {
+              "name": "yfinance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "retrieved_at": "2026-11-12T01:33:00.596518Z",
+              "detail": "profile: {\"ticker\": \"AAPL\"}",
+              "is_placeholder": false
+            },
+            {
+              "name": "SEC EDGAR 10-K (XBRL)",
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
+              "retrieved_at": "2026-11-12T01:37:11.181014Z",
+              "detail": "accession 0000320193-26-000026, filed 2026-11-03",
+              "is_placeholder": false
+            },
+            {
+              "name": "valuation",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "rule_based_view: base gap -55.9% over 3y",
+              "is_placeholder": false
+            }
+          ]
+        }
+      ],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "info",
+          "title": "Bull case",
+          "detail": "The bull case ($317 per share) assumes 15.2% revenue growth and a 28.4% FCF margin, the company's strongest recent years.",
+          "tickers": [
+            "AAPL"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        },
+        {
+          "agent": "equity_analyst",
+          "severity": "info",
+          "title": "Bear case",
+          "detail": "The bear case ($88 per share) assumes 1.2% growth and a 23.7% FCF margin, its weakest recent years, with a higher discount rate.",
+          "tickers": [
+            "AAPL"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        },
+        {
+          "agent": "equity_analyst",
+          "severity": "info",
+          "title": "What the price implies",
+          "detail": "Fair value range $88-$317 (base $157) vs price $355.63. The price implies 20.5% annual revenue growth for five years, versus 5.5% over the last five. The company grew that fast in 4 of 15 past five-year periods.",
+          "tickers": [
+            "AAPL"
+          ],
+          "constraint_ids": [],
+          "sources": [
+            {
+              "name": "SEC EDGAR",
+              "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "retrieved_at": "2026-11-12T01:37:11.181014Z",
+              "detail": "company_facts: {\"cik\": \"0000320193\"}",
+              "is_placeholder": false
+            },
+            {
+              "name": "SEC EDGAR",
+              "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+              "retrieved_at": "2026-11-12T01:37:10.859156Z",
+              "detail": "submissions: {\"cik\": \"0000320193\"}",
+              "is_placeholder": false
+            },
+            {
+              "name": "yfinance",
+              "url": "https://finance.yahoo.com/quote/AAPL/",
+              "retrieved_at": "2026-11-12T01:33:00.596518Z",
+              "detail": "profile: {\"ticker\": \"AAPL\"}",
+              "is_placeholder": false
+            },
+            {
+              "name": "SEC EDGAR 10-K (XBRL)",
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
+              "retrieved_at": "2026-11-12T01:37:11.181014Z",
+              "detail": "accession 0000320193-26-000026, filed 2026-11-03",
+              "is_placeholder": false
+            }
+          ]
+        },
+        {
+          "agent": "equity_analyst",
+          "severity": "info",
+          "title": "Piotroski F-score 9/9",
+          "detail": "All available signals passed.",
+          "tickers": [
+            "AAPL"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        },
+        {
+          "agent": "equity_analyst",
+          "severity": "info",
+          "title": "Analyst ratings unavailable",
+          "detail": "Only illustrative sample data is recorded; it is not shown.",
+          "tickers": [
+            "AAPL"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        },
+        {
+          "agent": "equity_analyst",
+          "severity": "info",
+          "title": "Some data unavailable",
+          "detail": "fred_dgs10: OfflineDataMissing, finnhub_insiders: OfflineDataMissing, risk_factors 0000320193-26-000026: OfflineDataMissing, risk_factors 0000320193-25-000079: OfflineDataMissing",
+          "tickers": [
+            "AAPL"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        },
+        {
+          "agent": "equity_analyst",
+          "severity": "info",
+          "title": "Narrative from templates (no LLM)",
+          "detail": "",
+          "tickers": [
+            "AAPL"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "retrieved_at": "2026-11-12T01:37:11.181014Z",
+          "detail": "company_facts: {\"cik\": \"0000320193\"}",
+          "is_placeholder": false
+        },
+        {
+          "name": "SEC EDGAR",
+          "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+          "retrieved_at": "2026-11-12T01:37:10.859156Z",
+          "detail": "submissions: {\"cik\": \"0000320193\"}",
+          "is_placeholder": false
+        },
+        {
+          "name": "yfinance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "retrieved_at": "2026-11-12T01:33:00.596518Z",
+          "detail": "profile: {\"ticker\": \"AAPL\"}",
+          "is_placeholder": false
+        },
+        {
+          "name": "SEC EDGAR 10-K (XBRL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm",
+          "retrieved_at": "2026-11-12T01:37:11.181014Z",
+          "detail": "accession 0000320193-26-000026, filed 2026-11-03",
+          "is_placeholder": false
+        }
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "AAPL: fair value $88-$317 vs price $355.63",
+      "detail": "View -15.0%/yr at confidence 0.40",
+      "tickers": [
+        "AAPL"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "retrieved_at": "2026-11-12T01:37:11.181014Z",
+          "detail": "company_facts: {\"cik\": \"0000320193\"}",
+          "is_placeholder": false
+        },
+        {
+          "name": "SEC EDGAR",
+          "url": "https://data.sec.gov/submissions/CIK0000320193.json",
+          "retrieved_at": "2026-11-12T01:37:10.859156Z",
+          "detail": "submissions: {\"cik\": \"0000320193\"}",
+          "is_placeholder": false
+        },
+        {
+          "name": "yfinance",
+          "url": "https://finance.yahoo.com/quote/AAPL/",
+          "retrieved_at": "2026-11-12T01:33:00.596518Z",
+          "detail": "profile: {\"ticker\": \"AAPL\"}",
+          "is_placeholder": false
+        }
+      ]
+    }
+  ]
+}

@@ -12,10 +12,9 @@
       "portfolio_loss": 0.1411,
       "portfolio_loss_dollars": 1659.34,
       "per_ticker_loss": {
+        "VFIFX": 0.2015,
         "VTI": 0.1136,
-        "AAPL": 0.2692,
-        "QQQ": 0.3031,
-        "VFIFX": 0.2015
+        "VXUS": 0.2036
       }
     },
     "suitability": {

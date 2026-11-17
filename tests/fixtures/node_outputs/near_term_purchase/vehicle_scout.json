@@ -1,0 +1,111 @@
+{
+  "vehicle_shortlist": {
+    "gaps": [
+      "international_equity"
+    ],
+    "candidates": [
+      {
+        "ticker": "VXUS",
+        "name": "Vanguard Total International Stock ETF",
+        "asset_class": "international_equity",
+        "expense_ratio": 0.0005,
+        "fills_gap": "international_equity",
+        "lens": "cost and exposure",
+        "rationale": "Broad developed and emerging market equity. Indicative annual expense ratio: 0.05%. Tracking, liquidity and account-specific tax efficiency are not measured here.",
+        "sources": [
+          {
+            "name": "universe",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/universe.yaml: curated descriptions and indicative fees; not live quotes",
+            "is_placeholder": false
+          },
+          {
+            "name": "vehicle_scout",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Explicit gaps take priority; infer international equity only when all positive reported asset-class weights are U.S. equity classes",
+            "is_placeholder": false
+          },
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      },
+      {
+        "ticker": "IXUS",
+        "name": "iShares Core MSCI Total International Stock ETF",
+        "asset_class": "international_equity",
+        "expense_ratio": 0.0007,
+        "fills_gap": "international_equity",
+        "lens": "cost and exposure",
+        "rationale": "Broad developed and emerging market equity. Indicative annual expense ratio: 0.07%. Tracking, liquidity and account-specific tax efficiency are not measured here.",
+        "sources": [
+          {
+            "name": "universe",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/universe.yaml: curated descriptions and indicative fees; not live quotes",
+            "is_placeholder": false
+          },
+          {
+            "name": "vehicle_scout",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Explicit gaps take priority; infer international equity only when all positive reported asset-class weights are U.S. equity classes",
+            "is_placeholder": false
+          },
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
+    "views": [],
+    "findings": []
+  },
+  "activity": [
+    {
+      "agent": "vehicle_scout",
+      "severity": "info",
+      "title": "Shortlisted 2 instrument(s)",
+      "detail": "",
+      "tickers": [
+        "VXUS",
+        "IXUS"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "universe",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/universe.yaml: curated descriptions and indicative fees; not live quotes",
+          "is_placeholder": false
+        },
+        {
+          "name": "vehicle_scout",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Explicit gaps take priority; infer international equity only when all positive reported asset-class weights are U.S. equity classes",
+          "is_placeholder": false
+        },
+        {
+          "name": "placeholder",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Fake scaffold data",
+          "is_placeholder": true
+        }
+      ]
+    }
+  ]
+}

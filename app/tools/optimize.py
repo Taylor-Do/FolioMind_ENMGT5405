@@ -361,7 +361,8 @@ def _round_trades(model: _Model, problem: OptimizationProblem) -> tuple[np.ndarr
             cash_j = next(k for k, (a2, t2) in enumerate(model.slots) if a2 == aid and t2 == CASH)
             x[cash_j] += x[j] - model.x0[j]
             x[j] = model.x0[j]
-            notes.append(f"Dropped ${abs(delta[j]):,.0f} {'buy' if delta[j] > 0 else 'sell'} of {t} in {aid}.")
+            if abs(delta[j]) >= 0.5:  # below 50 cents is solver noise, not a trade worth mentioning
+                notes.append(f"Dropped ${abs(delta[j]):,.0f} {'buy' if delta[j] > 0 else 'sell'} of {t} in {aid}.")
     return x, notes
 
 

@@ -1,0 +1,14 @@
+{
+  "sanitized_request": "Protect my home down payment for next year while investing the rest.",
+  "activity": [
+    {
+      "agent": "sanitizer",
+      "severity": "info",
+      "title": "Request checked for prompt injection (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "approvals": [
+    {
+      "step": "plan",
+      "status": "auto_approved",
+      "note": "auto_approve=True"
+    }
+  ],
+  "activity": [
+    {
+      "agent": "human",
+      "severity": "info",
+      "title": "Plan approved (auto_approve=True)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

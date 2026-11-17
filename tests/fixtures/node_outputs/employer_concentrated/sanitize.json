@@ -1,0 +1,14 @@
+{
+  "sanitized_request": "My job and most of my investments depend on Apple. How can I diversify?",
+  "activity": [
+    {
+      "agent": "sanitizer",
+      "severity": "info",
+      "title": "Request checked for prompt injection (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

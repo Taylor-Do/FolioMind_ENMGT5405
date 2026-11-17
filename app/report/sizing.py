@@ -16,8 +16,9 @@ Design spec §4.3. For one security, given a solved optimization:
 - Staging: an optional plan to buy from the monthly surplus instead of all at once.
 
 Everything here is computed; the LLM only explains the binding limit in words (spec §4.2, section 3).
-`to_position_sizing` maps the result onto today's `PositionSizing` schema; fields the schema does not
-have yet (range, waterfall, size by confidence, staging) stay in `SizingDetail` until the schema grows.
+`to_position_sizing` maps the result onto the shared `PositionSizing` schema (range, waterfall, size by
+confidence, funding and staging included). `size_positions` sizes every buy in `state.proposal` from the
+optimizer agent's solved problem.
 """
 
 from __future__ import annotations
@@ -30,7 +31,18 @@ import numpy as np
 import pandas as pd
 
 from app.config import load_config
-from app.schemas import FolioState, LimitingFactor, PositionSizing, Source, TradeAction, View
+from app.schemas import (
+    FolioState,
+    FundingSource,
+    LimitingFactor,
+    PositionSizing,
+    SizingLimit,
+    Source,
+    StagingStep,
+    Trade,
+    TradeAction,
+    View,
+)
 from app.tools.black_litterman import bl_posterior
 from app.tools.optimize import (
     CASH,
@@ -308,7 +320,9 @@ def size_security(
     rows = sizing_waterfall(problem, result, ticker, factor_overrides)
     tightest = rows[-1] if rows else None
     max_allowed = tightest.cap_usd if tightest else target
-    if tightest and target >= tightest.cap_usd - max(1.0, 1e-4 * V):
+    # Binding only when the target sits AT the cap. A target above it means the limit is not enforced by the
+    # optimizer (the risk budget is advisory: risk contribution is not a convex constraint), not that it binds.
+    if tightest and abs(target - tightest.cap_usd) <= max(1.0, 1e-4 * V):
         tightest.binding = True
         factor, cid = tightest.factor, tightest.constraint_id
     else:
@@ -346,48 +360,102 @@ def explain(detail: SizingDetail) -> str:
     return "; ".join(parts)
 
 
-def to_position_sizing(detail: SizingDetail) -> PositionSizing:
-    """Map onto the current `PositionSizing` schema (range, waterfall etc. stay in SizingDetail)."""
+def funding_sources(trades: list[Trade], ticker: str) -> list[FundingSource]:
+    """Where the money for buying `ticker` comes from (spec §4.3.5).
+
+    Within each account, sells fund buys first, split pro rata across all buys in that account; the rest is
+    cash already in (or moved into) the account.
+    """
+    out: list[FundingSource] = []
+    for aid in dict.fromkeys(t.account_id for t in trades if t.ticker == ticker and t.action == TradeAction.BUY):
+        buys = [t for t in trades if t.account_id == aid and t.action == TradeAction.BUY]
+        sells = [t for t in trades if t.account_id == aid and t.action == TradeAction.SELL]
+        mine = sum(t.dollars for t in buys if t.ticker == ticker)
+        total_buys, total_sells = sum(t.dollars for t in buys), sum(t.dollars for t in sells)
+        from_sells = mine * min(1.0, total_sells / total_buys) if total_buys else 0.0
+        for s in sells:
+            amount = round(from_sells * s.dollars / total_sells, 2)
+            if amount > 0:
+                out.append(FundingSource(source=f"sell:{s.ticker}", account_id=aid, dollars=amount))
+        rest = round(mine - from_sells, 2)
+        if rest > 0:
+            out.append(FundingSource(source="cash", account_id=aid, dollars=rest))
+    return out
+
+
+def to_position_sizing(
+    detail: SizingDetail, funding: list[FundingSource] | None = None, extra_sources: list[Source] | None = None
+) -> PositionSizing:
+    """Map a SizingDetail onto the shared `PositionSizing` schema, including the full sizing-panel fields."""
     return PositionSizing(
         ticker=detail.ticker,
         dollars=max(0.0, detail.target_usd),
         weight=min(1.0, max(0.0, detail.weight)),
-        months_of_expenses=detail.months_of_expenses,
-        stress_loss_dollars=detail.stress_loss_usd,
+        months_of_expenses=max(0.0, detail.months_of_expenses),
+        stress_loss_dollars=max(0.0, detail.stress_loss_usd),
         limiting_factor=detail.limiting_factor,
         limiting_constraint_id=detail.limiting_constraint_id,
         explanation=explain(detail),
+        current_dollars=max(0.0, detail.current_usd),
+        trade_dollars=detail.trade_usd,
+        pct_of_investable=detail.pct_of_investable,
+        near_optimal_range=detail.near_optimal_range_usd,
+        max_allowed_dollars=max(0.0, detail.max_allowed_usd),
+        waterfall=[
+            SizingLimit(
+                name=r.name,
+                cap_dollars=round(max(0.0, r.cap_usd), 2),
+                factor=r.factor,
+                constraint_id=r.constraint_id,
+                binding=r.binding,
+            )
+            for r in detail.waterfall
+        ],
+        risk_contribution=min(1.0, max(0.0, detail.risk_contribution)),
+        size_by_confidence=detail.size_by_confidence or {},
+        funding=funding or [],
+        staging_plan=[StagingStep(month=s["month"], dollars=s["usd"]) for s in detail.staging or [] if s["usd"] > 0],
+        sources=[*detail.sources, *(extra_sources or [])],
     )
 
 
 def size_positions(state: FolioState) -> list[PositionSizing]:
-    """Graph-facing entry point used by the Advisor.
+    """Graph-facing entry point used by the Advisor: the full sizing panel for every buy in the proposal.
 
-    PLACEHOLDER until the optimizer node (Merge #9) stores its OptimizationProblem/Result in state; then this
-    calls `size_security` for every buy. For now: one PositionSizing per buy in the current proposal.
+    Sizes come from the same optimization that produced `state.proposal` (cached by the optimizer agent, or
+    rebuilt from state). Bad-case loss uses the Risk agent's 2022 stress loss per ticker when available.
     """
-    if state.proposal is None:
+    from app.agents.optimizer import solved_run
+
+    run = solved_run(state)
+    if run is None or run.result.status != "optimal" or state.proposal is None:
         return []
-    total = state.exposure.total_value if state.exposure else 0.0
-    stress = state.risk_post.stress_test.per_ticker_loss if state.risk_post else {}
+    trades = state.proposal.trades
+    buys = list(dict.fromkeys(t.ticker for t in trades if t.action == TradeAction.BUY))
+    review = state.risk_post or state.risk_pre
+    stress = review.stress_test.per_ticker_loss if review else {}
+    cash = state.cashflow
+    has_mu = state.proposal.objective != "min_variance"
+    extra = [s for s in run.inputs.sources if s.is_placeholder]
     out = []
-    for tr in state.proposal.trades:
-        if tr.action != TradeAction.BUY:
-            continue
-        months = tr.dollars / state.profile.monthly_expenses
-        loss = tr.dollars * stress.get(tr.ticker, 0.25)
-        out.append(
-            PositionSizing(
-                ticker=tr.ticker,
-                dollars=tr.dollars,
-                weight=state.proposal.target_weights.get(tr.ticker, 0.0),
-                months_of_expenses=round(months, 2),
-                stress_loss_dollars=round(loss, 2),
-                limiting_factor=LimitingFactor.INVESTABLE_CASH,
-                explanation=(
-                    f"{months:.1f} months of expenses; could lose about ${loss:,.0f} "
-                    f"in a 2022-style decline (placeholder; portfolio ${total:,.0f})"
-                ),
-            )
+    for ticker in buys:
+        detail = size_security(
+            run.problem,
+            run.result,
+            ticker,
+            monthly_expenses=state.profile.monthly_expenses,
+            investable_cash=cash.investable_now if cash else None,
+            loss_2022=stress.get(ticker),
+            monthly_surplus=cash.monthly_surplus if cash else None,
         )
+        if has_mu and any(ticker in v.long or ticker in v.short for v in run.views):
+            detail.size_by_confidence = size_by_confidence(
+                run.problem,
+                run.inputs.cov,
+                run.inputs.market_weights,
+                run.views,
+                ticker,
+                risk_aversion=run.bl.risk_aversion,
+            )
+        out.append(to_position_sizing(detail, funding_sources(trades, ticker), extra))
     return out

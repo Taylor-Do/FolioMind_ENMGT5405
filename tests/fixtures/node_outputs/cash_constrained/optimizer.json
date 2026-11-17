@@ -1,0 +1,171 @@
+{
+  "proposal": {
+    "round": 2,
+    "objective": "mean_variance",
+    "trades": [
+      {
+        "account_id": "taxable-1",
+        "ticker": "VTI",
+        "action": "sell",
+        "dollars": 290.92,
+        "shares": 1.0032,
+        "est_tax_cost": 9.62,
+        "rationale": "Trim VTI to 49.8% of the portfolio (taxable-1); estimated tax $10."
+      }
+    ],
+    "target_weights": {
+      "VTI": 0.4984,
+      "CASH": 0.5016
+    },
+    "expected_return": 0.030662,
+    "expected_volatility": 0.079746,
+    "turnover": 0.501586,
+    "total_tax_cost": 9.62,
+    "binding_constraints": [
+      "veto-r1-1"
+    ],
+    "relaxed_constraints": [],
+    "notes": [
+      "Objective: maximize risk-adjusted return (risk aversion 2.50; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated conservative tolerance.",
+      "Expected return is the Black-Litterman excess return over cash, with 0 agent view(s).",
+      "Assumed market inputs (illustrative, not market data): prices for VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "ef: met by the cash-flow engine (money set aside before optimizing).",
+      "Constraints: dd satisfied, veto-r1-1 binding, default-fund-cap satisfied."
+    ],
+    "sources": [
+      {
+        "name": "optimizer_agent",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
+      },
+      {
+        "name": "tax_engine",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+        "is_placeholder": false
+      },
+      {
+        "name": "market_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+        "is_placeholder": true
+      },
+      {
+        "name": "yfinance",
+        "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+        "retrieved_at": "2026-11-12T01:33:00.681204Z",
+        "detail": "holdings: {\"ticker\": \"VTI\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "market_inputs",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+        "is_placeholder": false
+      },
+      {
+        "name": "black_litterman",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "delta=2.5, tau=0.05, 0 view(s) used, 0 dropped",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "cvxpy (CLARABEL)",
+        "is_placeholder": false
+      }
+    ]
+  },
+  "negotiation_round": 2,
+  "activity": [
+    {
+      "agent": "optimizer",
+      "severity": "info",
+      "title": "Round 2: Risk veto turned into 1 new constraint(s)",
+      "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
+      "tickers": [],
+      "constraint_ids": [
+        "veto-r1-1"
+      ],
+      "sources": []
+    },
+    {
+      "agent": "optimizer",
+      "severity": "info",
+      "title": "Proposal round 2: 1 trade(s), expected excess return 3.1%, volatility 8.0%",
+      "detail": "Objective: maximize risk-adjusted return (risk aversion 2.50; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated conservative tolerance.",
+      "tickers": [
+        "VTI"
+      ],
+      "constraint_ids": [
+        "veto-r1-1"
+      ],
+      "sources": [
+        {
+          "name": "optimizer_agent",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "optimizer",
+      "severity": "warning",
+      "title": "Optimizer used assumed market inputs",
+      "detail": "prices for VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "market_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+          "is_placeholder": true
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "ef",
+      "kind": "emergency_fund",
+      "hard": true,
+      "value": 6.0,
+      "ticker": null,
+      "sector": null,
+      "description": "Keep six months of essential expenses in cash",
+      "source": "user"
+    },
+    {
+      "id": "dd",
+      "kind": "max_drawdown",
+      "hard": true,
+      "value": 0.1,
+      "ticker": null,
+      "sector": null,
+      "description": "Respect the profile drawdown tolerance",
+      "source": "user"
+    },
+    {
+      "id": "veto-r1-1",
+      "kind": "max_drawdown",
+      "hard": true,
+      "value": 0.08,
+      "ticker": null,
+      "sector": null,
+      "description": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
+      "source": "risk"
+    }
+  ]
+}

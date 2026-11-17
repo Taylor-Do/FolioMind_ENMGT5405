@@ -1,0 +1,14 @@
+{
+  "sanitized_request": "My emergency savings are low. Should I invest my next paycheck?",
+  "activity": [
+    {
+      "agent": "sanitizer",
+      "severity": "info",
+      "title": "Request checked for prompt injection (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

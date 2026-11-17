@@ -1,0 +1,17 @@
+{
+  "verification": {
+    "passed": true,
+    "checks": []
+  },
+  "activity": [
+    {
+      "agent": "verifier",
+      "severity": "info",
+      "title": "Verified 0 claim(s) (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

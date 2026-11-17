@@ -1,0 +1,28 @@
+{
+  "plan": {
+    "goal_summary": "Placeholder plan for Alex (employer stock): My job and most of my investments depend on Apple. How can I diversify?",
+    "steps": [
+      "Check exposure",
+      "Review risk",
+      "Scout vehicles",
+      "Research stocks",
+      "Optimize",
+      "Explain"
+    ],
+    "tickers_to_research": [
+      "AAPL"
+    ],
+    "questions_for_user": []
+  },
+  "activity": [
+    {
+      "agent": "advisor",
+      "severity": "info",
+      "title": "Plan drafted (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

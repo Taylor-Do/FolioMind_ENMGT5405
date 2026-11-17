@@ -2,109 +2,24 @@
   "recommendation": {
     "headline": "Placeholder recommendation",
     "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
-    "securities": [
-      {
-        "ticker": "VXUS",
-        "name": "VXUS",
-        "action": "buy",
-        "account_id": "taxable-1",
-        "sizing": {
-          "ticker": "VXUS",
-          "dollars": 1700.0,
-          "weight": 0.0143,
-          "months_of_expenses": 0.28,
-          "stress_loss_dollars": 346.12,
-          "limiting_factor": "investable_cash",
-          "limiting_constraint_id": null,
-          "explanation": "0.3 months of expenses; could lose about $346 in a 2022-style decline (placeholder; portfolio $116,950)",
-          "current_dollars": 0.0,
-          "trade_dollars": null,
-          "pct_of_investable": null,
-          "near_optimal_range": null,
-          "max_allowed_dollars": null,
-          "waterfall": [],
-          "risk_contribution": null,
-          "size_by_confidence": {},
-          "funding": [],
-          "staging_plan": [],
-          "sources": []
-        },
-        "rationale": "Placeholder rationale",
-        "risk_summary": "",
-        "exposure_notes": "",
-        "tax_impact": 0.0,
-        "peers": [],
-        "has_equity_report": false,
-        "sources": [
-          {
-            "name": "placeholder",
-            "url": null,
-            "retrieved_at": null,
-            "detail": "Fake scaffold data",
-            "is_placeholder": true
-          }
-        ]
-      },
-      {
-        "ticker": "MSFT",
-        "name": "MSFT",
-        "action": "buy",
-        "account_id": "taxable-1",
-        "sizing": {
-          "ticker": "MSFT",
-          "dollars": 300.0,
-          "weight": 0.1471,
-          "months_of_expenses": 0.05,
-          "stress_loss_dollars": 95.16,
-          "limiting_factor": "investable_cash",
-          "limiting_constraint_id": null,
-          "explanation": "0.1 months of expenses; could lose about $95 in a 2022-style decline (placeholder; portfolio $116,950)",
-          "current_dollars": 0.0,
-          "trade_dollars": null,
-          "pct_of_investable": null,
-          "near_optimal_range": null,
-          "max_allowed_dollars": null,
-          "waterfall": [],
-          "risk_contribution": null,
-          "size_by_confidence": {},
-          "funding": [],
-          "staging_plan": [],
-          "sources": []
-        },
-        "rationale": "Placeholder rationale",
-        "risk_summary": "",
-        "exposure_notes": "",
-        "tax_impact": 0.0,
-        "peers": [],
-        "has_equity_report": true,
-        "sources": [
-          {
-            "name": "placeholder",
-            "url": null,
-            "retrieved_at": null,
-            "detail": "Fake scaffold data",
-            "is_placeholder": true
-          }
-        ]
-      }
-    ],
+    "securities": [],
     "target_weights": {
-      "NVDA": 0.1412,
-      "MSFT": 0.1471,
-      "VOO": 0.2724,
-      "QQQ": 0.1072,
       "BND": 0.1227,
-      "VTI": 0.195,
-      "VXUS": 0.0143
+      "MSFT": 0.0755,
+      "NVDA": 0.0957,
+      "QQQ": 0.1072,
+      "VOO": 0.2724,
+      "VTI": 0.0597,
+      "CASH": 0.2668
     },
-    "expected_return": 0.065,
-    "expected_volatility": 0.15,
+    "expected_return": 0.034671,
+    "expected_volatility": 0.118644,
     "stress_loss_dollars": 19904.89,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
-        "binding": true,
+        "binding": false,
         "relaxed": false,
         "detail": "Keep 6 months of expenses in cash (placeholder check)"
       },
@@ -132,9 +47,16 @@
       {
         "constraint_id": "turnover",
         "met": true,
-        "binding": false,
+        "binding": true,
         "relaxed": false,
         "detail": "Trade at most 25% of the portfolio (placeholder check)"
+      },
+      {
+        "constraint_id": "veto-r1-1",
+        "met": true,
+        "binding": true,
+        "relaxed": false,
+        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8% (placeholder check)"
       }
     ],
     "tradeoffs": [

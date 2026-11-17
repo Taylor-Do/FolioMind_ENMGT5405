@@ -1,0 +1,64 @@
+{
+  "recommendation": {
+    "headline": "Placeholder recommendation",
+    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+    "securities": [],
+    "target_weights": {
+      "VTI": 0.4984,
+      "CASH": 0.5016
+    },
+    "expected_return": 0.030662,
+    "expected_volatility": 0.079746,
+    "stress_loss_dollars": 129.98,
+    "constraint_statuses": [
+      {
+        "constraint_id": "ef",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Keep six months of essential expenses in cash (placeholder check)"
+      },
+      {
+        "constraint_id": "dd",
+        "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Respect the profile drawdown tolerance (placeholder check)"
+      },
+      {
+        "constraint_id": "veto-r1-1",
+        "met": true,
+        "binding": true,
+        "relaxed": false,
+        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+      }
+    ],
+    "tradeoffs": [
+      "Placeholder trade-off"
+    ],
+    "benchmark_ticker": null,
+    "benchmark_expected_return": null,
+    "benchmark_expected_volatility": null,
+    "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
+    "sources": [
+      {
+        "name": "placeholder",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Fake scaffold data",
+        "is_placeholder": true
+      }
+    ]
+  },
+  "activity": [
+    {
+      "agent": "advisor",
+      "severity": "info",
+      "title": "Recommendation explained (placeholder)",
+      "detail": "",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": []
+    }
+  ]
+}

@@ -1,12 +1,56 @@
-# Equity research tools (Merge #4)
+# Equity research (Merge #4 tools, Merge #7 agent)
 
-Owner: Nishitha Bodipati. Deterministic; no LLM. The Equity Analyst agent (Merge #8) interprets these outputs.
+Owner: Nishitha Bodipati. The tools are deterministic (no LLM). The Equity Analyst node interprets them.
+
+## The Equity Analyst node (`app/agents/research_equity.py`)
+
+For each ticker in `plan.tickers_to_research`:
+
+1. `gather(ticker)` runs every tool (evidence bundle, also printed by `scripts/equity_deep_dive.py`).
+2. Claude (`config/models.yaml` `equity_analyst`) reads that evidence and returns a structured
+   `AnalystNarrative`: summary, bull and bear cases, up to 4 key risks, an optional revised base-case
+   growth / FCF margin with a reason, a confidence adjustment and a one-line view rationale.
+3. A proposed base case goes back through `valuation.value_company`. If it is outside the company's history
+   the tool rejects it, Claude gets the error and one retry, and after that the history-based defaults stand.
+4. The View comes from the final valuation through `rule_based_view`. Claude may only move its confidence
+   (-0.15 to +0.10); a Beneish flag or Altman distress lowers it by 0.10 each; config `views` caps it.
+
+Guarantees: every number shown (prices, fair values, scores, the view's expected return) comes from a tool.
+Cited risk headings must match the filing (others are dropped and logged). Filing text goes through
+`app/guardrails/sanitize.py` and is fenced as `<untrusted_filing_text>` in the prompt. Without an LLM
+(`FOLIOMIND_PLACEHOLDER=1`, no `ANTHROPIC_API_KEY`, or a model error) the same report is built from
+templates, so CI and the offline demo always run. Tickers without data get an honest "unavailable" report.
+
+Robustness (each item has a regression test in `tests/test_equity_agent.py`):
+
+- Model output is validated and bounded before use: non-finite numbers become 0/None, text fields are cut
+  to fixed lengths and stripped of markdown links and HTML (the dashboard renders markdown), at most 4
+  unique key risks. `None` or malformed output, errors and calls over 60 s fall back to the template.
+- A View's expected return and confidence are always finite and capped; a non-positive fair value gives
+  no view instead of a crash.
+- Provider data is checked section by section: a bad price, share count, beta, rate, malformed source
+  metadata or a failing tool marks only that part unavailable. Implausible beta (outside -0.5 to 3.5) or
+  risk-free rate (outside -1% to 20%) is replaced by a labeled default. Banks and insurers get no DCF.
+- Tickers are normalized (trimmed, upper case, blanks and duplicates removed); one failing ticker never
+  stops the graph.
+- Number grounding: every number in the model's summary, bull/bear cases, risk notes and view rationale
+  must match a value in the evidence (normal rounding allowed). A field with an unsupported number is
+  replaced by its template version and logged. This catches made-up figures; it cannot prove a real
+  number is used in the right context, which is what the verifier and the user's own reading are for.
+- Fuzzed with 2,000 random or hostile model outputs and 14 kinds of malformed provider data: no crash, no
+  non-finite or uncapped View, no invented risk heading.
+
+Where things go in `EquityReport` (no schema change): `summary`; `quality`; `valuation`; `risk_factors`
+(category marked "new this year" when new in the latest 10-K); `views`; `findings` holds Bull case, Bear
+case, What the price implies, Piotroski (failed signals listed), Altman/Beneish warnings, new risk factors,
+proposal accepted/rejected, unavailable data, and whether Claude or templates wrote the narrative.
 
 ## Try it
 
 ```bash
 python scripts/equity_deep_dive.py AAPL          # offline summary from the genuine SEC/Yahoo recordings
-python scripts/equity_deep_dive.py AAPL --json   # full evidence bundle the agent will read
+python scripts/equity_deep_dive.py AAPL --json   # full evidence bundle the agent reads
+python scripts/equity_deep_dive.py AAPL --agent  # the agent's EquityReport (Claude if enabled)
 python scripts/record_equity_cassette.py         # live: adds Apple's last two 10-K risk-factor sections
                                                  # (append-only: existing recordings are never replaced)
 ```
@@ -15,7 +59,7 @@ python scripts/record_equity_cassette.py         # live: adds Apple's last two 1
 
 | You | Use | Notes |
 |---|---|---|
-| Anastasia (optimizer) | `valuation.rule_based_view(result, piotroski)` returns a capped `View` | Use it to test Black-Litterman now; it is also ablation arm A (no-LLM views) |
+| Anastasia (optimizer) | `valuation.rule_based_view(result, piotroski)` returns a capped `View` | The Equity Analyst's View starts from it. For the design's ablations, arm A (rule-based pipeline) uses no views at all, and the view ablation compares prior-only with the agent's Views |
 | Anjana (cards) | `collect_evidence(ticker)` in `app/agents/research_equity.py` | Piotroski signals (itemized), Altman/Beneish components, margin history, sensitivity grid, risk-factor diff; `unavailable` lists fields to show as "unavailable" |
 | Taylor (verifier) | `FinancialHistory.sources_for(metrics, years)` | Each `Source.detail` carries the 10-K accession number |
 | Max (sanitizer) | Risk-factor bodies are untrusted filing text | Sanitize before they reach an LLM |
@@ -45,7 +89,9 @@ Citi's 2023 vs 2025 diff finds the dropped LIBOR risk and treats a rewritten cre
 
 ## Known limits
 
-- 10-K risk factors are not yet in the cassette (SEC was unreachable from the build sandbox); run the recorder.
+- Offline recordings cover Apple only. MSFT and NVDA (mid_career persona) show "research unavailable" until
+  `python scripts/record_equity_cassette.py AAPL MSFT NVDA` is run on a machine that can reach SEC.
+- 10-K risk factors are not yet in the cassette (SEC was unreachable from the build sandbox); same command.
 - Risk factors that live in a separate exhibit (annual report) are reported unavailable, not fetched.
 - A page footer printed inside a paragraph (rare; seen once in Bank of America) can remain in that body.
 - Finnhub signals in the cassette are illustrative and flagged `is_placeholder`.

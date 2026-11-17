@@ -2,141 +2,79 @@
   "equity_reports": [
     {
       "ticker": "MSFT",
-      "company_name": "MSFT Inc. (placeholder)",
-      "summary": "Placeholder deep dive.",
+      "company_name": "MSFT",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
       "quality": {
-        "piotroski_f": 6,
-        "altman_z": 4.2,
-        "roic": 0.0918
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
       },
-      "valuation": {
-        "current_price": 430.0,
-        "bear_value": 301.0,
-        "base_value": 451.5,
-        "bull_value": 602.0,
-        "reverse_dcf_implied_growth": 0.09,
-        "assumptions": {}
-      },
-      "risk_factors": [
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
         {
-          "title": "Competition",
-          "summary": "Placeholder risk factor",
-          "category": "market"
-        }
-      ],
-      "analyst_signals": {
-        "consensus": "buy",
-        "target_price_mean": 473.0,
-        "num_analysts": 30,
-        "insider_net_shares_90d": null
-      },
-      "views": [
-        {
-          "id": "eq-MSFT-1",
-          "kind": "absolute",
-          "long": [
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "sec_company_facts: OfflineDataMissing, sec_submissions: OfflineDataMissing, yfinance_profile: OfflineDataMissing",
+          "tickers": [
             "MSFT"
           ],
-          "short": [],
-          "expected_return": 0.06,
-          "confidence": 0.4,
-          "rationale": "Placeholder view",
-          "source_agent": "equity_analyst",
-          "sources": [
-            {
-              "name": "placeholder",
-              "url": null,
-              "retrieved_at": null,
-              "detail": "Fake scaffold data",
-              "is_placeholder": true
-            }
-          ]
+          "constraint_ids": [],
+          "sources": []
         }
       ],
-      "findings": [],
-      "sources": [
-        {
-          "name": "placeholder",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Fake scaffold data",
-          "is_placeholder": true
-        }
-      ]
+      "sources": []
     },
     {
       "ticker": "NVDA",
-      "company_name": "NVDA Inc. (placeholder)",
-      "summary": "Placeholder deep dive.",
+      "company_name": "NVDA",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
       "quality": {
-        "piotroski_f": 6,
-        "altman_z": 4.2,
-        "roic": 0.2443
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
       },
-      "valuation": {
-        "current_price": 140.0,
-        "bear_value": 98.0,
-        "base_value": 147.0,
-        "bull_value": 196.0,
-        "reverse_dcf_implied_growth": 0.09,
-        "assumptions": {}
-      },
-      "risk_factors": [
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
         {
-          "title": "Competition",
-          "summary": "Placeholder risk factor",
-          "category": "market"
-        }
-      ],
-      "analyst_signals": {
-        "consensus": "buy",
-        "target_price_mean": 154.0,
-        "num_analysts": 30,
-        "insider_net_shares_90d": null
-      },
-      "views": [
-        {
-          "id": "eq-NVDA-1",
-          "kind": "absolute",
-          "long": [
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "sec_company_facts: OfflineDataMissing, sec_submissions: OfflineDataMissing, yfinance_profile: OfflineDataMissing",
+          "tickers": [
             "NVDA"
           ],
-          "short": [],
-          "expected_return": 0.06,
-          "confidence": 0.4,
-          "rationale": "Placeholder view",
-          "source_agent": "equity_analyst",
-          "sources": [
-            {
-              "name": "placeholder",
-              "url": null,
-              "retrieved_at": null,
-              "detail": "Fake scaffold data",
-              "is_placeholder": true
-            }
-          ]
+          "constraint_ids": [],
+          "sources": []
         }
       ],
-      "findings": [],
-      "sources": [
-        {
-          "name": "placeholder",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Fake scaffold data",
-          "is_placeholder": true
-        }
-      ]
+      "sources": []
     }
   ],
   "activity": [
     {
       "agent": "equity_analyst",
       "severity": "info",
-      "title": "Deep-dived 2 stock(s) (placeholder)",
-      "detail": "",
+      "title": "MSFT: research unavailable",
+      "detail": "sec_company_facts: OfflineDataMissing, sec_submissions: OfflineDataMissing, yfinance_profile: OfflineDataMissing",
       "tickers": [
-        "MSFT",
+        "MSFT"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "NVDA: research unavailable",
+      "detail": "sec_company_facts: OfflineDataMissing, sec_submissions: OfflineDataMissing, yfinance_profile: OfflineDataMissing",
+      "tickers": [
         "NVDA"
       ],
       "constraint_ids": [],

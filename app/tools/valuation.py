@@ -16,6 +16,7 @@ already assume?" and compares it with how often the company actually grew that f
 
 from __future__ import annotations
 
+import math
 import statistics
 from dataclasses import asdict, dataclass, field, replace
 from datetime import date
@@ -188,15 +189,25 @@ def validate_assumptions(inputs: DCFInputs, ranges: HistoricalRanges) -> None:
 # ---------------------------------------------------------------------------
 
 
+# Inputs outside these ranges are treated as bad data (assumed defaults, with a note), not used.
+PLAUSIBLE_BETA = (-0.5, 3.5)
+PLAUSIBLE_RISK_FREE = (-0.01, 0.20)
+
+
+def _plausible(value, bounds: tuple[float, float]) -> bool:
+    return isinstance(value, int | float) and math.isfinite(value) and bounds[0] <= value <= bounds[1]
+
+
 def capm_discount_rate(beta: float | None, risk_free: float | None) -> tuple[float, list[str]]:
     s = _settings()
     notes = []
-    if risk_free is None:
+    if not _plausible(risk_free, PLAUSIBLE_RISK_FREE):
+        reason = "FRED DGS10 unavailable" if risk_free is None else f"reported value {risk_free!r} implausible"
         risk_free = s["default_risk_free"]
-        notes.append(f"risk-free rate assumed at {risk_free:.1%} (FRED DGS10 unavailable)")
-    if beta is None:
+        notes.append(f"risk-free rate assumed at {risk_free:.1%} ({reason})")
+    if not _plausible(beta, PLAUSIBLE_BETA):
+        notes.append("beta unavailable; assumed 1.0" if beta is None else f"beta {beta!r} implausible; assumed 1.0")
         beta = 1.0
-        notes.append("beta unavailable; assumed 1.0")
     low, high = s["discount_rate_bounds"]
     rate = min(max(risk_free + beta * s["equity_risk_premium"], low), high)
     return rate, notes
@@ -382,8 +393,8 @@ def value_company(
     `price` and `beta` come from yfinance `profile`; `risk_free` is FRED DGS10 / 100.
     `shares` defaults to the latest diluted weighted-average share count from the 10-K.
     """
-    if price <= 0:
-        raise ValueError("price must be positive")
+    if not isinstance(price, int | float) or not math.isfinite(price) or price <= 0:
+        raise ValueError("price must be a positive finite number")
     ranges = historical_ranges(h)
     rate, notes = capm_discount_rate(beta, risk_free)
     share_count = shares or h.value("diluted_shares", h.latest)
@@ -424,7 +435,7 @@ def value_company(
 
 
 # ---------------------------------------------------------------------------
-# Rule-based view: the no-LLM baseline for the Black-Litterman ablation
+# Rule-based view: the deterministic view the Equity Analyst starts from (and falls back to without an LLM)
 # ---------------------------------------------------------------------------
 
 
@@ -443,11 +454,16 @@ def rule_based_view(
     and the reverse DCF asking for growth the company has often achieved (+0.05) or rarely (-0.05).
     Returns None when the base case is within 5% of the price ("no view" is a valid answer).
 
-    This is ablation arm A in the design ("rule-based pipeline"), and test input for the optimizer.
+    The Equity Analyst derives its View from this (the model may only adjust confidence), and it is the
+    View used when no LLM is available. Note the design's ablation arm A ("rule-based pipeline") uses
+    Black-Litterman with *no* views; this function is not that baseline.
     """
     caps = load_config("thresholds").get("views", {})
     horizon = _settings()["view_horizon_years"]
-    gap = valuation.values["base"] / valuation.current_price
+    base = valuation.values["base"]
+    if not math.isfinite(base) or base <= 0:
+        return None  # equity value wiped out by debt in the model: no meaningful return to state
+    gap = base / valuation.current_price
     if abs(gap - 1) < 0.05:
         return None
     expected = gap ** (1 / horizon) - 1

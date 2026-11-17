@@ -128,7 +128,9 @@ use the same retry path. SEC calls are serialized within this process and spaced
 apart; multiple processes must coordinate their own shared limit. Error messages omit credentials.
 
 `app.report.peers.select_peers(ticker, limit=3)` returns other instruments of the same configured
-asset class and type, sorted by indicative expense ratio then ticker. Unknown symbols return
+asset class and type. Matching `comparison_exposure` tags rank first, unknown tags next,
+then different tags; target-date peers rank by nearest configured `target_year` before
+indicative expense ratio and ticker. Tags describe mandates, not measured holdings overlap. Unknown symbols return
 `[]`; self is excluded. These are comparison candidates, not substitutes or recommendations;
 target-date vintages and individual technology companies can differ substantially in risk.
 Universe fees are indicative configuration examples; verify current prospectuses before live use.
@@ -163,3 +165,18 @@ API references: [Yahoo/yfinance](https://ranaroussi.github.io/yfinance/reference
 [Finnhub](https://finnhub.io/docs/api),
 [FRED](https://fred.stlouisfed.org/docs/api/fred/series_observations.html),
 [Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search).
+
+## Vehicle Scout
+
+The graph runs `exposure -> risk_pre -> vehicle_scout`; Scout reads `state.exposure`,
+not raw holdings or `risk_pre`. The current exposure node is still a placeholder with an
+explicit international-equity gap. The pure exposure tool leaves gaps empty. Scout preserves
+explicit gaps (including unsupported ones, which produce findings). Only when gaps are empty
+and every positive reported asset-class weight is U.S. equity does it infer an international
+equity comparison gap. Empty, unknown, cash/bond, or internationally diversified class maps
+do not trigger this fallback. This is a comparison heuristic, not a target allocation.
+
+Candidates retain the shared VehicleShortlist schema and use curated class descriptions and
+indicative fees, with config/tool and upstream exposure sources. Class lenses flag missing
+duration, tracking, liquidity and tax evidence; they do not estimate those measures. No live
+fund validation or LLM is used. Empty shortlists are valid and consumers must handle them.

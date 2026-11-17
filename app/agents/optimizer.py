@@ -28,7 +28,11 @@ def optimizer_node(state: FolioState) -> dict:
     rnd = state.negotiation_round + 1
     cash = state.cashflow.investable_now if state.cashflow else 0.0
     account_id = state.accounts[0].id
-    fund = state.vehicle_shortlist.candidates[0].ticker if state.vehicle_shortlist else "VTI"
+    fund = (
+        state.vehicle_shortlist.candidates[0].ticker
+        if state.vehicle_shortlist and state.vehicle_shortlist.candidates
+        else "VTI"
+    )
     stocks = individual_stocks(state)
     stock_share = 0.3 / rnd if stocks else 0.0
 

@@ -1,0 +1,64 @@
+{
+    "id":  "cash_constrained",
+    "request":  "My emergency savings are low. Should I invest my next paycheck?",
+    "profile":  {
+                    "name":  "Morgan (cash reserve gap)",
+                    "age":  27,
+                    "annual_income":  58000,
+                    "monthly_expenses":  3500,
+                    "monthly_savings":  100,
+                    "emergency_fund_months":  6,
+                    "risk_tolerance":  "conservative",
+                    "max_drawdown_tolerance":  0.1,
+                    "investment_horizon_years":  30,
+                    "filing_status":  "single",
+                    "state":  "NY",
+                    "employer":  null,
+                    "employer_ticker":  null,
+                    "employer_industry":  null,
+                    "planned_purchases":  [
+
+                                          ]
+                },
+    "accounts":  [
+                     {
+                         "lots":  [
+                                      {
+                                          "shares":  2,
+                                          "ticker":  "VTI",
+                                          "acquired":  "2024-05-01",
+                                          "cost_basis_per_share":  150
+                                      }
+                                  ],
+                         "cash_balance":  0,
+                         "name":  "Brokerage",
+                         "id":  "taxable-1",
+                         "type":  "taxable"
+                     },
+                     {
+                         "lots":  [
+
+                                  ],
+                         "cash_balance":  2500,
+                         "name":  "Savings",
+                         "id":  "cash-1",
+                         "type":  "cash"
+                     }
+                 ],
+    "constraints":  [
+                        {
+                            "hard":  true,
+                            "description":  "Keep six months of essential expenses in cash",
+                            "id":  "ef",
+                            "value":  6,
+                            "kind":  "emergency_fund"
+                        },
+                        {
+                            "hard":  true,
+                            "description":  "Respect the profile drawdown tolerance",
+                            "id":  "dd",
+                            "value":  0.1,
+                            "kind":  "max_drawdown"
+                        }
+                    ]
+}

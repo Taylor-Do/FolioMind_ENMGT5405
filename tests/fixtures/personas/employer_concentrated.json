@@ -1,0 +1,72 @@
+{
+    "id":  "employer_concentrated",
+    "request":  "My job and most of my investments depend on Apple. How can I diversify?",
+    "profile":  {
+                    "name":  "Alex (employer stock)",
+                    "age":  38,
+                    "annual_income":  220000,
+                    "monthly_expenses":  6500,
+                    "monthly_savings":  4500,
+                    "emergency_fund_months":  6,
+                    "risk_tolerance":  "growth",
+                    "max_drawdown_tolerance":  0.25,
+                    "investment_horizon_years":  22,
+                    "filing_status":  "single",
+                    "state":  "NY",
+                    "employer":  "Apple",
+                    "employer_ticker":  "AAPL",
+                    "employer_industry":  "Technology",
+                    "planned_purchases":  [
+
+                                          ]
+                },
+    "accounts":  [
+                     {
+                         "lots":  [
+                                      {
+                                          "shares":  700,
+                                          "ticker":  "AAPL",
+                                          "acquired":  "2024-05-01",
+                                          "cost_basis_per_share":  150
+                                      }
+                                  ],
+                         "cash_balance":  0,
+                         "name":  "Brokerage",
+                         "id":  "taxable-1",
+                         "type":  "taxable"
+                     },
+                     {
+                         "lots":  [
+
+                                  ],
+                         "cash_balance":  60000,
+                         "name":  "Savings",
+                         "id":  "cash-1",
+                         "type":  "cash"
+                     }
+                 ],
+    "constraints":  [
+                        {
+                            "hard":  true,
+                            "description":  "Keep six months of essential expenses in cash",
+                            "id":  "ef",
+                            "value":  6,
+                            "kind":  "emergency_fund"
+                        },
+                        {
+                            "hard":  true,
+                            "description":  "Respect the profile drawdown tolerance",
+                            "id":  "dd",
+                            "value":  0.25,
+                            "kind":  "max_drawdown"
+                        },
+                        {
+                            "id":  "employer-cap",
+                            "ticker":  "AAPL",
+                            "description":  "Cap employer exposure at 10 percent",
+                            "value":  0.1,
+                            "kind":  "max_position_weight",
+                            "hard":  true
+                        }
+                    ]
+}

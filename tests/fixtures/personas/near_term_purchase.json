@@ -1,0 +1,75 @@
+{
+    "id":  "near_term_purchase",
+    "request":  "Protect my home down payment for next year while investing the rest.",
+    "profile":  {
+                    "name":  "Casey (home buyer)",
+                    "age":  29,
+                    "annual_income":  130000,
+                    "monthly_expenses":  4000,
+                    "monthly_savings":  2500,
+                    "emergency_fund_months":  6,
+                    "risk_tolerance":  "moderate",
+                    "max_drawdown_tolerance":  0.15,
+                    "investment_horizon_years":  15,
+                    "filing_status":  "single",
+                    "state":  "NY",
+                    "employer":  null,
+                    "employer_ticker":  null,
+                    "employer_industry":  null,
+                    "planned_purchases":  [
+                                              {
+                                                  "amount":  80000,
+                                                  "target_date":  "2027-09-01",
+                                                  "name":  "Home down payment"
+                                              }
+                                          ]
+                },
+    "accounts":  [
+                     {
+                         "lots":  [
+                                      {
+                                          "shares":  50,
+                                          "ticker":  "VTI",
+                                          "acquired":  "2024-05-01",
+                                          "cost_basis_per_share":  150
+                                      }
+                                  ],
+                         "cash_balance":  0,
+                         "name":  "Brokerage",
+                         "id":  "taxable-1",
+                         "type":  "taxable"
+                     },
+                     {
+                         "lots":  [
+
+                                  ],
+                         "cash_balance":  115000,
+                         "name":  "Savings",
+                         "id":  "cash-1",
+                         "type":  "cash"
+                     }
+                 ],
+    "constraints":  [
+                        {
+                            "hard":  true,
+                            "description":  "Keep six months of essential expenses in cash",
+                            "id":  "ef",
+                            "value":  6,
+                            "kind":  "emergency_fund"
+                        },
+                        {
+                            "hard":  true,
+                            "description":  "Respect the profile drawdown tolerance",
+                            "id":  "dd",
+                            "value":  0.15,
+                            "kind":  "max_drawdown"
+                        },
+                        {
+                            "hard":  true,
+                            "description":  "Reserve the home down payment",
+                            "id":  "house",
+                            "value":  80000,
+                            "kind":  "planned_purchase"
+                        }
+                    ]
+}

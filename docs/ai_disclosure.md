@@ -40,3 +40,5 @@ code, text or design, and whenever you fix a failure it caused.
 
 <!-- Which agents call an LLM, which model (config/models.yaml), and what guardrails check them
      (sanitizer, verifier, constraint checker, Risk veto). -->
+
+| 2026-11-17 | Anjana Solipuram | OpenAI Codex | Drafted dashboard v1, evidence joins, four additional fictional personas and UI/card regression tests | Windows application control blocked the new virtual environment interpreter; initial UI test used a working-directory-dependent path | Used an existing interpreter with workspace-local dependencies for verification; changed UI tests to resolve the app path from the test file. Human review of the dashboard and fictional personas remains pending. |

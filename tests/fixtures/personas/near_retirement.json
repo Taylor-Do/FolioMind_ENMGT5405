@@ -1,0 +1,64 @@
+{
+    "id":  "near_retirement",
+    "request":  "I plan to retire in five years. Help me reduce portfolio risk.",
+    "profile":  {
+                    "name":  "Riley (near retirement)",
+                    "age":  61,
+                    "annual_income":  110000,
+                    "monthly_expenses":  4500,
+                    "monthly_savings":  1800,
+                    "emergency_fund_months":  6,
+                    "risk_tolerance":  "conservative",
+                    "max_drawdown_tolerance":  0.12,
+                    "investment_horizon_years":  5,
+                    "filing_status":  "single",
+                    "state":  "NY",
+                    "employer":  null,
+                    "employer_ticker":  null,
+                    "employer_industry":  null,
+                    "planned_purchases":  [
+
+                                          ]
+                },
+    "accounts":  [
+                     {
+                         "lots":  [
+                                      {
+                                          "shares":  900,
+                                          "ticker":  "BND",
+                                          "acquired":  "2024-05-01",
+                                          "cost_basis_per_share":  150
+                                      }
+                                  ],
+                         "cash_balance":  0,
+                         "name":  "Brokerage",
+                         "id":  "taxable-1",
+                         "type":  "taxable"
+                     },
+                     {
+                         "lots":  [
+
+                                  ],
+                         "cash_balance":  65000,
+                         "name":  "Savings",
+                         "id":  "cash-1",
+                         "type":  "cash"
+                     }
+                 ],
+    "constraints":  [
+                        {
+                            "hard":  true,
+                            "description":  "Keep six months of essential expenses in cash",
+                            "id":  "ef",
+                            "value":  6,
+                            "kind":  "emergency_fund"
+                        },
+                        {
+                            "hard":  true,
+                            "description":  "Respect the profile drawdown tolerance",
+                            "id":  "dd",
+                            "value":  0.12,
+                            "kind":  "max_drawdown"
+                        }
+                    ]
+}

@@ -1,5 +1,6 @@
 # Curated educational comparison list, not recommendations. Fees are indicative
 # decimals and must be refreshed from fund prospectuses before live use.
+# Comparison tags describe the configured mandates, not measured holdings overlap.
 version: 1
 benchmark:
   ticker: VLXVX
@@ -8,10 +9,10 @@ asset_classes:
   us_equity:
     description: Broad US equity index funds
     instruments:
-      - {ticker: VTI, name: Vanguard Total Stock Market ETF, type: etf, expense_ratio: 0.0003}
-      - {ticker: ITOT, name: iShares Core S&P Total US Stock Market ETF, type: etf, expense_ratio: 0.0003}
-      - {ticker: SCHB, name: Schwab US Broad Market ETF, type: etf, expense_ratio: 0.0003}
-      - {ticker: VOO, name: Vanguard S&P 500 ETF, type: etf, expense_ratio: 0.0003}
+      - {ticker: VTI, comparison_exposure: total_us_market, name: Vanguard Total Stock Market ETF, type: etf, expense_ratio: 0.0003}
+      - {ticker: ITOT, comparison_exposure: total_us_market, name: iShares Core S&P Total US Stock Market ETF, type: etf, expense_ratio: 0.0003}
+      - {ticker: SCHB, comparison_exposure: total_us_market, name: Schwab US Broad Market ETF, type: etf, expense_ratio: 0.0003}
+      - {ticker: VOO, comparison_exposure: us_large_cap, name: Vanguard S&P 500 ETF, type: etf, expense_ratio: 0.0003}
   international_equity:
     description: Broad developed and emerging market equity
     instruments:
@@ -45,8 +46,8 @@ asset_classes:
   target_date:
     description: Diversified lifecycle mutual funds; vintages have different glide paths
     instruments:
-      - {ticker: VLXVX, name: Vanguard Target Retirement 2065 Fund, type: mutual_fund, expense_ratio: 0.0008}
-      - {ticker: VFIFX, name: Vanguard Target Retirement 2050 Fund, type: mutual_fund, expense_ratio: 0.0008}
+      - {ticker: VLXVX, comparison_exposure: target_date, target_year: 2065, name: Vanguard Target Retirement 2065 Fund, type: mutual_fund, expense_ratio: 0.0008}
+      - {ticker: VFIFX, comparison_exposure: target_date, target_year: 2050, name: Vanguard Target Retirement 2050 Fund, type: mutual_fund, expense_ratio: 0.0008}
   technology_equity:
     description: Concentrated growth index ETFs
     instruments:

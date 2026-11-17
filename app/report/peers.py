@@ -12,6 +12,26 @@ def select_peers(ticker: str, limit: int = 3) -> list[str]:
         target = next((item for item in instruments if item["ticker"] == ticker), None)
         if target is not None:
             peers = [item for item in instruments if item["ticker"] != ticker and item["type"] == target["type"]]
-            peers.sort(key=lambda item: (item.get("expense_ratio", float("inf")), item["ticker"]))
+
+            def comparison_key(item, target=target):
+                # Missing metadata is unknown, not evidence of a match. Class/type
+                # membership remains the eligibility boundary for comparisons.
+                target_exposure = target.get("comparison_exposure")
+                exposure_rank = (
+                    0
+                    if target_exposure and item.get("comparison_exposure") == target_exposure
+                    else 1
+                    if not target_exposure or not item.get("comparison_exposure")
+                    else 2
+                )
+                vintage = target.get("target_year")
+                distance = (
+                    abs(item["target_year"] - vintage)
+                    if vintage is not None and item.get("target_year") is not None
+                    else float("inf")
+                )
+                return exposure_rank, distance, item.get("expense_ratio", float("inf")), item["ticker"]
+
+            peers.sort(key=comparison_key)
             return [item["ticker"] for item in peers[:limit]]
     return []

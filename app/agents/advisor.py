@@ -1,6 +1,6 @@
 """Financial Advisor agent: plans the run, then explains the final recommendation.
 
-Owner: Taylor Do (real LLM version merges Nov 20).
+Owner: Taylor Do (real LLM version merges Nov 19, Merge #12).
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from app.schemas import (
     PortfolioRecommendation,
     RecommendationAction,
     SecurityRecommendation,
+    TradeAction,
 )
 
 
@@ -41,7 +42,10 @@ def advisor_explain_node(state: FolioState) -> dict:
             ticker=s.ticker,
             name=s.ticker,
             action=RecommendationAction.BUY,
-            account_id=state.accounts[0].id,
+            account_id=next(
+                (t.account_id for t in state.proposal.trades if t.ticker == s.ticker and t.action == TradeAction.BUY),
+                None,
+            ),
             sizing=s,
             rationale="Placeholder rationale",
             has_equity_report=s.ticker in researched,
@@ -52,7 +56,7 @@ def advisor_explain_node(state: FolioState) -> dict:
     stress = state.risk_post.stress_test.portfolio_loss_dollars if state.risk_post else 0.0
     rec = PortfolioRecommendation(
         headline="Placeholder recommendation",
-        summary="This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+        summary="This is fake scaffold output. Real explanations arrive with the Nov 19 integration merge.",
         securities=securities,
         target_weights=state.proposal.target_weights,
         expected_return=state.proposal.expected_return,

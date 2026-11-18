@@ -1,17 +1,98 @@
 {
   "verification": {
     "passed": true,
-    "checks": []
+    "checks": [
+      {
+        "claim": "Target weights equal the optimizer's proposal",
+        "status": "supported",
+        "evidence": "proposal round 2",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Expected return 3.47% and volatility 11.86%",
+        "status": "supported",
+        "evidence": "optimizer: 3.47% / 11.86%",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Scenario loss $19,905",
+        "status": "supported",
+        "evidence": "risk review (2022): $19,905",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Constraint statuses shown to the user equal the checker's",
+        "status": "supported",
+        "evidence": "6/6 met per the constraint checker",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The proposal respects every hard constraint",
+        "status": "supported",
+        "evidence": "deterministic checker passed",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The fixed educational disclaimer is attached",
+        "status": "supported",
+        "evidence": "disclaimer text is set by code, not by the Advisor",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      }
+    ]
   },
   "activity": [
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 0 claim(s) (placeholder)",
+      "title": "Verified 6/6 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

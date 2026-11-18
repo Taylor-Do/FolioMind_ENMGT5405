@@ -3,10 +3,184 @@
     "passed": true,
     "checks": [
       {
-        "claim": "16.8 months of expenses; could lose about $22,233 in a 2022-style decline; 60% of dollars but 85% of portfolio risk",
+        "claim": "[VXUS sizing] 16.8 months of expenses",
         "status": "supported",
-        "evidence": "Placeholder: not actually checked",
-        "source": null
+        "evidence": "16.8 months = recommendation.securities[0].sizing.months_of_expenses (16.8)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VXUS sizing] could lose about $22,233 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$22,233 = recommendation.securities[0].sizing.stress_loss_dollars (22,233.1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VXUS sizing] 60% of dollars but 85% of portfolio risk",
+        "status": "supported",
+        "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 85% = recommendation.securities[0].sizing.risk_contribution (0.847)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Target weights equal the optimizer's proposal",
+        "status": "supported",
+        "evidence": "proposal round 2",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Expected return 4.15% and volatility 11.90%",
+        "status": "supported",
+        "evidence": "optimizer: 4.15% / 11.90%",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Scenario loss $34,245",
+        "status": "supported",
+        "evidence": "risk review (2022): $34,245",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Constraint statuses shown to the user equal the checker's",
+        "status": "supported",
+        "evidence": "4/4 met per the constraint checker",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The proposal respects every hard constraint",
+        "status": "supported",
+        "evidence": "deterministic checker passed",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The fixed educational disclaimer is attached",
+        "status": "supported",
+        "evidence": "disclaimer text is set by code, not by the Advisor",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VXUS: sizing panel is for VXUS",
+        "status": "supported",
+        "evidence": "sizing.ticker = VXUS",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VXUS: action 'buy' matches a proposed buy",
+        "status": "supported",
+        "evidence": "buy $109,200 in taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VXUS: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VXUS: recommendation cites a source",
+        "status": "supported",
+        "evidence": "placeholder, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "View eq-AAPL-1 (AAPL) is within the caps",
+        "status": "supported",
+        "evidence": "return -15.0% (cap \u00b115%), confidence 0.40 (cap 0.80)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "View eq-AAPL-1 cites evidence",
+        "status": "supported",
+        "evidence": "company_facts: {\"cik\": \"0000320193\"}, submissions: {\"cik\": \"0000320193\"}, profile: {\"ticker\": \"AAPL\"}, accession 0000320193-26-000026, filed 2026-11-03, rule_based_view: base gap -55.9% over 3y",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
       }
     ]
   },
@@ -14,11 +188,19 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 1 claim(s) (placeholder)",
+      "title": "Verified 15/15 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "recommendation": {
     "headline": "Placeholder recommendation",
-    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 19 integration merge.",
     "securities": [
       {
         "ticker": "VXUS",
@@ -109,35 +109,35 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep 6 months of expenses in cash (placeholder check)"
+        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $16,500 vs required emergency fund $19,200 (already short by $2,700; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "deposit",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve $4,000 for the June 2027 security deposit (placeholder check)"
+        "detail": "Reserve $4,000 for the June 2027 security deposit: Liquid cash after trades $16,500 vs required emergency fund + near-term purchases $23,200 (already short by $6,700; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 30% in a 2022-style decline (placeholder check)"
+        "detail": "Portfolio should not lose more than 30% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 13.9% vs limit 30.0% (proxy: the post-trade stress test is placeholder data) [hard]"
       },
       {
         "constraint_id": "aapl-cap",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep employer stock under 10% (look-through) (placeholder check)"
+        "detail": "Keep employer stock under 10% (look-through): AAPL look-through weight 2.0% vs cap 10.0% [soft]"
       },
       {
         "constraint_id": "veto-r1-1",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%: CVaR-95 of assumed quarterly scenarios 13.9% vs limit 24.0% (proxy: the post-trade stress test is placeholder data) [hard]"
       }
     ],
     "tradeoffs": [

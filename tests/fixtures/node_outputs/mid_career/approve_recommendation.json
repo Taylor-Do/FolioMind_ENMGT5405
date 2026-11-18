@@ -10,8 +10,8 @@
     {
       "agent": "human",
       "severity": "info",
-      "title": "Recommendation approved (auto_approve=True)",
-      "detail": "",
+      "title": "Recommendation approved automatically",
+      "detail": "auto_approve=True",
       "tickers": [],
       "constraint_ids": [],
       "sources": []

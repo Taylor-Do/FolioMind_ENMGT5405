@@ -7,42 +7,42 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep 6 months of expenses in cash (placeholder check)"
+        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $93,636 vs required emergency fund $36,000 [hard]"
       },
       {
         "constraint_id": "house",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve $80,000 for the Sept 2028 down payment (placeholder check)"
+        "detail": "Reserve $80,000 for the Sept 2028 down payment: Liquid cash after trades $93,636 vs required emergency fund + near-term purchases $116,000 (already short by $36,000; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 20% in a 2022-style decline (placeholder check)"
+        "detail": "Portfolio should not lose more than 20% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 11.7% vs limit 20.0% (proxy: the post-trade stress test is placeholder data) [hard]"
       },
       {
         "constraint_id": "tax",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Realize at most $5,000 in taxes this year (placeholder check)"
+        "detail": "Realize at most $5,000 in taxes this year: Estimated tax on sales $1,730 vs budget $5,000 [soft]"
       },
       {
         "constraint_id": "turnover",
         "met": true,
         "binding": true,
         "relaxed": false,
-        "detail": "Trade at most 25% of the portfolio (placeholder check)"
+        "detail": "Trade at most 25% of the portfolio: Turnover 25.0% ($29,738 traded of $118,950) vs limit 25.0% [soft]"
       },
       {
         "constraint_id": "veto-r1-1",
         "met": true,
         "binding": true,
         "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8% (placeholder check)"
+        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8%: MSFT look-through weight 7.9% vs cap 7.9% [hard]"
       }
     ]
   },
@@ -50,11 +50,22 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "6/6 constraints met (placeholder)",
-      "detail": "",
+      "title": "6/6 constraints met",
+      "detail": "ef: met; house: met; dd: met; tax: met; turnover: met; veto-r1-1: met",
       "tickers": [],
-      "constraint_ids": [],
-      "sources": []
+      "constraint_ids": [
+        "turnover",
+        "veto-r1-1"
+      ],
+      "sources": [
+        {
+          "name": "constraint_checker",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic recomputation from the proposal and accounts",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

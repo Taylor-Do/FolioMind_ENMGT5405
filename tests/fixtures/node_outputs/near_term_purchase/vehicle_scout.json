@@ -28,11 +28,25 @@
             "is_placeholder": false
           },
           {
-            "name": "placeholder",
+            "name": "market_assumptions",
             "url": null,
             "retrieved_at": null,
-            "detail": "Fake scaffold data",
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
             "is_placeholder": true
+          },
+          {
+            "name": "yfinance",
+            "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+            "retrieved_at": "2026-11-12T01:33:00.681204Z",
+            "detail": "holdings: {\"ticker\": \"VTI\"}",
+            "is_placeholder": false
+          },
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through exposure, overlap, sector and asset-class weights",
+            "is_placeholder": false
           }
         ]
       },
@@ -60,11 +74,25 @@
             "is_placeholder": false
           },
           {
-            "name": "placeholder",
+            "name": "market_assumptions",
             "url": null,
             "retrieved_at": null,
-            "detail": "Fake scaffold data",
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
             "is_placeholder": true
+          },
+          {
+            "name": "yfinance",
+            "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+            "retrieved_at": "2026-11-12T01:33:00.681204Z",
+            "detail": "holdings: {\"ticker\": \"VTI\"}",
+            "is_placeholder": false
+          },
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through exposure, overlap, sector and asset-class weights",
+            "is_placeholder": false
           }
         ]
       }
@@ -99,11 +127,25 @@
           "is_placeholder": false
         },
         {
-          "name": "placeholder",
+          "name": "market_assumptions",
           "url": null,
           "retrieved_at": null,
-          "detail": "Fake scaffold data",
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
           "is_placeholder": true
+        },
+        {
+          "name": "yfinance",
+          "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+          "retrieved_at": "2026-11-12T01:33:00.681204Z",
+          "detail": "holdings: {\"ticker\": \"VTI\"}",
+          "is_placeholder": false
+        },
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through exposure, overlap, sector and asset-class weights",
+          "is_placeholder": false
         }
       ]
     }

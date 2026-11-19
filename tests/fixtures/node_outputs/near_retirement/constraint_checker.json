@@ -15,13 +15,6 @@
         "binding": false,
         "relaxed": false,
         "detail": "Respect the profile drawdown tolerance (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
       }
     ]
   },
@@ -29,7 +22,7 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "3/3 constraints met (placeholder)",
+      "title": "2/2 constraints met (placeholder)",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

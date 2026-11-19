@@ -36,13 +36,6 @@
         "binding": true,
         "relaxed": false,
         "detail": "Trade at most 25% of the portfolio (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8% (placeholder check)"
       }
     ]
   },
@@ -50,7 +43,7 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "6/6 constraints met (placeholder)",
+      "title": "5/5 constraints met (placeholder)",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

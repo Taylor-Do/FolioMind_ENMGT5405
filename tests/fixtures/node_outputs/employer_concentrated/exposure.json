@@ -7,54 +7,91 @@
     "top_underlying": [
       {
         "ticker": "AAPL",
-        "total_weight": 0.06,
+        "total_weight": 1.0,
         "via": {
-          "AAPL": 0.06
+          "AAPL": 1.0
         }
       }
     ],
     "sector_weights": {
-      "Technology": 0.32,
-      "Financials": 0.12,
-      "Health Care": 0.11,
-      "Other": 0.45
+      "Technology": 1.0
     },
     "asset_class_weights": {
-      "us_equity": 0.8,
-      "international_equity": 0.05,
-      "bonds": 0.15
+      "technology_stocks": 1.0
     },
     "fund_overlaps": [],
     "job_risk_flag": {
       "agent": "risk",
-      "severity": "warning",
-      "title": "Job risk: 100% of portfolio in your employer (AAPL)",
-      "detail": "",
+      "severity": "critical",
+      "title": "Job risk: portfolio losses could coincide with a downturn at Apple",
+      "detail": "100.0% of the portfolio is in your employer's stock (AAPL), above 5%; 100.0% is in your employer's industry (Technology), above 35%.",
       "tickers": [
         "AAPL"
       ],
       "constraint_ids": [],
       "sources": [
         {
-          "name": "placeholder",
+          "name": "exposure",
           "url": null,
           "retrieved_at": null,
-          "detail": "Fake scaffold data",
-          "is_placeholder": true
+          "detail": "job risk: look-through employer weight and industry sector weight",
+          "is_placeholder": false
         }
       ]
     },
-    "exposure_gaps": [
-      "international_equity"
+    "exposure_gaps": [],
+    "findings": [
+      {
+        "agent": "risk",
+        "severity": "critical",
+        "title": "AAPL is 100.0% of the portfolio after looking inside funds (above the 10% cap)",
+        "detail": "Effective weight 100.0% (AAPL 100.0%).",
+        "tickers": [
+          "AAPL"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through: direct weight + fund weight x holding weight",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Estimated prices for AAPL: no recent close was available",
+        "detail": "Portfolio values for these holdings use indicative prices from config/market_assumptions.yaml.",
+        "tickers": [],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          }
+        ]
+      }
     ],
-    "findings": [],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "market_assumptions",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
         "is_placeholder": true
+      },
+      {
+        "name": "exposure",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "look-through exposure, overlap, sector and asset-class weights",
+        "is_placeholder": false
       }
     ]
   },
@@ -62,28 +99,55 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Look-through exposure computed (placeholder)",
+      "title": "Look-through exposure: $161,000 across 1 holding(s), 1 underlying companies visible",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through exposure",
+          "is_placeholder": false
+        }
+      ]
     },
     {
       "agent": "risk",
-      "severity": "warning",
-      "title": "Job risk: 100% of portfolio in your employer (AAPL)",
-      "detail": "",
+      "severity": "critical",
+      "title": "Job risk: portfolio losses could coincide with a downturn at Apple",
+      "detail": "100.0% of the portfolio is in your employer's stock (AAPL), above 5%; 100.0% is in your employer's industry (Technology), above 35%.",
       "tickers": [
         "AAPL"
       ],
       "constraint_ids": [],
       "sources": [
         {
-          "name": "placeholder",
+          "name": "exposure",
           "url": null,
           "retrieved_at": null,
-          "detail": "Fake scaffold data",
-          "is_placeholder": true
+          "detail": "job risk: look-through employer weight and industry sector weight",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "critical",
+      "title": "AAPL is 100.0% of the portfolio after looking inside funds (above the 10% cap)",
+      "detail": "Effective weight 100.0% (AAPL 100.0%).",
+      "tickers": [
+        "AAPL"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through: direct weight + fund weight x holding weight",
+          "is_placeholder": false
         }
       ]
     }

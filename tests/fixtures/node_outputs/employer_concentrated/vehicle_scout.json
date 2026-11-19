@@ -28,11 +28,18 @@
             "is_placeholder": false
           },
           {
-            "name": "placeholder",
+            "name": "market_assumptions",
             "url": null,
             "retrieved_at": null,
-            "detail": "Fake scaffold data",
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
             "is_placeholder": true
+          },
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through exposure, overlap, sector and asset-class weights",
+            "is_placeholder": false
           }
         ]
       },
@@ -60,11 +67,18 @@
             "is_placeholder": false
           },
           {
-            "name": "placeholder",
+            "name": "market_assumptions",
             "url": null,
             "retrieved_at": null,
-            "detail": "Fake scaffold data",
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
             "is_placeholder": true
+          },
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through exposure, overlap, sector and asset-class weights",
+            "is_placeholder": false
           }
         ]
       }
@@ -99,11 +113,18 @@
           "is_placeholder": false
         },
         {
-          "name": "placeholder",
+          "name": "market_assumptions",
           "url": null,
           "retrieved_at": null,
-          "detail": "Fake scaffold data",
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
           "is_placeholder": true
+        },
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through exposure, overlap, sector and asset-class weights",
+          "is_placeholder": false
         }
       ]
     }

@@ -19,9 +19,16 @@
       {
         "constraint_id": "veto-r1-1",
         "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Risk veto (round 1): Keep historical max drawdown and the 2022 stress loss at or below 6.7% (placeholder check)"
+      },
+      {
+        "constraint_id": "veto-r2-1",
+        "met": true,
         "binding": true,
         "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+        "detail": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 4.3% (placeholder check)"
       }
     ]
   },
@@ -29,7 +36,7 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "3/3 constraints met (placeholder)",
+      "title": "4/4 constraints met (placeholder)",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

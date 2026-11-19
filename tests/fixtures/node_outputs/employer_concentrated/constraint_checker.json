@@ -19,16 +19,9 @@
       {
         "constraint_id": "employer-cap",
         "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Cap employer exposure at 10 percent (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
         "binding": true,
         "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; AAPL capped 20% below its proposed 10.0% (placeholder check)"
+        "detail": "Cap employer exposure at 10 percent (placeholder check)"
       }
     ]
   },
@@ -36,7 +29,7 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "4/4 constraints met (placeholder)",
+      "title": "3/3 constraints met (placeholder)",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

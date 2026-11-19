@@ -13,35 +13,35 @@
           "dollars": 109200.0,
           "weight": 0.6,
           "months_of_expenses": 16.8,
-          "stress_loss_dollars": 22233.12,
+          "stress_loss_dollars": 31668.0,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "16.8 months of expenses; could lose about $22,233 in a 2022-style decline; 60% of dollars but 85% of portfolio risk",
+          "explanation": "16.8 months of expenses; could lose about $31,668 in a 2022-style decline; 60% of dollars but 81% of portfolio risk",
           "current_dollars": 0.0,
           "trade_dollars": 109200.0,
           "pct_of_investable": 5.2,
           "near_optimal_range": [
-            106383.06,
-            109284.34
+            106326.58,
+            109282.27
           ],
-          "max_allowed_dollars": 10277.65,
+          "max_allowed_dollars": 12847.06,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 167440.0,
+              "cap_dollars": 163800.0,
               "factor": "investable_cash",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 10277.65,
+              "cap_dollars": 12847.06,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             }
           ],
-          "risk_contribution": 0.847,
+          "risk_contribution": 0.811,
           "size_by_confidence": {},
           "funding": [
             {
@@ -86,13 +86,13 @@
       }
     ],
     "target_weights": {
-      "AAPL": 0.08,
+      "AAPL": 0.1,
       "VXUS": 0.6,
-      "CASH": 0.32
+      "CASH": 0.3
     },
-    "expected_return": 0.041457,
-    "expected_volatility": 0.119006,
-    "stress_loss_dollars": 34244.7,
+    "expected_return": 0.041749,
+    "expected_volatility": 0.12362,
+    "stress_loss_dollars": 38038.0,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
@@ -111,16 +111,9 @@
       {
         "constraint_id": "employer-cap",
         "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Cap employer exposure at 10 percent (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
         "binding": true,
         "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; AAPL capped 20% below its proposed 10.0% (placeholder check)"
+        "detail": "Cap employer exposure at 10 percent (placeholder check)"
       }
     ],
     "tradeoffs": [

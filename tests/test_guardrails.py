@@ -16,6 +16,7 @@ from app.schemas import (
     RecommendationAction,
     Trade,
     TradeAction,
+    Veto,
     View,
 )
 
@@ -298,10 +299,27 @@ def test_missing_recommendation_fails():
 
 def test_auto_approve_records_both_steps(persona):
     state = run(persona)
-    assert [(a.step, a.status) for a in state.approvals] == [
-        ("plan", "auto_approved"),
-        ("recommendation", "auto_approved"),
-    ]
+    vetoed = state.risk_post is not None and state.risk_post.veto is not None
+    expected = "rejected" if vetoed else "auto_approved"
+    assert [(a.step, a.status) for a in state.approvals] == [("plan", "auto_approved"), ("recommendation", expected)]
+
+
+def test_unresolved_risk_veto_blocks_the_recommendation():
+    state = final("mid_career")
+    veto = Veto(kind="suitability", reason="test: too risky for this investor")
+    state = state.model_copy(update={"risk_post": state.risk_post.model_copy(update={"veto": veto})})
+    reasons = guardrail_failures(state)
+    assert any("veto still standing" in r and "too risky" in r for r in reasons)
+    (record,) = approve_recommendation_node(state)["approvals"]
+    assert record.status == "rejected" and "veto" in record.note
+
+
+def test_vetoed_personas_are_blocked_end_to_end(persona):
+    state = run(persona)
+    if state.risk_post.veto is None:
+        pytest.skip("Risk accepted this persona's proposal")
+    assert state.negotiation_round == 3
+    assert state.approvals[-1].status == "rejected" and "veto" in state.approvals[-1].note
 
 
 def test_failed_guardrails_block_the_recommendation():

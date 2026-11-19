@@ -11,8 +11,9 @@ Two pauses, each a LangGraph `interrupt()`:
 With `state.auto_approve=True` (tests, eval harness, the v1 dashboard) both steps record `auto_approved`
 and never pause.
 
-Guardrails come first: if the constraint checker or the verifier failed, the recommendation is blocked. It is
-recorded as `rejected` without asking the user to approve it, and the dashboard shows why.
+Guardrails come first: if the constraint checker or the verifier failed, or the Risk agent's veto is still
+standing when the negotiation loop runs out of rounds, the recommendation is blocked. It is recorded as
+`rejected` without asking the user to approve it, and the dashboard shows why.
 
 Resume values (what the UI passes to `resume_run`):
 
@@ -105,6 +106,11 @@ def guardrail_failures(state: FolioState) -> list[str]:
     if v is None or not v.passed:
         n = sum(c.status != "supported" for c in v.checks) if v else 0
         reasons.append(f"fact-check failed ({n} claim(s) not supported)" if v else "fact-check did not run")
+    veto = state.risk_post.veto if state.risk_post else None
+    if veto is not None:
+        reasons.append(
+            f"Risk {veto.kind} veto still standing after {state.negotiation_round} negotiation round(s): {veto.reason}"
+        )
     return reasons
 
 

@@ -2,16 +2,16 @@
   "approvals": [
     {
       "step": "recommendation",
-      "status": "auto_approved",
-      "note": "auto_approve=True"
+      "status": "rejected",
+      "note": "Blocked by guardrails: Risk suitability veto still standing after 3 negotiation round(s): historical worst loss 9% exceeds the stated tolerance of 6% (estimated)"
     }
   ],
   "activity": [
     {
       "agent": "human",
-      "severity": "info",
-      "title": "Recommendation approved automatically",
-      "detail": "auto_approve=True",
+      "severity": "critical",
+      "title": "Recommendation blocked by guardrails",
+      "detail": "Blocked by guardrails: Risk suitability veto still standing after 3 negotiation round(s): historical worst loss 9% exceeds the stated tolerance of 6% (estimated)",
       "tickers": [],
       "constraint_ids": [],
       "sources": []

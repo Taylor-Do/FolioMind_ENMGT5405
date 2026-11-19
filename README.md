@@ -13,9 +13,10 @@ Nishitha Bodipati, Anastasia Patrikiadou, Anjana Solipuram.
 
 ## Status
 
-**Merge #2 data layer implemented locally.** The graph still uses scaffold research nodes;
-the data demo independently exercises the new clients. Vehicle Scout remains scheduled for its
-later merge (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+The integrated graph supports streaming activity, interactive plan/result approvals and
+guardrail blocking. Dashboard v2 adds a what-if lab, baseline evaluation and JSON/CSV exports.
+Offline demo runs still include explicitly marked illustrative market assumptions; live model
+and provider access depends on configuration. See [dashboard v2 instructions](docs/anjana_dashboard_v2.md).
 
 ## Quick start
 
@@ -26,6 +27,17 @@ cp .env.example .env          # add API keys when your part needs them
 pytest                        # all green on a fresh clone
 streamlit run ui/app.py       # pick a persona, press "Run FolioMind"
 ```
+
+After a review, open **What-if lab** to compare budget/risk changes or **Evaluation**
+to run all six personas and investment baselines. Run the evaluation without the UI:
+
+```bash
+python -m eval.harness --output eval/results/latest.json
+```
+
+The harness writes JSON and CSV, keeps failed cases in pass-rate denominators and
+reports blocked recommendations separately. Recorded results and their limitations
+are in [the v2 evaluation report](eval/results/dashboard_v2.json).
 
 ## How it fits together
 

@@ -21,7 +21,7 @@ How each kind is checked:
 | emergency_fund       | liquid cash (cash + taxable accounts) after trades vs the reserve target      |
 | planned_purchase     | same, with the cash-flow engine's purchase reserve on top                     |
 | max_drawdown         | 2022 stress loss from the post-trade risk review; CVaR-95 of the optimizer's  |
-|                      | scenarios when that review is placeholder data                               |
+|                      | scenarios when that review uses estimated inputs                               |
 | max_position_weight  | look-through weight (direct + through funds); one ticker, or every stock      |
 | max_sector_weight    | look-through weight of the sector's members (technology only, like optimizer) |
 | exclude_ticker       | no buy trade, and the weight does not grow                                    |
@@ -205,7 +205,7 @@ def check_drawdown(c: Constraint, ctx: CheckContext) -> Outcome:
     return Outcome(
         cvar <= c.value + WEIGHT_TOL,
         f"CVaR-95 of {label} quarterly scenarios {cvar:.1%} vs limit {c.value:.1%} "
-        "(proxy: the post-trade stress test is placeholder data)",
+        "(proxy: the post-trade stress test uses estimated inputs)",
         cvar,
     )
 

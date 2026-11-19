@@ -7,28 +7,21 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $97,240 vs required emergency fund $39,000 [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $93,600 vs required emergency fund $39,000 [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 12.0% vs limit 25.0% (proxy: the post-trade stress test is placeholder data) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 12.5% vs limit 25.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "employer-cap",
         "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Cap employer exposure at 10 percent: AAPL look-through weight 8.0% vs cap 10.0% [hard]"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
         "binding": true,
         "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; AAPL capped 20% below its proposed 10.0%: AAPL look-through weight 8.0% vs cap 8.0% [hard]"
+        "detail": "Cap employer exposure at 10 percent: AAPL look-through weight 10.0% vs cap 10.0% [hard]"
       }
     ]
   },
@@ -36,11 +29,11 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "4/4 constraints met",
-      "detail": "ef: met; dd: met; employer-cap: met; veto-r1-1: met",
+      "title": "3/3 constraints met",
+      "detail": "ef: met; dd: met; employer-cap: met",
       "tickers": [],
       "constraint_ids": [
-        "veto-r1-1"
+        "employer-cap"
       ],
       "sources": [
         {

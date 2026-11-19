@@ -3,9 +3,9 @@
     "passed": true,
     "checks": [
       {
-        "claim": "[VXUS sizing] 1.9 months of expenses",
+        "claim": "[VFIFX sizing] 1.5 months of expenses",
         "status": "supported",
-        "evidence": "1.9 months = recommendation.securities[0].sizing.months_of_expenses (1.85)",
+        "evidence": "1.5 months = recommendation.securities[0].sizing.months_of_expenses (1.47)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "[VXUS sizing] could lose about $1,207 in a 2022-style decline",
+        "claim": "[VFIFX sizing] could lose about $1,129 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$1,207 = recommendation.securities[0].sizing.stress_loss_dollars (1,207.03)",
+        "evidence": "$1,129 = recommendation.securities[0].sizing.stress_loss_dollars (1,128.96)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,45 @@
         }
       },
       {
-        "claim": "[VXUS sizing] 50% of dollars but 54% of portfolio risk",
+        "claim": "[VFIFX sizing] 40% of dollars but 37% of portfolio risk",
         "status": "supported",
-        "evidence": "50% = recommendation.securities[0].sizing.weight (0.50412); 54% = recommendation.securities[0].sizing.risk_contribution (0.5374)",
+        "evidence": "40% = recommendation.securities[0].sizing.weight (0.4); 37% = recommendation.securities[0].sizing.risk_contribution (0.3653)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] 2.2 months of expenses",
+        "status": "supported",
+        "evidence": "2.2 months = recommendation.securities[1].sizing.months_of_expenses (2.21)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] could lose about $1,764 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$1,764 = recommendation.securities[1].sizing.stress_loss_dollars (1,764)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] 60% of dollars but 63% of portfolio risk",
+        "status": "supported",
+        "evidence": "60% = recommendation.securities[1].sizing.weight (0.6); 63% = recommendation.securities[1].sizing.risk_contribution (0.6347)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -41,7 +77,7 @@
       {
         "claim": "Target weights equal the optimizer's proposal",
         "status": "supported",
-        "evidence": "proposal round 2",
+        "evidence": "proposal round 1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -51,9 +87,9 @@
         }
       },
       {
-        "claim": "Expected return 4.72% and volatility 15.53%",
+        "claim": "Expected return 4.44% and volatility 15.02%",
         "status": "supported",
-        "evidence": "optimizer: 4.72% / 15.53%",
+        "evidence": "optimizer: 4.44% / 15.02%",
         "source": {
           "name": "verifier",
           "url": null,
@@ -63,9 +99,9 @@
         }
       },
       {
-        "claim": "Scenario loss $1,659",
+        "claim": "Scenario loss $2,893",
         "status": "supported",
-        "evidence": "risk review (2022): $1,659",
+        "evidence": "risk review (2022): $2,893",
         "source": {
           "name": "verifier",
           "url": null,
@@ -77,7 +113,7 @@
       {
         "claim": "Constraint statuses shown to the user equal the checker's",
         "status": "supported",
-        "evidence": "5/5 met per the constraint checker",
+        "evidence": "4/4 met per the constraint checker",
         "source": {
           "name": "verifier",
           "url": null,
@@ -111,9 +147,9 @@
         }
       },
       {
-        "claim": "VXUS: sizing panel is for VXUS",
+        "claim": "VFIFX: sizing panel is for VFIFX",
         "status": "supported",
-        "evidence": "sizing.ticker = VXUS",
+        "evidence": "sizing.ticker = VFIFX",
         "source": {
           "name": "verifier",
           "url": null,
@@ -123,9 +159,9 @@
         }
       },
       {
-        "claim": "VXUS: action 'buy' matches a proposed buy",
+        "claim": "VFIFX: action 'buy' matches a proposed buy",
         "status": "supported",
-        "evidence": "buy $3,450 in taxable-1, buy $1,530 in roth-1, buy $948 in 401k-1",
+        "evidence": "buy $1,130 in taxable-1, buy $274 in roth-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -135,9 +171,9 @@
         }
       },
       {
-        "claim": "VXUS: account taxable-1 matches the trade",
+        "claim": "VFIFX: account taxable-1 matches the trade",
         "status": "supported",
-        "evidence": "trade account(s): 401k-1, roth-1, taxable-1",
+        "evidence": "trade account(s): roth-1, taxable-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -147,7 +183,55 @@
         }
       },
       {
-        "claim": "VXUS: recommendation cites a source",
+        "claim": "VFIFX: recommendation cites a source",
+        "status": "supported",
+        "evidence": "placeholder, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: sizing panel is for VTI",
+        "status": "supported",
+        "evidence": "sizing.ticker = VTI",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: action 'buy' matches a proposed buy",
+        "status": "supported",
+        "evidence": "buy $2,320 in taxable-1, buy $1,256 in roth-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): roth-1, taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: recommendation cites a source",
         "status": "supported",
         "evidence": "placeholder, sizing, market_assumptions",
         "source": {
@@ -188,7 +272,7 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 15/15 claims and checks",
+      "title": "Verified 22/22 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

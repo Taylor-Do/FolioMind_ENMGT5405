@@ -4,39 +4,68 @@
     "holdings_weights": {
       "BND": 1.0
     },
-    "top_underlying": [
-      {
-        "ticker": "AAPL",
-        "total_weight": 0.06,
-        "via": {
-          "BND": 0.02
-        }
-      }
-    ],
+    "top_underlying": [],
     "sector_weights": {
-      "Technology": 0.32,
-      "Financials": 0.12,
-      "Health Care": 0.11,
-      "Other": 0.45
+      "Not visible (inside funds)": 1.0
     },
     "asset_class_weights": {
-      "us_equity": 0.8,
-      "international_equity": 0.05,
-      "bonds": 0.15
+      "us_bonds": 1.0
     },
     "fund_overlaps": [],
     "job_risk_flag": null,
-    "exposure_gaps": [
-      "international_equity"
+    "exposure_gaps": [],
+    "findings": [
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Holdings unavailable for BND",
+        "detail": "These funds could not be looked through, so concentration inside them is unknown, not zero.",
+        "tickers": [
+          "BND"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through coverage",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Estimated prices for BND: no recent close was available",
+        "detail": "Portfolio values for these holdings use indicative prices from config/market_assumptions.yaml.",
+        "tickers": [],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          }
+        ]
+      }
     ],
-    "findings": [],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "market_assumptions",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
         "is_placeholder": true
+      },
+      {
+        "name": "exposure",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "look-through exposure, overlap, sector and asset-class weights",
+        "is_placeholder": false
       }
     ]
   },
@@ -44,11 +73,19 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Look-through exposure computed (placeholder)",
-      "detail": "",
+      "title": "Look-through exposure: $65,700 across 1 holding(s), 0 underlying companies visible",
+      "detail": "Funds without holdings data: BND.",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through exposure",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

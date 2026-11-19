@@ -1,0 +1,25 @@
+# Risk agent settings and fallbacks. Owner: Max Charles. Read by app/agents/risk.py.
+#
+# The Risk agent always tries real data first (the same 5-year daily price window the optimizer uses, so one
+# offline recording serves both). The fallbacks below are used ONLY when a holding has no usable price history
+# (offline mode without a recording, or a provider failure). Every number built on them is labeled
+# "estimated" in the report and carries an is_placeholder Source.
+
+min_observations: 250   # overlapping daily returns needed before historical metrics are used (about 1 year)
+benchmark: SPY          # beta is measured against this ticker when its prices are available
+
+# Approximate peak-to-trough losses from Jan 3 to Oct 12, 2022, by asset class (config/universe.yaml names).
+# Rounded, illustrative figures for broad funds in each class: NOT data for any specific fund. Replace them
+# with real per-ticker results whenever price history is available (the agent does this automatically).
+stress_2022_loss_by_class:
+  us_equity: 0.25
+  international_equity: 0.29
+  us_bonds: 0.16
+  international_bonds: 0.12
+  cash_equivalents: 0.0
+  inflation_protected_bonds: 0.13
+  real_estate: 0.33
+  target_date: 0.24
+  technology_equity: 0.34
+  technology_stocks: 0.35
+  default: 0.35          # anything not in the universe is treated like a single stock

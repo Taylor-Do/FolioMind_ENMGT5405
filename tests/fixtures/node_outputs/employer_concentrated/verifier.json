@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "[VXUS sizing] could lose about $22,233 in a 2022-style decline",
+        "claim": "[VXUS sizing] could lose about $31,668 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$22,233 = recommendation.securities[0].sizing.stress_loss_dollars (22,233.1)",
+        "evidence": "$31,668 = recommendation.securities[0].sizing.stress_loss_dollars (31,668)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,9 @@
         }
       },
       {
-        "claim": "[VXUS sizing] 60% of dollars but 85% of portfolio risk",
+        "claim": "[VXUS sizing] 60% of dollars but 81% of portfolio risk",
         "status": "supported",
-        "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 85% = recommendation.securities[0].sizing.risk_contribution (0.847)",
+        "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 81% = recommendation.securities[0].sizing.risk_contribution (0.811)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -41,7 +41,7 @@
       {
         "claim": "Target weights equal the optimizer's proposal",
         "status": "supported",
-        "evidence": "proposal round 2",
+        "evidence": "proposal round 1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -51,9 +51,9 @@
         }
       },
       {
-        "claim": "Expected return 4.15% and volatility 11.90%",
+        "claim": "Expected return 4.17% and volatility 12.36%",
         "status": "supported",
-        "evidence": "optimizer: 4.15% / 11.90%",
+        "evidence": "optimizer: 4.17% / 12.36%",
         "source": {
           "name": "verifier",
           "url": null,
@@ -63,9 +63,9 @@
         }
       },
       {
-        "claim": "Scenario loss $34,245",
+        "claim": "Scenario loss $38,038",
         "status": "supported",
-        "evidence": "risk review (2022): $34,245",
+        "evidence": "risk review (2022): $38,038",
         "source": {
           "name": "verifier",
           "url": null,
@@ -77,7 +77,7 @@
       {
         "claim": "Constraint statuses shown to the user equal the checker's",
         "status": "supported",
-        "evidence": "4/4 met per the constraint checker",
+        "evidence": "3/3 met per the constraint checker",
         "source": {
           "name": "verifier",
           "url": null,

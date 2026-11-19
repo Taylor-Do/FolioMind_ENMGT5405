@@ -44,6 +44,15 @@ def with_trades(state: FolioState, trades: list[Trade], weights: dict[str, float
     return state.model_copy(update={"proposal": state.proposal.model_copy(update=update)})
 
 
+def with_security() -> FolioState:
+    """A final state whose recommendation includes at least one sized security (a buy)."""
+    for pid in ("new_grad", "employer_concentrated", "near_term_purchase", "mid_career"):
+        state = final(pid)
+        if state.recommendation.securities:
+            return state
+    raise AssertionError("no persona currently recommends a buy")
+
+
 def status(report, cid):
     return next(s for s in report.statuses if s.constraint_id == cid)
 
@@ -201,7 +210,7 @@ def test_verifier_passes_every_persona(persona):
 
 
 def test_real_sizing_explanations_are_grounded():
-    state = final("near_term_purchase")
+    state = with_security()
     grounded = [c for c in state.verification.checks if c.claim.startswith("[") and c.status == "supported"]
     assert grounded, "expected sizing sentences with figures"
     assert all("recommendation.securities" in c.evidence or "proposal" in c.evidence for c in grounded)
@@ -243,7 +252,7 @@ def test_recommendation_fields_must_match_the_tools(field, value):
 
 
 def test_security_action_must_match_a_trade():
-    state = final("near_term_purchase")
+    state = with_security()
     sec = state.recommendation.securities[0].model_copy(update={"action": RecommendationAction.SELL})
     rec = state.recommendation.model_copy(update={"securities": [sec]})
     report = verify(state.model_copy(update={"recommendation": rec}))
@@ -366,7 +375,7 @@ def test_resume_requires_a_paused_run():
 
 
 def test_sources_are_required_on_securities():
-    state = final("near_term_purchase")
+    state = with_security()
     sec = state.recommendation.securities[0]
     bare = sec.model_copy(update={"sources": [], "sizing": sec.sizing.model_copy(update={"sources": []})})
     rec = state.recommendation.model_copy(update={"securities": [bare]})

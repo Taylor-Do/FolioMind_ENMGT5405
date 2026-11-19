@@ -21,21 +21,14 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 30% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 13.9% vs limit 30.0% (proxy: the post-trade stress test is placeholder data) [hard]"
+        "detail": "Portfolio should not lose more than 30% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 14.6% vs limit 30.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "aapl-cap",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep employer stock under 10% (look-through): AAPL look-through weight 2.0% vs cap 10.0% [soft]"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%: CVaR-95 of assumed quarterly scenarios 13.9% vs limit 24.0% (proxy: the post-trade stress test is placeholder data) [hard]"
+        "detail": "Keep employer stock under 10% (look-through): AAPL look-through weight 4.0% vs cap 10.0% [soft]"
       }
     ]
   },
@@ -43,8 +36,8 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "5/5 constraints met",
-      "detail": "ef: met; deposit: met; dd: met; aapl-cap: met; veto-r1-1: met",
+      "title": "4/4 constraints met",
+      "detail": "ef: met; deposit: met; dd: met; aapl-cap: met",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

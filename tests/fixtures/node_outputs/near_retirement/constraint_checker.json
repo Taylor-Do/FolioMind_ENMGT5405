@@ -7,21 +7,14 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $48,674 vs required emergency fund $27,000 [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $68,480 vs required emergency fund $27,000 [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 5.7% vs limit 12.0% (proxy: the post-trade stress test is placeholder data) [hard]"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%: CVaR-95 of assumed quarterly scenarios 5.7% vs limit 9.6% (proxy: the post-trade stress test is placeholder data) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 3.3% vs limit 12.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       }
     ]
   },
@@ -29,8 +22,8 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "3/3 constraints met",
-      "detail": "ef: met; dd: met; veto-r1-1: met",
+      "title": "2/2 constraints met",
+      "detail": "ef: met; dd: met",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

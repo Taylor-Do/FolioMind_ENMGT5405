@@ -5,44 +5,44 @@
     "securities": [],
     "target_weights": {
       "BND": 0.1227,
-      "MSFT": 0.0755,
-      "NVDA": 0.0957,
+      "MSFT": 0.0864,
+      "NVDA": 0.0813,
       "QQQ": 0.1072,
       "VOO": 0.2724,
-      "VTI": 0.0597,
+      "VTI": 0.0632,
       "CASH": 0.2668
     },
-    "expected_return": 0.034671,
-    "expected_volatility": 0.118644,
-    "stress_loss_dollars": 19904.89,
+    "expected_return": 0.031723,
+    "expected_volatility": 0.118258,
+    "stress_loss_dollars": 23631.95,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $93,636 vs required emergency fund $36,000 [hard]"
+        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $94,051 vs required emergency fund $36,000 [hard]"
       },
       {
         "constraint_id": "house",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve $80,000 for the Sept 2028 down payment: Liquid cash after trades $93,636 vs required emergency fund + near-term purchases $116,000 (already short by $36,000; the proposal must not draw it down) [hard]"
+        "detail": "Reserve $80,000 for the Sept 2028 down payment: Liquid cash after trades $94,051 vs required emergency fund + near-term purchases $116,000 (already short by $36,000; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 20% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 11.7% vs limit 20.0% (proxy: the post-trade stress test is placeholder data) [hard]"
+        "detail": "Portfolio should not lose more than 20% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 12.1% vs limit 20.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "tax",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Realize at most $5,000 in taxes this year: Estimated tax on sales $1,730 vs budget $5,000 [soft]"
+        "detail": "Realize at most $5,000 in taxes this year: Estimated tax on sales $1,948 vs budget $5,000 [soft]"
       },
       {
         "constraint_id": "turnover",
@@ -50,13 +50,6 @@
         "binding": true,
         "relaxed": false,
         "detail": "Trade at most 25% of the portfolio: Turnover 25.0% ($29,738 traded of $118,950) vs limit 25.0% [soft]"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8%: MSFT look-through weight 7.9% vs cap 7.9% [hard]"
       }
     ],
     "tradeoffs": [

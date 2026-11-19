@@ -5,7 +5,7 @@
       {
         "claim": "Target weights equal the optimizer's proposal",
         "status": "supported",
-        "evidence": "proposal round 2",
+        "evidence": "proposal round 3",
         "source": {
           "name": "verifier",
           "url": null,
@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "Expected return 3.07% and volatility 7.97%",
+        "claim": "Expected return 1.65% and volatility 4.29%",
         "status": "supported",
-        "evidence": "optimizer: 3.07% / 7.97%",
+        "evidence": "optimizer: 1.65% / 4.29%",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,9 @@
         }
       },
       {
-        "claim": "Scenario loss $130",
+        "claim": "Scenario loss $39",
         "status": "supported",
-        "evidence": "risk review (2022): $130",
+        "evidence": "risk review (2022): $39",
         "source": {
           "name": "verifier",
           "url": null,
@@ -41,7 +41,7 @@
       {
         "claim": "Constraint statuses shown to the user equal the checker's",
         "status": "supported",
-        "evidence": "3/3 met per the constraint checker",
+        "evidence": "4/4 met per the constraint checker",
         "source": {
           "name": "verifier",
           "url": null,

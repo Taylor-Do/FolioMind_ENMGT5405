@@ -1,6 +1,6 @@
 {
   "proposal": {
-    "round": 2,
+    "round": 1,
     "objective": "mean_variance",
     "trades": [
       {
@@ -14,12 +14,21 @@
       },
       {
         "account_id": "taxable-1",
-        "ticker": "VXUS",
+        "ticker": "VFIFX",
         "action": "buy",
-        "dollars": 3450.0,
-        "shares": 52.2727,
+        "dollars": 1130.25,
+        "shares": 20.55,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VXUS to 50.4% of the portfolio (taxable-1)."
+        "rationale": "Buy to bring VFIFX to 40.0% of the portfolio (taxable-1)."
+      },
+      {
+        "account_id": "taxable-1",
+        "ticker": "VTI",
+        "action": "buy",
+        "dollars": 2319.75,
+        "shares": 7.9991,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy to bring VTI to 60.0% of the portfolio (taxable-1)."
       },
       {
         "account_id": "roth-1",
@@ -32,50 +41,42 @@
       },
       {
         "account_id": "roth-1",
-        "ticker": "VXUS",
-        "action": "buy",
-        "dollars": 1530.0,
-        "shares": 23.1818,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VXUS to 50.4% of the portfolio (roth-1)."
-      },
-      {
-        "account_id": "401k-1",
         "ticker": "VFIFX",
-        "action": "sell",
-        "dollars": 948.45,
-        "shares": 17.2445,
+        "action": "buy",
+        "dollars": 273.75,
+        "shares": 4.9773,
         "est_tax_cost": 0.0,
-        "rationale": "Trim VFIFX to 20.0% of the portfolio (401k-1); no tax in this account."
+        "rationale": "Buy to bring VFIFX to 40.0% of the portfolio (roth-1)."
       },
       {
-        "account_id": "401k-1",
-        "ticker": "VXUS",
+        "account_id": "roth-1",
+        "ticker": "VTI",
         "action": "buy",
-        "dollars": 948.45,
-        "shares": 14.3705,
+        "dollars": 1256.25,
+        "shares": 4.3319,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VXUS to 50.4% of the portfolio (401k-1)."
+        "rationale": "Buy to bring VTI to 60.0% of the portfolio (roth-1)."
       }
     ],
     "target_weights": {
-      "VFIFX": 0.2,
-      "VTI": 0.2959,
-      "VXUS": 0.5041
+      "VFIFX": 0.4,
+      "VTI": 0.6
     },
-    "expected_return": 0.047237,
-    "expected_volatility": 0.155257,
-    "turnover": 1.00824,
+    "expected_return": 0.044383,
+    "expected_volatility": 0.150221,
+    "turnover": 0.846939,
     "total_tax_cost": 173.1,
-    "binding_constraints": [],
+    "binding_constraints": [
+      "default-fund-cap"
+    ],
     "relaxed_constraints": [],
     "notes": [
       "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
       "Expected return is the Black-Litterman excess return over cash, with 1 agent view(s).",
-      "Assumed market inputs (illustrative, not market data): prices for AAPL, QQQ, VFIFX, VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "Assumed market inputs (illustrative, not market data): prices for AAPL, QQQ, VFIFX, VTI; covariance and CVaR scenarios (not enough price history for all tickers).",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
       "deposit: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, aapl-cap satisfied, veto-r1-1 satisfied, risk-cap-AAPL satisfied, default-fund-cap satisfied."
+      "Constraints: dd satisfied, aapl-cap satisfied, risk-cap-AAPL satisfied, default-fund-cap binding."
     ],
     "sources": [
       {
@@ -164,31 +165,22 @@
       }
     ]
   },
-  "negotiation_round": 2,
+  "negotiation_round": 1,
   "activity": [
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Round 2: Risk veto turned into 1 new constraint(s)",
-      "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
-      "tickers": [],
-      "constraint_ids": [
-        "veto-r1-1"
-      ],
-      "sources": []
-    },
-    {
-      "agent": "optimizer",
-      "severity": "info",
-      "title": "Proposal round 2: 6 trade(s), expected excess return 4.7%, volatility 15.5%",
+      "title": "Proposal round 1: 6 trade(s), expected excess return 4.4%, volatility 15.0%",
       "detail": "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
       "tickers": [
         "AAPL",
         "QQQ",
         "VFIFX",
-        "VXUS"
+        "VTI"
       ],
-      "constraint_ids": [],
+      "constraint_ids": [
+        "default-fund-cap"
+      ],
       "sources": [
         {
           "name": "optimizer_agent",
@@ -203,7 +195,7 @@
       "agent": "optimizer",
       "severity": "warning",
       "title": "Optimizer used assumed market inputs",
-      "detail": "prices for AAPL, QQQ, VFIFX, VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
+      "detail": "prices for AAPL, QQQ, VFIFX, VTI; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [
@@ -215,58 +207,6 @@
           "is_placeholder": true
         }
       ]
-    }
-  ],
-  "constraints": [
-    {
-      "id": "ef",
-      "kind": "emergency_fund",
-      "hard": true,
-      "value": 6.0,
-      "ticker": null,
-      "sector": null,
-      "description": "Keep 6 months of expenses in cash",
-      "source": "user"
-    },
-    {
-      "id": "deposit",
-      "kind": "planned_purchase",
-      "hard": true,
-      "value": 4000.0,
-      "ticker": null,
-      "sector": null,
-      "description": "Reserve $4,000 for the June 2027 security deposit",
-      "source": "user"
-    },
-    {
-      "id": "dd",
-      "kind": "max_drawdown",
-      "hard": true,
-      "value": 0.3,
-      "ticker": null,
-      "sector": null,
-      "description": "Portfolio should not lose more than 30% in a 2022-style decline",
-      "source": "user"
-    },
-    {
-      "id": "aapl-cap",
-      "kind": "max_position_weight",
-      "hard": false,
-      "value": 0.1,
-      "ticker": "AAPL",
-      "sector": null,
-      "description": "Keep employer stock under 10% (look-through)",
-      "source": "user"
-    },
-    {
-      "id": "veto-r1-1",
-      "kind": "max_drawdown",
-      "hard": true,
-      "value": 0.24,
-      "ticker": null,
-      "sector": null,
-      "description": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
-      "source": "risk"
     }
   ]
 }

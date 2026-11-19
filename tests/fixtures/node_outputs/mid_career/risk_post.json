@@ -1,23 +1,23 @@
 {
   "risk_post": {
     "stage": "post",
-    "annual_volatility": 0.165,
-    "var_95": 0.011,
-    "cvar_95": 0.0215,
-    "max_drawdown": 0.2674,
-    "beta": 1.0,
-    "sharpe": 0.6,
+    "annual_volatility": 0.118265,
+    "var_95": 0.012254,
+    "cvar_95": 0.015367,
+    "max_drawdown": 0.198675,
+    "beta": null,
+    "sharpe": null,
     "stress_test": {
       "scenario": "2022",
-      "portfolio_loss": 0.1702,
-      "portfolio_loss_dollars": 19904.89,
+      "portfolio_loss": 0.198675,
+      "portfolio_loss_dollars": 23631.95,
       "per_ticker_loss": {
-        "BND": 0.2053,
-        "MSFT": 0.3172,
-        "NVDA": 0.1408,
-        "QQQ": 0.3031,
-        "VOO": 0.3545,
-        "VTI": 0.1136
+        "BND": 0.16,
+        "MSFT": 0.35,
+        "NVDA": 0.35,
+        "QQQ": 0.34,
+        "VOO": 0.25,
+        "VTI": 0.25
       }
     },
     "suitability": {
@@ -25,17 +25,129 @@
       "issues": []
     },
     "position_caps": {
-      "MSFT": 0.1,
-      "NVDA": 0.1
+      "NVDA": 0.0858,
+      "MSFT": 0.0897
     },
     "veto": null,
-    "findings": [],
+    "findings": [
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Proposal: volatility 11.8%/yr, 1-day VaR 1.2%, 2022 loss 20% ($23,632) (estimated)",
+        "detail": "Historical max drawdown 20%.",
+        "tickers": [
+          "BND",
+          "MSFT",
+          "NVDA",
+          "QQQ",
+          "VOO",
+          "VTI"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "market_inputs",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+            "is_placeholder": true
+          },
+          {
+            "name": "risk_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
+            "is_placeholder": true
+          }
+        ]
+      },
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Some risk figures are estimates",
+        "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for BND, MSFT, NVDA, QQQ, VOO, VTI are asset-class estimates.",
+        "tickers": [],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "risk_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+            "is_placeholder": true
+          },
+          {
+            "name": "risk_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "risk_metrics",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "historical risk metrics and 2022 stress test",
+        "is_placeholder": false
+      },
+      {
+        "name": "market_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+        "is_placeholder": true
+      },
+      {
+        "name": "market_inputs",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+        "is_placeholder": false
+      },
+      {
+        "name": "risk_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+        "is_placeholder": true
+      },
+      {
+        "name": "risk_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
         "is_placeholder": true
       }
     ]
@@ -44,11 +156,102 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Proposal approved by Risk (placeholder)",
+      "title": "Proposal approved by Risk (round 1)",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "risk_metrics",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "post-proposal review: look-through cap and suitability",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "info",
+      "title": "Proposal: volatility 11.8%/yr, 1-day VaR 1.2%, 2022 loss 20% ($23,632) (estimated)",
+      "detail": "Historical max drawdown 20%.",
+      "tickers": [
+        "BND",
+        "MSFT",
+        "NVDA",
+        "QQQ",
+        "VOO",
+        "VTI"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "risk_metrics",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "historical risk metrics and 2022 stress test",
+          "is_placeholder": false
+        },
+        {
+          "name": "market_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+          "is_placeholder": true
+        },
+        {
+          "name": "market_inputs",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+          "is_placeholder": false
+        },
+        {
+          "name": "risk_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+          "is_placeholder": true
+        },
+        {
+          "name": "risk_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
+          "is_placeholder": true
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "info",
+      "title": "Some risk figures are estimates",
+      "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for BND, MSFT, NVDA, QQQ, VOO, VTI are asset-class estimates.",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "market_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+          "is_placeholder": true
+        },
+        {
+          "name": "risk_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+          "is_placeholder": true
+        },
+        {
+          "name": "risk_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
+          "is_placeholder": true
+        }
+      ]
     }
   ]
 }

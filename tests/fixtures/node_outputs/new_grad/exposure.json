@@ -2,80 +2,188 @@
   "exposure": {
     "total_value": 11760.0,
     "holdings_weights": {
-      "VTI": 0.2959,
-      "AAPL": 0.2934,
-      "QQQ": 0.1301,
-      "VFIFX": 0.2806
+      "VTI": 0.295918,
+      "AAPL": 0.293367,
+      "QQQ": 0.130102,
+      "VFIFX": 0.280612
     },
     "top_underlying": [
       {
         "ticker": "AAPL",
-        "total_weight": 0.06,
+        "total_weight": 0.312991,
         "via": {
-          "VTI": 0.02,
-          "QQQ": 0.02,
-          "VFIFX": 0.02
+          "AAPL": 0.293367,
+          "VTI": 0.019623
+        }
+      },
+      {
+        "ticker": "NVDA",
+        "total_weight": 0.021112,
+        "via": {
+          "VTI": 0.021112
+        }
+      },
+      {
+        "ticker": "MSFT",
+        "total_weight": 0.015377,
+        "via": {
+          "VTI": 0.015377
+        }
+      },
+      {
+        "ticker": "GOOGL",
+        "total_weight": 0.014615,
+        "via": {
+          "VTI": 0.014615
+        }
+      },
+      {
+        "ticker": "AMZN",
+        "total_weight": 0.009766,
+        "via": {
+          "VTI": 0.009766
+        }
+      },
+      {
+        "ticker": "AVGO",
+        "total_weight": 0.006746,
+        "via": {
+          "VTI": 0.006746
+        }
+      },
+      {
+        "ticker": "META",
+        "total_weight": 0.006457,
+        "via": {
+          "VTI": 0.006457
+        }
+      },
+      {
+        "ticker": "MU",
+        "total_weight": 0.004857,
+        "via": {
+          "VTI": 0.004857
+        }
+      },
+      {
+        "ticker": "TSLA",
+        "total_weight": 0.004041,
+        "via": {
+          "VTI": 0.004041
         }
       }
     ],
     "sector_weights": {
-      "Technology": 0.32,
-      "Financials": 0.12,
-      "Health Care": 0.11,
-      "Other": 0.45
+      "Not visible (inside funds)": 0.604038,
+      "Technology": 0.312991,
+      "Unknown": 0.082971
     },
     "asset_class_weights": {
-      "us_equity": 0.8,
-      "international_equity": 0.05,
-      "bonds": 0.15
+      "us_equity": 0.295918,
+      "technology_stocks": 0.293367,
+      "target_date": 0.280612,
+      "technology_equity": 0.130102
     },
-    "fund_overlaps": [
-      {
-        "fund_a": "VTI",
-        "fund_b": "QQQ",
-        "overlap": 0.7266
-      },
-      {
-        "fund_a": "VTI",
-        "fund_b": "VFIFX",
-        "overlap": 0.6867
-      },
-      {
-        "fund_a": "QQQ",
-        "fund_b": "VFIFX",
-        "overlap": 0.3388
-      }
-    ],
+    "fund_overlaps": [],
     "job_risk_flag": {
       "agent": "risk",
-      "severity": "warning",
-      "title": "Job risk: 29% of portfolio in your employer (AAPL)",
-      "detail": "",
+      "severity": "critical",
+      "title": "Job risk: portfolio losses could coincide with a downturn at Apple",
+      "detail": "31.3% of the portfolio is in your employer's stock (AAPL), above 5%.",
       "tickers": [
         "AAPL"
       ],
       "constraint_ids": [],
       "sources": [
         {
-          "name": "placeholder",
+          "name": "exposure",
           "url": null,
           "retrieved_at": null,
-          "detail": "Fake scaffold data",
-          "is_placeholder": true
+          "detail": "job risk: look-through employer weight and industry sector weight",
+          "is_placeholder": false
         }
       ]
     },
-    "exposure_gaps": [
-      "international_equity"
+    "exposure_gaps": [],
+    "findings": [
+      {
+        "agent": "risk",
+        "severity": "critical",
+        "title": "AAPL is 31.3% of the portfolio after looking inside funds (above the 10% cap)",
+        "detail": "Effective weight 31.3% (AAPL 29.3%, VTI 2.0%). Lower bound: only top holdings were visible for VTI.",
+        "tickers": [
+          "AAPL"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through: direct weight + fund weight x holding weight",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Holdings unavailable for QQQ, VFIFX",
+        "detail": "These funds could not be looked through, so concentration inside them is unknown, not zero.",
+        "tickers": [
+          "QQQ",
+          "VFIFX"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through coverage",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Estimated prices for AAPL, QQQ, VFIFX, VTI: no recent close was available",
+        "detail": "Portfolio values for these holdings use indicative prices from config/market_assumptions.yaml.",
+        "tickers": [],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          }
+        ]
+      }
     ],
-    "findings": [],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "market_assumptions",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
         "is_placeholder": true
+      },
+      {
+        "name": "yfinance",
+        "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+        "retrieved_at": "2026-11-12T01:33:00.681204Z",
+        "detail": "holdings: {\"ticker\": \"VTI\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "exposure",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "look-through exposure, overlap, sector and asset-class weights",
+        "is_placeholder": false
       }
     ]
   },
@@ -83,28 +191,55 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Look-through exposure computed (placeholder)",
-      "detail": "",
+      "title": "Look-through exposure: $11,760 across 4 holding(s), 9 underlying companies visible",
+      "detail": "Funds without holdings data: QQQ, VFIFX.",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through exposure",
+          "is_placeholder": false
+        }
+      ]
     },
     {
       "agent": "risk",
-      "severity": "warning",
-      "title": "Job risk: 29% of portfolio in your employer (AAPL)",
-      "detail": "",
+      "severity": "critical",
+      "title": "Job risk: portfolio losses could coincide with a downturn at Apple",
+      "detail": "31.3% of the portfolio is in your employer's stock (AAPL), above 5%.",
       "tickers": [
         "AAPL"
       ],
       "constraint_ids": [],
       "sources": [
         {
-          "name": "placeholder",
+          "name": "exposure",
           "url": null,
           "retrieved_at": null,
-          "detail": "Fake scaffold data",
-          "is_placeholder": true
+          "detail": "job risk: look-through employer weight and industry sector weight",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "critical",
+      "title": "AAPL is 31.3% of the portfolio after looking inside funds (above the 10% cap)",
+      "detail": "Effective weight 31.3% (AAPL 29.3%, VTI 2.0%). Lower bound: only top holdings were visible for VTI.",
+      "tickers": [
+        "AAPL"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through: direct weight + fund weight x holding weight",
+          "is_placeholder": false
         }
       ]
     }

@@ -1,28 +1,28 @@
 {
   "proposal": {
-    "round": 2,
+    "round": 3,
     "objective": "mean_variance",
     "trades": [
       {
         "account_id": "taxable-1",
         "ticker": "VTI",
         "action": "sell",
-        "dollars": 290.92,
-        "shares": 1.0032,
-        "est_tax_cost": 9.62,
-        "rationale": "Trim VTI to 49.8% of the portfolio (taxable-1); estimated tax $10."
+        "dollars": 424.62,
+        "shares": 1.4642,
+        "est_tax_cost": 14.04,
+        "rationale": "Trim VTI to 26.8% of the portfolio (taxable-1); estimated tax $14."
       }
     ],
     "target_weights": {
-      "VTI": 0.4984,
-      "CASH": 0.5016
+      "VTI": 0.2679,
+      "CASH": 0.7321
     },
-    "expected_return": 0.030662,
-    "expected_volatility": 0.079746,
-    "turnover": 0.501586,
-    "total_tax_cost": 9.62,
+    "expected_return": 0.016481,
+    "expected_volatility": 0.042864,
+    "turnover": 0.732103,
+    "total_tax_cost": 14.04,
     "binding_constraints": [
-      "veto-r1-1"
+      "veto-r2-1"
     ],
     "relaxed_constraints": [],
     "notes": [
@@ -30,7 +30,7 @@
       "Expected return is the Black-Litterman excess return over cash, with 0 agent view(s).",
       "Assumed market inputs (illustrative, not market data): prices for VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, veto-r1-1 binding, default-fund-cap satisfied."
+      "Constraints: dd satisfied, veto-r1-1 satisfied, veto-r2-1 binding, default-fund-cap satisfied."
     ],
     "sources": [
       {
@@ -84,29 +84,29 @@
       }
     ]
   },
-  "negotiation_round": 2,
+  "negotiation_round": 3,
   "activity": [
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Round 2: Risk veto turned into 1 new constraint(s)",
-      "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
+      "title": "Round 3: Risk veto turned into 1 new constraint(s)",
+      "detail": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 4.3%",
       "tickers": [],
       "constraint_ids": [
-        "veto-r1-1"
+        "veto-r2-1"
       ],
       "sources": []
     },
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Proposal round 2: 1 trade(s), expected excess return 3.1%, volatility 8.0%",
+      "title": "Proposal round 3: 1 trade(s), expected excess return 1.6%, volatility 4.3%",
       "detail": "Objective: maximize risk-adjusted return (risk aversion 2.50; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated conservative tolerance.",
       "tickers": [
         "VTI"
       ],
       "constraint_ids": [
-        "veto-r1-1"
+        "veto-r2-1"
       ],
       "sources": [
         {
@@ -161,10 +161,20 @@
       "id": "veto-r1-1",
       "kind": "max_drawdown",
       "hard": true,
-      "value": 0.08,
+      "value": 0.067,
       "ticker": null,
       "sector": null,
-      "description": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
+      "description": "Risk veto (round 1): Keep historical max drawdown and the 2022 stress loss at or below 6.7%",
+      "source": "risk"
+    },
+    {
+      "id": "veto-r2-1",
+      "kind": "max_drawdown",
+      "hard": true,
+      "value": 0.043,
+      "ticker": null,
+      "sector": null,
+      "description": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 4.3%",
       "source": "risk"
     }
   ]

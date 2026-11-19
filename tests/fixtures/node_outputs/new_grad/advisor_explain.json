@@ -4,60 +4,141 @@
     "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
     "securities": [
       {
-        "ticker": "VXUS",
-        "name": "VXUS",
+        "ticker": "VFIFX",
+        "name": "VFIFX",
         "action": "buy",
         "account_id": "taxable-1",
         "sizing": {
-          "ticker": "VXUS",
-          "dollars": 5928.45,
-          "weight": 0.50412,
-          "months_of_expenses": 1.85,
-          "stress_loss_dollars": 1207.03,
+          "ticker": "VFIFX",
+          "dollars": 4704.0,
+          "weight": 0.4,
+          "months_of_expenses": 1.47,
+          "stress_loss_dollars": 1128.96,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "1.9 months of expenses; could lose about $1,207 in a 2022-style decline; 50% of dollars but 54% of portfolio risk",
-          "current_dollars": 0.0,
-          "trade_dollars": 5928.45,
+          "explanation": "1.5 months of expenses; could lose about $1,129 in a 2022-style decline; 40% of dollars but 37% of portfolio risk",
+          "current_dollars": 3300.0,
+          "trade_dollars": 1404.0,
           "pct_of_investable": null,
           "near_optimal_range": [
-            4762.62,
-            7056.47
+            4079.93,
+            5476.31
           ],
-          "max_allowed_dollars": 1825.71,
+          "max_allowed_dollars": 2756.48,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 5928.45,
+              "cap_dollars": 4704.0,
               "factor": "investable_cash",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 1825.71,
+              "cap_dollars": 2756.48,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             }
           ],
-          "risk_contribution": 0.5374,
+          "risk_contribution": 0.3653,
           "size_by_confidence": {},
           "funding": [
             {
               "source": "sell:AAPL",
               "account_id": "taxable-1",
-              "dollars": 3450.0
+              "dollars": 1130.25
             },
             {
               "source": "sell:QQQ",
               "account_id": "roth-1",
-              "dollars": 1530.0
+              "dollars": 273.75
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
             },
             {
-              "source": "sell:VFIFX",
-              "account_id": "401k-1",
-              "dollars": 948.45
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Placeholder rationale",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "placeholder",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Fake scaffold data",
+            "is_placeholder": true
+          }
+        ]
+      },
+      {
+        "ticker": "VTI",
+        "name": "VTI",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VTI",
+          "dollars": 7056.0,
+          "weight": 0.6,
+          "months_of_expenses": 2.21,
+          "stress_loss_dollars": 1764.0,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "2.2 months of expenses; could lose about $1,764 in a 2022-style decline; 60% of dollars but 63% of portfolio risk",
+          "current_dollars": 3480.0,
+          "trade_dollars": 3576.0,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            6283.75,
+            7056.9
+          ],
+          "max_allowed_dollars": 1406.95,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 7056.0,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 1406.95,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.6347,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 2319.75
+            },
+            {
+              "source": "sell:QQQ",
+              "account_id": "roth-1",
+              "dollars": 1256.25
             }
           ],
           "staging_plan": [],
@@ -96,13 +177,12 @@
       }
     ],
     "target_weights": {
-      "VFIFX": 0.2,
-      "VTI": 0.2959,
-      "VXUS": 0.5041
+      "VFIFX": 0.4,
+      "VTI": 0.6
     },
-    "expected_return": 0.047237,
-    "expected_volatility": 0.155257,
-    "stress_loss_dollars": 1659.34,
+    "expected_return": 0.044383,
+    "expected_volatility": 0.150221,
+    "stress_loss_dollars": 2892.96,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
@@ -131,13 +211,6 @@
         "binding": false,
         "relaxed": false,
         "detail": "Keep employer stock under 10% (look-through) (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
       }
     ],
     "tradeoffs": [

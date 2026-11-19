@@ -2,102 +2,14 @@
   "recommendation": {
     "headline": "Placeholder recommendation",
     "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
-    "securities": [
-      {
-        "ticker": "VXUS",
-        "name": "VXUS",
-        "action": "buy",
-        "account_id": "taxable-1",
-        "sizing": {
-          "ticker": "VXUS",
-          "dollars": 27839.51,
-          "weight": 0.268462,
-          "months_of_expenses": 6.19,
-          "stress_loss_dollars": 5668.12,
-          "limiting_factor": "optimizer",
-          "limiting_constraint_id": null,
-          "explanation": "6.2 months of expenses; could lose about $5,668 in a 2022-style decline; 27% of dollars but 69% of portfolio risk",
-          "current_dollars": 0.0,
-          "trade_dollars": 27839.51,
-          "pct_of_investable": 0.7326,
-          "near_optimal_range": [
-            25043.67,
-            30635.36
-          ],
-          "max_allowed_dollars": 9282.75,
-          "waterfall": [
-            {
-              "name": "Investable cash",
-              "cap_dollars": 49513.95,
-              "factor": "investable_cash",
-              "constraint_id": null,
-              "binding": false
-            },
-            {
-              "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 9282.75,
-              "factor": "optimizer",
-              "constraint_id": null,
-              "binding": false
-            }
-          ],
-          "risk_contribution": 0.6903,
-          "size_by_confidence": {},
-          "funding": [
-            {
-              "source": "sell:BND",
-              "account_id": "taxable-1",
-              "dollars": 11513.94
-            },
-            {
-              "source": "cash",
-              "account_id": "taxable-1",
-              "dollars": 16325.58
-            }
-          ],
-          "staging_plan": [],
-          "sources": [
-            {
-              "name": "sizing",
-              "url": null,
-              "retrieved_at": null,
-              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
-              "is_placeholder": false
-            },
-            {
-              "name": "market_assumptions",
-              "url": null,
-              "retrieved_at": null,
-              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
-              "is_placeholder": true
-            }
-          ]
-        },
-        "rationale": "Placeholder rationale",
-        "risk_summary": "",
-        "exposure_notes": "",
-        "tax_impact": 0.0,
-        "peers": [],
-        "has_equity_report": false,
-        "sources": [
-          {
-            "name": "placeholder",
-            "url": null,
-            "retrieved_at": null,
-            "detail": "Fake scaffold data",
-            "is_placeholder": true
-          }
-        ]
-      }
-    ],
+    "securities": [],
     "target_weights": {
-      "BND": 0.5225,
-      "VXUS": 0.2685,
-      "CASH": 0.209
+      "BND": 0.6,
+      "CASH": 0.4
     },
-    "expected_return": 0.013803,
-    "expected_volatility": 0.057466,
-    "stress_loss_dollars": 11569.77,
+    "expected_return": 0.004537,
+    "expected_volatility": 0.033,
+    "stress_loss_dollars": 9955.2,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
@@ -112,13 +24,6 @@
         "binding": false,
         "relaxed": false,
         "detail": "Respect the profile drawdown tolerance (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
       }
     ],
     "tradeoffs": [

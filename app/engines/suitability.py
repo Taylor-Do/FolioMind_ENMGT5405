@@ -42,11 +42,13 @@ def check_suitability(
     history_start: date | str | None = None,
     scenario: str = "2022",
     label: str = "This portfolio",
+    windows: Iterable[str] = ("2020", "2022"),
 ) -> SuitabilityResult:
     """Pass if neither the historical max drawdown nor the stress-test loss exceeds `tolerance`.
 
     `history_start` is the first date of the price history the drawdown was measured on (the longest
-    history all holdings share); it is used only to warn when big past declines are not in the data.
+    history all holdings share); it is used only to warn when a decline in `windows` is not in the data.
+    The Risk agent passes only the stress scenario, because its 5-year lookback excludes 2020 by design.
     """
     issues: list[str] = []
     if max_drawdown is None and stress_loss is None:
@@ -69,7 +71,7 @@ def check_suitability(
             f"you said you could tolerate about {tolerance:.0%}."
         )
     if history_start is not None:
-        uncovered = [s for s in ("2020", "2022") if not history_start_covers(history_start, s)]
+        uncovered = [s for s in windows if not history_start_covers(history_start, s)]
         if uncovered:
             issues.append(
                 f"Price history starts {date.fromisoformat(str(history_start)[:10]):%b %d, %Y}, so it does not "
@@ -78,15 +80,29 @@ def check_suitability(
     return SuitabilityResult(passed=passed, issues=issues)
 
 
-def suitability_veto(result: SuitabilityResult, tolerance: float, constraint_ids: Iterable[str] = ()) -> Veto | None:
-    """The structured veto the Risk agent sends back to the optimizer when a proposal fails."""
+def _pct(value: float) -> str:
+    """0.2 -> '20%', 0.129 -> '12.9%' (the optimizer parses the number before the % sign)."""
+    return f"{value * 100:.1f}".rstrip("0").rstrip(".") + "%"
+
+
+def suitability_veto(
+    result: SuitabilityResult,
+    tolerance: float,
+    constraint_ids: Iterable[str] = (),
+    target: float | None = None,
+) -> Veto | None:
+    """The structured veto the Risk agent sends back to the optimizer when a proposal fails.
+
+    `target` is the drawdown limit to ask for. The optimizer measures drawdown with its own model, so asking
+    again for the user's tolerance could leave the proposal unchanged; the Risk agent asks for a tighter limit,
+    scaled by how far the proposal missed (see risk.py). Defaults to the tolerance itself.
+    """
     if result.passed:
         return None
+    limit = tolerance if target is None else target
     return Veto(
         kind="suitability",
         reason=" ".join(result.issues),
         constraint_ids=list(constraint_ids),
-        required_changes=[
-            f"Keep historical max drawdown and the 2022 stress loss at or below {tolerance:.0%}",
-        ],
+        required_changes=[f"Keep historical max drawdown and the 2022 stress loss at or below {_pct(limit)}"],
     )

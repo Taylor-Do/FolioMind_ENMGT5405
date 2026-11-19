@@ -4,12 +4,12 @@
     "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
     "securities": [],
     "target_weights": {
-      "VTI": 0.4984,
-      "CASH": 0.5016
+      "VTI": 0.2679,
+      "CASH": 0.7321
     },
-    "expected_return": 0.030662,
-    "expected_volatility": 0.079746,
-    "stress_loss_dollars": 129.98,
+    "expected_return": 0.016481,
+    "expected_volatility": 0.042864,
+    "stress_loss_dollars": 38.84,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
@@ -28,9 +28,16 @@
       {
         "constraint_id": "veto-r1-1",
         "met": true,
+        "binding": false,
+        "relaxed": false,
+        "detail": "Risk veto (round 1): Keep historical max drawdown and the 2022 stress loss at or below 6.7% (placeholder check)"
+      },
+      {
+        "constraint_id": "veto-r2-1",
+        "met": true,
         "binding": true,
         "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+        "detail": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 4.3% (placeholder check)"
       }
     ],
     "tradeoffs": [

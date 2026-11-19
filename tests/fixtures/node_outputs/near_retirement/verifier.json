@@ -1,20 +1,13 @@
 {
   "verification": {
     "passed": true,
-    "checks": [
-      {
-        "claim": "6.2 months of expenses; could lose about $5,668 in a 2022-style decline; 27% of dollars but 69% of portfolio risk",
-        "status": "supported",
-        "evidence": "Placeholder: not actually checked",
-        "source": null
-      }
-    ]
+    "checks": []
   },
   "activity": [
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 1 claim(s) (placeholder)",
+      "title": "Verified 0 claim(s) (placeholder)",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

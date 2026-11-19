@@ -5,16 +5,16 @@
     "securities": [],
     "target_weights": {
       "BND": 0.1227,
-      "MSFT": 0.0755,
-      "NVDA": 0.0957,
+      "MSFT": 0.0864,
+      "NVDA": 0.0813,
       "QQQ": 0.1072,
       "VOO": 0.2724,
-      "VTI": 0.0597,
+      "VTI": 0.0632,
       "CASH": 0.2668
     },
-    "expected_return": 0.034671,
-    "expected_volatility": 0.118644,
-    "stress_loss_dollars": 19904.89,
+    "expected_return": 0.031723,
+    "expected_volatility": 0.118258,
+    "stress_loss_dollars": 23631.95,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
@@ -50,13 +50,6 @@
         "binding": true,
         "relaxed": false,
         "detail": "Trade at most 25% of the portfolio (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8% (placeholder check)"
       }
     ],
     "tradeoffs": [

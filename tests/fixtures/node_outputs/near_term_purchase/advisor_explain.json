@@ -1,8 +1,137 @@
 {
   "recommendation": {
-    "headline": "Placeholder recommendation",
-    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 19 integration merge.",
-    "securities": [],
+    "headline": "Recommendation on hold: Risk still objects (suitability veto) after 3 rounds",
+    "summary": "Proposed: sell $5,286 of VTI in taxable-1. Expected return above cash is 2.2% a year with 5.8% volatility. In a 2022-style decline the portfolio could lose about $2,304 (9.0%). Costs: turnover 20.7%, estimated tax $558. FolioMind will not present this for approval until that is resolved.",
+    "securities": [
+      {
+        "ticker": "VTI",
+        "name": "Vanguard Total Stock Market ETF",
+        "action": "trim",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VTI",
+          "dollars": 9214.45,
+          "weight": 0.361351,
+          "months_of_expenses": 2.3,
+          "stress_loss_dollars": 2303.61,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "2.3 months of expenses; could lose about $2,304 in a 2022-style decline; 36% of dollars but 100% of portfolio risk",
+          "current_dollars": 14500.0,
+          "trade_dollars": -5285.55,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            9204.11,
+            9214.45
+          ],
+          "max_allowed_dollars": 0.0,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 25500.0,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance",
+              "cap_dollars": 23830.49,
+              "factor": "drawdown",
+              "constraint_id": "dd",
+              "binding": false
+            },
+            {
+              "name": "Risk veto (round 1): Keep historical max drawdown and the 2022 stress loss at or below 9.1%",
+              "cap_dollars": 14457.16,
+              "factor": "drawdown",
+              "constraint_id": "veto-r1-1",
+              "binding": false
+            },
+            {
+              "name": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 5.8%",
+              "cap_dollars": 9214.45,
+              "factor": "drawdown",
+              "constraint_id": "veto-r2-1",
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 0.0,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 1.0,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $5,286 of VTI in taxable-1. That leaves $9,214 of VTI, 36.1% of the portfolio. Estimated tax on the sale: $558.",
+        "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $2,304 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 557.53,
+        "peers": [
+          "ITOT",
+          "SCHB",
+          "VOO"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      }
+    ],
     "target_weights": {
       "VTI": 0.3614,
       "CASH": 0.6386
@@ -48,7 +177,9 @@
       }
     ],
     "tradeoffs": [
-      "Placeholder trade-off"
+      "Limited by the Risk agent's rule to lose at most 5.8% in a 2022-style decline.",
+      "The Risk agent vetoed earlier proposals; 2 limit(s) were added and the optimizer re-solved.",
+      "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
     "benchmark_expected_return": null,
@@ -56,11 +187,18 @@
     "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
     "sources": [
       {
-        "name": "placeholder",
+        "name": "advisor",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
-        "is_placeholder": true
+        "detail": "Narrative written from tool outputs; every figure fact-checked",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer_agent",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
       }
     ]
   },
@@ -68,11 +206,21 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Recommendation explained (placeholder)",
-      "detail": "",
-      "tickers": [],
+      "title": "Recommendation explained (template)",
+      "detail": "Recommendation on hold: Risk still objects (suitability veto) after 3 rounds",
+      "tickers": [
+        "VTI"
+      ],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

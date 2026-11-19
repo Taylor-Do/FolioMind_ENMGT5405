@@ -212,9 +212,10 @@ def test_verifier_passes_every_persona(persona):
 
 def test_real_sizing_explanations_are_grounded():
     state = with_security()
-    grounded = [c for c in state.verification.checks if c.claim.startswith("[") and c.status == "supported"]
-    assert grounded, "expected sizing sentences with figures"
-    assert all("recommendation.securities" in c.evidence or "proposal" in c.evidence for c in grounded)
+    grounding = [c for c in state.verification.checks if c.claim.startswith("[")]
+    assert grounding, "expected narrative sentences with figures"
+    assert all(c.status == "supported" for c in grounding)
+    assert any("sizing" in c.evidence for c in grounding)
 
 
 def test_invented_number_is_unsupported():

@@ -3,6 +3,426 @@
     "passed": true,
     "checks": [
       {
+        "claim": "[summary] Proposed: sell $6,921 of MSFT in taxable-1",
+        "status": "supported",
+        "evidence": "$6,921 = recommendation.securities[0].sizing.trade_dollars (-6,920.58)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] sell $7,130 of NVDA in taxable-1",
+        "status": "supported",
+        "evidence": "$7,130 = recommendation.securities[1].sizing.trade_dollars (-7,130.08)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] sell $15,687 of VTI in trad-ira-1.",
+        "status": "supported",
+        "evidence": "$15,687 = recommendation.securities[2].sizing.trade_dollars (-15,686.8)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Expected return above cash is 3.2% a year with 11.8% volatility.",
+        "status": "supported",
+        "evidence": "3.2% = proposal.expected_return (0.031723); 11.8% = proposal.expected_volatility (0.118258)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $23,632 (19.9%).",
+        "status": "supported",
+        "evidence": "$23,632 = risk_post.stress_test.portfolio_loss_dollars (23,632); 19.9% = risk_post.max_drawdown (0.198675)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Costs: turnover 25%, estimated tax $1,948.",
+        "status": "supported",
+        "evidence": "$1,948 = proposal.total_tax_cost (1,947.98); 25% = proposal.turnover (0.25)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[tradeoffs[0]] Limited by your rule to trade at most 25% of the portfolio.",
+        "status": "supported",
+        "evidence": "25% = proposal.turnover (0.25)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT rationale] Sell $6,921 of MSFT in taxable-1.",
+        "status": "supported",
+        "evidence": "$6,921 = recommendation.securities[0].sizing.trade_dollars (-6,920.58)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT rationale] That leaves $10,279 of MSFT, 8.6% of the portfolio.",
+        "status": "supported",
+        "evidence": "$10,279 = recommendation.securities[0].sizing.dollars (10,279.4); 8.6% = recommendation.securities[0].sizing.weight (0.086418)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT rationale] Estimated tax on the sale: $587.",
+        "status": "supported",
+        "evidence": "$587 = recommendation.securities[0].tax_impact (586.64)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT risk summary] In the 2022 decline MSFT fell about 35%.",
+        "status": "supported",
+        "evidence": "35% = risk_post.stress_test.per_ticker_loss.MSFT (0.35)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT risk summary] At the target size it could lose about $3,598 in a similar decline.",
+        "status": "supported",
+        "evidence": "$3,598 = recommendation.securities[0].sizing.stress_loss_dollars (3,597.8)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT exposure notes] Today you hold 15.7% in MSFT, counting what sits inside your funds.",
+        "status": "supported",
+        "evidence": "15.7% = exposure.top_underlying[1].total_weight (0.15738)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT sizing] 1.7 months of expenses",
+        "status": "supported",
+        "evidence": "1.7 months = recommendation.securities[0].sizing.months_of_expenses (1.71)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT sizing] could lose about $3,598 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$3,598 = recommendation.securities[0].sizing.stress_loss_dollars (3,597.8)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT sizing] 9% of dollars but 19% of portfolio risk",
+        "status": "supported",
+        "evidence": "9% = recommendation.securities[0].sizing.weight (0.086418); 19% = recommendation.securities[0].sizing.risk_contribution (0.186)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[MSFT sizing] capped at $10,279 by exposure cap",
+        "status": "supported",
+        "evidence": "$10,279 = recommendation.securities[0].sizing.dollars (10,279.4)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA rationale] Sell $7,130 of NVDA in taxable-1.",
+        "status": "supported",
+        "evidence": "$7,130 = recommendation.securities[1].sizing.trade_dollars (-7,130.08)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA rationale] That leaves $9,670 of NVDA, 8.1% of the portfolio.",
+        "status": "supported",
+        "evidence": "$9,670 = recommendation.securities[1].sizing.dollars (9,669.92); 8.1% = recommendation.securities[1].sizing.weight (0.081294)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA rationale] Estimated tax on the sale: $1,361.",
+        "status": "supported",
+        "evidence": "$1,361 = recommendation.securities[1].tax_impact (1,361.34)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA risk summary] In the 2022 decline NVDA fell about 35%.",
+        "status": "supported",
+        "evidence": "35% = risk_post.stress_test.per_ticker_loss.MSFT (0.35)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA risk summary] At the target size it could lose about $3,384 in a similar decline.",
+        "status": "supported",
+        "evidence": "$3,384 = recommendation.securities[1].sizing.stress_loss_dollars (3,384.47)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA exposure notes] Today you hold 15.8% in NVDA, counting what sits inside your funds.",
+        "status": "supported",
+        "evidence": "15.8% = exposure.top_underlying[0].total_weight (0.157804)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA sizing] 1.6 months of expenses",
+        "status": "supported",
+        "evidence": "1.6 months = recommendation.securities[1].sizing.months_of_expenses (1.61)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA sizing] could lose about $3,384 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$3,384 = recommendation.securities[1].sizing.stress_loss_dollars (3,384.47)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA sizing] 8% of dollars but 17% of portfolio risk",
+        "status": "supported",
+        "evidence": "8% = recommendation.securities[1].sizing.weight (0.081294); 17% = recommendation.securities[1].sizing.risk_contribution (0.1737)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[NVDA sizing] capped at $9,670 by exposure cap",
+        "status": "supported",
+        "evidence": "$9,670 = recommendation.securities[1].sizing.dollars (9,669.92)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI rationale] Sell $15,687 of VTI in trad-ira-1.",
+        "status": "supported",
+        "evidence": "$15,687 = recommendation.securities[2].sizing.trade_dollars (-15,686.8)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI rationale] That leaves $7,513 of VTI, 6.3% of the portfolio.",
+        "status": "supported",
+        "evidence": "$7,513 = recommendation.securities[2].sizing.dollars (7,513.24); 6.3% = recommendation.securities[2].sizing.weight (0.063163)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI risk summary] In the 2022 decline VTI fell about 25%.",
+        "status": "supported",
+        "evidence": "25% = proposal.turnover (0.25)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI risk summary] At the target size it could lose about $1,878 in a similar decline.",
+        "status": "supported",
+        "evidence": "$1,878 = recommendation.securities[2].sizing.stress_loss_dollars (1,878.31)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] 1.2 months of expenses",
+        "status": "supported",
+        "evidence": "1.2 months = recommendation.securities[2].sizing.months_of_expenses (1.25)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] could lose about $1,878 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$1,878 = recommendation.securities[2].sizing.stress_loss_dollars (1,878.31)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] 6% of dollars but 8% of portfolio risk",
+        "status": "supported",
+        "evidence": "6% = recommendation.securities[2].sizing.weight (0.063163); 8% = recommendation.securities[2].sizing.risk_contribution (0.0815)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] capped at $7,513 by exposure cap",
+        "status": "supported",
+        "evidence": "$7,513 = recommendation.securities[2].sizing.dollars (7,513.24)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
         "claim": "Target weights equal the optimizer's proposal",
         "status": "supported",
         "evidence": "proposal round 1",
@@ -73,6 +493,150 @@
           "detail": "Deterministic grounding and consistency checks",
           "is_placeholder": false
         }
+      },
+      {
+        "claim": "MSFT: sizing panel is for MSFT",
+        "status": "supported",
+        "evidence": "sizing.ticker = MSFT",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "MSFT: action 'trim' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $6,921 in taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "MSFT: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "MSFT: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "NVDA: sizing panel is for NVDA",
+        "status": "supported",
+        "evidence": "sizing.ticker = NVDA",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "NVDA: action 'trim' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $7,130 in taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "NVDA: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "NVDA: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: sizing panel is for VTI",
+        "status": "supported",
+        "evidence": "sizing.ticker = VTI",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: action 'trim' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $15,687 in trad-ira-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: account trad-ira-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): trad-ira-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
       }
     ]
   },
@@ -80,7 +644,7 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 6/6 claims and checks",
+      "title": "Verified 53/53 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

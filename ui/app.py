@@ -11,7 +11,7 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from app.fixtures import list_personas, load_persona  # noqa: E402
-from app.graph.build import run  # noqa: E402
+from app.graph.build import stream_run  # noqa: E402
 from app.report.card_builder import build_security_cards  # noqa: E402
 
 
@@ -89,10 +89,76 @@ def render_card(card):
             show_sources(card.sources)
 
 
+def run_live(**kwargs):
+    """Stream the graph into a live activity feed; return the final RunStep (paused or done)."""
+    step = None
+    with st.status("Reviewing your portfolio...", expanded=True) as feed:
+        for event in stream_run(**kwargs):
+            if event.kind == "started":
+                feed.update(label=f"{event.label}...")
+            elif event.kind == "finished":
+                for finding in event.findings[:3]:
+                    feed.write(f"**{event.label}**: {finding.title}")
+            else:
+                step = event.step
+        feed.update(
+            label="Paused for your review" if step and step.pending else "Review complete",
+            state="complete",
+            expanded=False,
+        )
+    return step
+
+
+def keep(step, persona_id):
+    st.session_state["thread_id"] = step.thread_id
+    st.session_state["pending"] = step.pending
+    st.session_state["pending_persona"] = persona_id
+    st.session_state["result"] = None if step.pending else step.state
+
+
+def resume(decision, persona_id):
+    try:
+        keep(run_live(thread_id=st.session_state["thread_id"], resume=decision), persona_id)
+    except Exception:
+        st.session_state.pop("pending", None)
+        st.error("The portfolio review could not finish. Check your data configuration and try again.")
+        return
+    st.rerun()
+
+
+def render_pending(pending, persona_id):
+    if pending["step"] == "plan":
+        st.subheader("Approve the plan")
+        st.write(pending["goal_summary"])
+        for i, step_text in enumerate(pending["steps"], 1):
+            st.write(f"{i}. {step_text}")
+        for question in pending["questions_for_user"]:
+            st.info(question)
+        st.caption("Your constraints")
+        st.dataframe(pending["constraints"], hide_index=True)
+        cols = st.columns(2)
+        if cols[0].button("Approve plan", type="primary"):
+            resume({"approved": True}, persona_id)
+        if cols[1].button("Stop here"):
+            resume({"approved": False, "note": "Stopped from the dashboard"}, persona_id)
+    else:
+        st.subheader("Review the recommendation")
+        st.write(f"**{pending['headline']}**")
+        st.write(pending["summary"])
+        if pending["trades"]:
+            st.dataframe(pending["trades"], hide_index=True)
+        st.caption(pending["question"])
+        cols = st.columns(2)
+        if cols[0].button("Accept", type="primary"):
+            resume({"approved": True}, persona_id)
+        if cols[1].button("Decline"):
+            resume({"approved": False}, persona_id)
+        st.caption(pending["disclaimer"])
+
+
 st.set_page_config(page_title="FolioMind | Portfolio review", layout="wide")
 st.title("FolioMind")
 st.caption("Your portfolio, in context. Educational decision support; you make the final call.")
-st.warning("Demo integration: several agents still produce illustrative placeholder recommendations.")
 st.sidebar.title("Portfolio review")
 persona_id = st.sidebar.selectbox("Persona", list_personas())
 persona = load_persona(persona_id)
@@ -102,13 +168,19 @@ st.sidebar.write(f"Essential expenses: ${persona.profile.monthly_expenses:,.0f}/
 st.sidebar.write(f"Monthly savings: ${persona.profile.monthly_savings:,.0f}")
 st.sidebar.caption("Fictional test profile; amounts supplied by the persona fixture.")
 st.sidebar.write(persona.request)
+interactive = st.sidebar.checkbox("Let me approve the plan and the result", value=False)
 if st.sidebar.button("Run FolioMind", type="primary"):
-    st.session_state.pop("result", None)
+    for key in ("result", "pending", "thread_id"):
+        st.session_state.pop(key, None)
     try:
-        with st.spinner("Reviewing your portfolio..."):
-            st.session_state["result"] = run(persona)
+        keep(run_live(persona=persona, interactive=interactive), persona_id)
     except Exception:
         st.error("The portfolio review could not finish. Check your data configuration and try again.")
+
+pending = st.session_state.get("pending")
+if pending and st.session_state.get("pending_persona") == persona_id:
+    render_pending(pending, persona_id)
+    st.stop()
 
 state = st.session_state.get("result")
 if state is None or state.persona_id != persona_id:
@@ -117,6 +189,12 @@ if state is None or state.persona_id != persona_id:
     st.dataframe([c.model_dump(mode="json") for c in persona.constraints], hide_index=True)
     st.stop()
 rec = state.recommendation
+final_approval = state.approvals[-1] if state.approvals else None
+if final_approval and final_approval.status == "rejected":
+    st.warning(final_approval.note or "The recommendation was not approved.")
+estimated = any(s.is_placeholder for f in state.activity for s in f.sources)
+if estimated:
+    st.caption("Some inputs are estimates or illustrative data; they are marked in the sources.")
 if rec is None:
     st.warning("Review incomplete: no recommendation is available yet.")
 else:

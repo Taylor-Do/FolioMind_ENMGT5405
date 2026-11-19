@@ -1,6 +1,8 @@
 # Numeric limits shared across agents. Decimals: 0.10 = 10%.
 negotiation:
   max_rounds: 3               # optimizer <-> risk_post loop before we stop and explain
+advisor:
+  max_regenerations: 2        # verifier -> advisor_explain rewrites when a narrative figure is unsupported
 views:
   max_abs_expected_return: 0.15   # cap on any single View's expected return
   max_confidence: 0.8

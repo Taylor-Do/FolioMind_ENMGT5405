@@ -1,8 +1,114 @@
 {
   "recommendation": {
-    "headline": "Placeholder recommendation",
-    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 19 integration merge.",
-    "securities": [],
+    "headline": "Rebalance: reduce BND",
+    "summary": "Proposed: sell $3,480 of BND in taxable-1. Expected return above cash is 0.5% a year with 3.3% volatility. In a 2022-style decline the portfolio could lose about $9,955 (9.6%). Costs: turnover 3.4%, estimated tax $0.",
+    "securities": [
+      {
+        "ticker": "BND",
+        "name": "Vanguard Total Bond Market ETF",
+        "action": "trim",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "BND",
+          "dollars": 62220.0,
+          "weight": 0.6,
+          "months_of_expenses": 13.83,
+          "stress_loss_dollars": 9955.2,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "13.8 months of expenses; could lose about $9,955 in a 2022-style decline; 60% of dollars but 100% of portfolio risk",
+          "current_dollars": 65700.0,
+          "trade_dollars": -3480.0,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            62144.56,
+            62221.6
+          ],
+          "max_allowed_dollars": 0.0,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 103700.0,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 0.0,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 1.0,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $3,480 of BND in taxable-1. That leaves $62,220 of BND, 60% of the portfolio. The sale is in an account where selling costs no tax.",
+        "risk_summary": "In the 2022 decline BND fell about 16%. At the target size it could lose about $9,955 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "AGG"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      }
+    ],
     "target_weights": {
       "BND": 0.6,
       "CASH": 0.4
@@ -27,7 +133,9 @@
       }
     ],
     "tradeoffs": [
-      "Placeholder trade-off"
+      "Limited by the default single-fund cap.",
+      "Relaxed to make your goals fit: the income target.",
+      "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
     "benchmark_expected_return": null,
@@ -35,11 +143,18 @@
     "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
     "sources": [
       {
-        "name": "placeholder",
+        "name": "advisor",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
-        "is_placeholder": true
+        "detail": "Narrative written from tool outputs; every figure fact-checked",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer_agent",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
       }
     ]
   },
@@ -47,11 +162,21 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Recommendation explained (placeholder)",
-      "detail": "",
-      "tickers": [],
+      "title": "Recommendation explained (template)",
+      "detail": "Rebalance: reduce BND",
+      "tickers": [
+        "BND"
+      ],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

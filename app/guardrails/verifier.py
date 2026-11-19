@@ -48,6 +48,7 @@ from app.schemas import (
 
 VERIFIER_SOURCE = Source(name="verifier", detail="Deterministic grounding and consistency checks")
 FIELD_TOL = 1e-6
+RUN_TITLE = "Verified "  # prefix of the one summary finding each verifier run adds (see verifier_runs)
 DEFAULT_DISCLAIMER = PortfolioRecommendation.model_fields["disclaimer"].default
 
 # State fields that are NOT evidence: free text from the user or agents, and the outputs being checked.
@@ -381,6 +382,19 @@ def verify(state: FolioState) -> VerificationReport:
     return VerificationReport(passed=all(c.status == "supported" for c in checks), checks=checks)
 
 
+def verifier_runs(state: FolioState) -> int:
+    """How many times the verifier has run in this graph run (one summary finding per run in the activity feed).
+
+    Used to cap the Advisor's regeneration loop without adding a counter to the shared state.
+    """
+    return sum(1 for f in state.activity if f.agent == AgentName.VERIFIER and f.title.startswith(RUN_TITLE))
+
+
+def grounding_failed(report: VerificationReport | None) -> bool:
+    """True if a narrative figure was unsupported: the only kind of failure that rewriting the text can fix."""
+    return report is not None and any(c.status != "supported" and c.claim.startswith("[") for c in report.checks)
+
+
 def verifier_node(state: FolioState) -> dict:
     """Graph node `verifier`. Writes: verification, activity."""
     report = verify(state)
@@ -389,7 +403,7 @@ def verifier_node(state: FolioState) -> dict:
         AgentFinding(
             agent=AgentName.VERIFIER,
             severity=Severity.INFO if report.passed else Severity.CRITICAL,
-            title=f"Verified {len(report.checks) - len(bad)}/{len(report.checks)} claims and checks"
+            title=f"{RUN_TITLE}{len(report.checks) - len(bad)}/{len(report.checks)} claims and checks"
             + ("" if report.passed else "; the recommendation is blocked"),
             sources=[VERIFIER_SOURCE],
         )

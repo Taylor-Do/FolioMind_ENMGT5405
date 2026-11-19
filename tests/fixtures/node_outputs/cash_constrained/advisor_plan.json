@@ -1,26 +1,37 @@
 {
   "plan": {
-    "goal_summary": "Placeholder plan for Morgan (cash reserve gap): My emergency savings are low. Should I invest my next paycheck?",
+    "goal_summary": "Review Morgan (cash reserve gap)'s portfolio for a 30-year horizon at conservative risk, within the stated limits.",
     "steps": [
-      "Check exposure",
-      "Review risk",
-      "Scout vehicles",
-      "Research stocks",
-      "Optimize",
-      "Explain"
+      "Fill the emergency fund before investing new cash",
+      "Measure look-through exposure and hidden concentration",
+      "Review current risk and set position caps",
+      "Shortlist low-cost funds for exposure gaps",
+      "Optimize from the current portfolio within your limits",
+      "Risk review of the proposal (veto and re-solve if needed)",
+      "Check every constraint, explain, and fact-check the explanation"
     ],
     "tickers_to_research": [],
-    "questions_for_user": []
+    "questions_for_user": [
+      "Your emergency fund is below target. Should new savings go there first?"
+    ]
   },
   "activity": [
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Plan drafted (placeholder)",
-      "detail": "",
+      "title": "Plan drafted (rules): 7 steps",
+      "detail": "Review Morgan (cash reserve gap)'s portfolio for a 30-year horizon at conservative risk, within the stated limits. Stocks to research: none.",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

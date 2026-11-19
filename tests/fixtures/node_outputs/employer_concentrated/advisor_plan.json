@@ -1,28 +1,41 @@
 {
   "plan": {
-    "goal_summary": "Placeholder plan for Alex (employer stock): My job and most of my investments depend on Apple. How can I diversify?",
+    "goal_summary": "Review Alex (employer stock)'s portfolio for a 22-year horizon at growth risk, within the stated limits.",
     "steps": [
-      "Check exposure",
-      "Review risk",
-      "Scout vehicles",
-      "Research stocks",
-      "Optimize",
-      "Explain"
+      "Measure look-through exposure and hidden concentration",
+      "Review current risk and set position caps",
+      "Shortlist low-cost funds for exposure gaps",
+      "Deep-dive individual stocks: AAPL",
+      "Optimize from the current portfolio within your limits",
+      "Risk review of the proposal (veto and re-solve if needed)",
+      "Check every constraint, explain, and fact-check the explanation"
     ],
     "tickers_to_research": [
       "AAPL"
     ],
-    "questions_for_user": []
+    "questions_for_user": [
+      "Do you receive more AAPL stock through work (RSUs or ESPP)?"
+    ]
   },
   "activity": [
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Plan drafted (placeholder)",
-      "detail": "",
-      "tickers": [],
+      "title": "Plan drafted (rules): 7 steps",
+      "detail": "Review Alex (employer stock)'s portfolio for a 22-year horizon at growth risk, within the stated limits. Stocks to research: AAPL.",
+      "tickers": [
+        "AAPL"
+      ],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

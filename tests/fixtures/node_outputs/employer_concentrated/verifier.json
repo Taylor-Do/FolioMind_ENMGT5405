@@ -3,6 +3,126 @@
     "passed": true,
     "checks": [
       {
+        "claim": "[summary] Proposed: sell $142,800 of AAPL in taxable-1",
+        "status": "supported",
+        "evidence": "$142,800 = recommendation.securities[1].sizing.trade_dollars (-142,800)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] buy $109,200 of VXUS in taxable-1.",
+        "status": "supported",
+        "evidence": "$109,200 = recommendation.securities[0].sizing.dollars (109,200)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Expected return above cash is 4.2% a year with 12.4% volatility.",
+        "status": "supported",
+        "evidence": "4.2% = proposal.expected_return (0.041749); 12.4% = proposal.expected_volatility (0.12362)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $38,038 (20.9%).",
+        "status": "supported",
+        "evidence": "$38,038 = risk_post.stress_test.portfolio_loss_dollars (38,038); 20.9% = risk_post.max_drawdown (0.209)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Costs: turnover 138.5%, estimated tax $12,740.",
+        "status": "supported",
+        "evidence": "$12,740 = recommendation.securities[1].tax_impact (12,740.2); 138.5% = proposal.turnover (1.38461)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[tradeoffs[0]] Limited by your rule to keep AAPL at or under 10% of the portfolio.",
+        "status": "supported",
+        "evidence": "10% = recommendation.securities[1].sizing.weight (0.1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VXUS rationale] Buy $109,200 of VXUS in taxable-1.",
+        "status": "supported",
+        "evidence": "$109,200 = recommendation.securities[0].sizing.dollars (109,200)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VXUS rationale] That brings VXUS (Vanguard Total International Stock ETF) to $109,200, 60% of the portfolio.",
+        "status": "supported",
+        "evidence": "$109,200, = recommendation.securities[0].sizing.dollars (109,200); 60% = recommendation.securities[0].sizing.weight (0.6)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VXUS risk summary] In the 2022 decline VXUS fell about 29%.",
+        "status": "supported",
+        "evidence": "29% = risk_post.stress_test.per_ticker_loss.VXUS (0.29)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VXUS risk summary] At the target size it could lose about $31,668 in a similar decline.",
+        "status": "supported",
+        "evidence": "$31,668 = recommendation.securities[0].sizing.stress_loss_dollars (31,668)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
         "claim": "[VXUS sizing] 16.8 months of expenses",
         "status": "supported",
         "evidence": "16.8 months = recommendation.securities[0].sizing.months_of_expenses (16.8)",
@@ -30,6 +150,126 @@
         "claim": "[VXUS sizing] 60% of dollars but 81% of portfolio risk",
         "status": "supported",
         "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 81% = recommendation.securities[0].sizing.risk_contribution (0.811)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL rationale] Sell $142,800 of AAPL in taxable-1.",
+        "status": "supported",
+        "evidence": "$142,800 = recommendation.securities[1].sizing.trade_dollars (-142,800)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL rationale] That leaves $18,200 of AAPL, 10% of the portfolio.",
+        "status": "supported",
+        "evidence": "$18,200 = recommendation.securities[1].sizing.dollars (18,200); 10% = recommendation.securities[1].sizing.weight (0.1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL rationale] Estimated tax on the sale: $12,740.",
+        "status": "supported",
+        "evidence": "$12,740 = recommendation.securities[1].tax_impact (12,740.2)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL risk summary] In the 2022 decline AAPL fell about 35%.",
+        "status": "supported",
+        "evidence": "35% = risk_post.stress_test.per_ticker_loss.AAPL (0.35)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL risk summary] At the target size it could lose about $6,370 in a similar decline.",
+        "status": "supported",
+        "evidence": "$6,370 = recommendation.securities[1].sizing.stress_loss_dollars (6,370)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL exposure notes] Today you hold 100% in AAPL, counting what sits inside your funds.",
+        "status": "supported",
+        "evidence": "100% = proposal.round (1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] 2.8 months of expenses",
+        "status": "supported",
+        "evidence": "2.8 months = recommendation.securities[1].sizing.months_of_expenses (2.8)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] could lose about $6,370 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$6,370 = recommendation.securities[1].sizing.stress_loss_dollars (6,370)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] 10% of dollars but 19% of portfolio risk",
+        "status": "supported",
+        "evidence": "10% = recommendation.securities[1].sizing.weight (0.1); 19% = recommendation.securities[1].sizing.risk_contribution (0.189)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] capped at $18,200 by exposure cap",
+        "status": "supported",
+        "evidence": "$18,200 = recommendation.securities[1].sizing.dollars (18,200)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -149,7 +389,55 @@
       {
         "claim": "VXUS: recommendation cites a source",
         "status": "supported",
-        "evidence": "placeholder, sizing, market_assumptions",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "AAPL: sizing panel is for AAPL",
+        "status": "supported",
+        "evidence": "sizing.ticker = AAPL",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "AAPL: action 'trim' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $142,800 in taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "AAPL: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "AAPL: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
         "source": {
           "name": "verifier",
           "url": null,
@@ -188,7 +476,7 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 15/15 claims and checks",
+      "title": "Verified 39/39 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

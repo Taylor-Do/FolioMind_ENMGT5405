@@ -1,7 +1,8 @@
-"""FolioMind dashboard v1. Run from the repository root with Streamlit."""
+"""FolioMind dashboard v2. Run from the repository root with Streamlit."""
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -13,6 +14,8 @@ import streamlit as st  # noqa: E402
 from app.fixtures import list_personas, load_persona  # noqa: E402
 from app.graph.build import stream_run  # noqa: E402
 from app.report.card_builder import build_security_cards  # noqa: E402
+from app.schemas import Constraint  # noqa: E402
+from ui.workbench import render_evaluation, render_what_if  # noqa: E402
 
 
 def show_sources(sources):
@@ -136,9 +139,22 @@ def render_pending(pending, persona_id):
             st.info(question)
         st.caption("Your constraints")
         st.dataframe(pending["constraints"], hide_index=True)
+        with st.expander("Edit constraints before approving"):
+            st.caption("Optional: edit the JSON list. Only your explicit approval applies these changes.")
+            edited = st.text_area("Constraint JSON", json.dumps(pending["constraints"], indent=2))
         cols = st.columns(2)
         if cols[0].button("Approve plan", type="primary"):
-            resume({"approved": True}, persona_id)
+            try:
+                parsed = json.loads(edited)
+                if not isinstance(parsed, list):
+                    raise ValueError("Constraints must be a JSON list")
+                constraints = [Constraint.model_validate(c).model_dump(mode="json") for c in parsed]
+                if len({c["id"] for c in constraints}) != len(constraints):
+                    raise ValueError("Duplicate constraint identifiers")
+            except (ValueError, TypeError):
+                st.error("Constraint edits are invalid. Use a JSON list of constraints with unique IDs.")
+            else:
+                resume({"approved": True, "constraints": constraints}, persona_id)
         if cols[1].button("Stop here"):
             resume({"approved": False, "note": "Stopped from the dashboard"}, persona_id)
     else:
@@ -205,8 +221,22 @@ cols[0].metric("Investable now", f"${state.cashflow.investable_now:,.0f}" if sta
 cols[1].metric("Expected annual return", f"{rec.expected_return:.1%}" if rec else "Unavailable")
 cols[2].metric("Expected volatility", f"{rec.expected_volatility:.1%}" if rec else "Unavailable")
 cols[3].metric("Scenario loss", f"${rec.stress_loss_dollars:,.0f}" if rec else "Unavailable")
-overview, recommendations, allocation, constraints, activity = st.tabs(
-    ["Overview", "Recommendations", "Allocation & exposure", "Constraints & checks", "Agent activity"]
+st.download_button(
+    "Download portfolio review",
+    state.model_dump_json(indent=2),
+    file_name=f"{persona_id}-review.json",
+    mime="application/json",
+)
+overview, recommendations, allocation, constraints, activity, what_if, evaluation = st.tabs(
+    [
+        "Overview",
+        "Recommendations",
+        "Allocation & exposure",
+        "Constraints & checks",
+        "Agent activity",
+        "What-if lab",
+        "Evaluation",
+    ]
 )
 with overview:
     st.subheader("Cash flow & goals")
@@ -243,6 +273,30 @@ with recommendations:
     for card in cards:
         render_card(card)
 with allocation:
+    if state.risk_pre or state.risk_post:
+        st.subheader("Risk before and after the proposal")
+        st.dataframe(
+            [
+                {
+                    "Stage": label,
+                    "Annual volatility": risk.annual_volatility,
+                    "Daily VaR 95%": risk.var_95,
+                    "Daily CVaR 95%": risk.cvar_95,
+                    "Historical drawdown": risk.max_drawdown,
+                    "Stress loss": risk.stress_test.portfolio_loss,
+                    "Suitability passed": risk.suitability.passed,
+                    "Veto": risk.veto.reason if risk.veto else None,
+                }
+                for label, risk in (("Current", state.risk_pre), ("Proposed", state.risk_post))
+                if risk
+            ],
+            hide_index=True,
+        )
+        st.caption("Rates are decimals: 0.10 means 10%. Historical stress and daily tail-risk metrics differ.")
+    if state.proposal:
+        st.subheader("Proposed trades")
+        st.dataframe([t.model_dump(mode="json") for t in state.proposal.trades], hide_index=True)
+        st.caption(f"Turnover: {state.proposal.turnover:.1%} | Estimated tax: ${state.proposal.total_tax_cost:,.2f}")
     if rec and rec.target_weights:
         st.subheader("Proposed portfolio weights")
         st.bar_chart(pd.Series(rec.target_weights, name="Weight"))
@@ -286,3 +340,7 @@ with activity:
             show_sources(finding.sources)
 if rec:
     st.caption(rec.disclaimer)
+with what_if:
+    render_what_if(persona, state)
+with evaluation:
+    render_evaluation()

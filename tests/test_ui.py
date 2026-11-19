@@ -23,7 +23,7 @@ def test_all_profiles_render_and_run():
         at.sidebar.button[0].click().run()
         assert not at.exception
         assert not at.error
-        assert len(at.tabs) == 5
+        assert len(at.tabs) == 7
 
 
 def test_switching_profiles_hides_previous_results():
@@ -58,7 +58,7 @@ def test_interactive_mode_pauses_for_plan_and_recommendation():
     assert at.subheader[0].value == "Review the recommendation"
     next(b for b in at.button if b.label == "Accept").click().run()
     assert not at.exception
-    assert len(at.tabs) == 5
+    assert len(at.tabs) == 7
 
 
 def test_stopping_at_the_plan_shows_no_recommendation():

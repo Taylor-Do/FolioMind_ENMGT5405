@@ -48,3 +48,13 @@ One entry per evaluation iteration. Owner: Anjana Solipuram (everyone contribute
 - **Fix / next step:** Max: suitability tolerance. Lakshmi: record offline price history so real covariance and
   stress tests replace estimates. Run once with an API key to exercise the Claude plan and narrative live.
 
+
+### Iteration 1 (2026-11-19)
+- **Change tested:** Anjana dashboard v2 on top of integrated main 2da63aa: what-if lab, guardrail/risk panels, constraint editing, evaluation harness and exports.
+- **Personas / cases run:** All six fictional profiles: cash_constrained, employer_concentrated, mid_career, near_retirement, near_term_purchase, new_grad.
+- **Configuration:** FOLIOMIND_OFFLINE=1, FOLIOMIND_PLACEHOLDER=1, FOLIOMIND_AS_OF=2026-11-19. The flags and illustrative source counts are retained in the JSON report.
+- **Baselines compared:** Do nothing, target-date fund, three-fund, 60/40, rule-based without views, Black-Litterman with views, tax-unaware optimizer, and the final FolioMind proposal; 48 rows on shared inputs. Single-agent ablation is unavailable, not silently substituted.
+- **Metrics:** Graph completion/errors, unchecked/violated hard constraints, verifier pass rate and supported-claim fraction, stress loss versus tolerance, turnover, estimated tax, negotiation rounds, final approval, placeholder-source occurrences, graph-only and total latency. Tokens and dollar model cost are unavailable (null).
+- **Results:** 6/6 graph runs completed; no graph or baseline computation errors. Constraint and verifier pass rates were 6/6. Only 4/6 stress tests were within tolerance: cash_constrained and near_term_purchase remained blocked by guardrails. A passing constraint/verifier summary therefore does not mean all recommendations are approved. See eval/results/dashboard_v2.json and its companion CSV.
+- **Failures found:** A pass-rate-only summary concealed blocked outcomes; the first full-suite attempt hit Windows temporary-folder permissions.
+- **Fix / next step:** Added separate blocked and stress counts; tested scenario isolation, missing measurements, retained error denominators and invalid constraint edits. The full suite passed outside that restriction: 633 passed, 4 skipped; one existing numerical solver accuracy warning. Ruff lint and formatting passed. Review and merge before creating v0.1. Offline illustrative estimates do not establish investment performance; no walk-forward backtest is claimed.

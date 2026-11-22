@@ -10,25 +10,25 @@
         "dollars": 3450.0,
         "shares": 15.0,
         "est_tax_cost": 173.1,
-        "rationale": "Trim AAPL to 0.0% of the portfolio (taxable-1); estimated tax $173."
+        "rationale": "Sell all AAPL in taxable-1; estimated tax $173."
       },
       {
         "account_id": "taxable-1",
         "ticker": "VFIFX",
         "action": "buy",
-        "dollars": 1130.25,
-        "shares": 20.55,
+        "dollars": 1108.22,
+        "shares": 20.1495,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VFIFX to 40.0% of the portfolio (taxable-1)."
+        "rationale": "Buy in taxable-1; VFIFX becomes 40.0% of your whole portfolio."
       },
       {
         "account_id": "taxable-1",
         "ticker": "VTI",
         "action": "buy",
-        "dollars": 2319.75,
-        "shares": 7.9991,
+        "dollars": 2341.78,
+        "shares": 8.0751,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VTI to 60.0% of the portfolio (taxable-1)."
+        "rationale": "Buy in taxable-1; VTI becomes 60.0% of your whole portfolio."
       },
       {
         "account_id": "roth-1",
@@ -37,25 +37,25 @@
         "dollars": 1530.0,
         "shares": 3.0,
         "est_tax_cost": 0.0,
-        "rationale": "Trim QQQ to 0.0% of the portfolio (roth-1); no tax in this account."
+        "rationale": "Sell all QQQ in roth-1; no tax in this account."
       },
       {
         "account_id": "roth-1",
         "ticker": "VFIFX",
         "action": "buy",
-        "dollars": 273.75,
-        "shares": 4.9773,
+        "dollars": 295.78,
+        "shares": 5.3778,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VFIFX to 40.0% of the portfolio (roth-1)."
+        "rationale": "Buy in roth-1; VFIFX becomes 40.0% of your whole portfolio."
       },
       {
         "account_id": "roth-1",
         "ticker": "VTI",
         "action": "buy",
-        "dollars": 1256.25,
-        "shares": 4.3319,
+        "dollars": 1234.22,
+        "shares": 4.2559,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VTI to 60.0% of the portfolio (roth-1)."
+        "rationale": "Buy in roth-1; VTI becomes 60.0% of your whole portfolio."
       }
     ],
     "target_weights": {
@@ -76,7 +76,7 @@
       "Assumed market inputs (illustrative, not market data): prices for AAPL, QQQ, VFIFX, VTI; covariance and CVaR scenarios (not enough price history for all tickers).",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
       "deposit: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, aapl-cap satisfied, risk-cap-AAPL satisfied, default-fund-cap binding."
+      "Constraints: dd satisfied, dd-2022 satisfied, aapl-cap satisfied, risk-cap-AAPL satisfied, default-fund-cap binding."
     ],
     "sources": [
       {

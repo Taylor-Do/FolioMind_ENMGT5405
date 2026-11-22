@@ -5,6 +5,18 @@ from app.report import peers
 from app.schemas import ExposureReport, FolioState, Source, VehicleShortlist
 
 
+@pytest.fixture(autouse=True)
+def curated_only(request, monkeypatch):
+    """These tests pin the Scout's gap logic to the curated list; the scan is tested in test_scan_adds_cheaper_funds."""
+    from app.discovery import universe as disc
+
+    if request.node.get_closest_marker("with_scan") is None:
+        monkeypatch.setenv("FOLIOMIND_DISCOVERY", "0")
+    disc.reset()
+    yield
+    disc.reset()
+
+
 def exposure(weights, gaps=()):
     return ExposureReport(
         total_value=100,
@@ -105,3 +117,15 @@ def test_class_lenses(persona, gap, lens):
     shortlist = vehicle_scout_node(state)["vehicle_shortlist"]
     assert shortlist.candidates
     assert all(c.lens == lens and c.sources for c in shortlist.candidates)
+
+
+@pytest.mark.with_scan
+def test_scan_adds_cheaper_funds(persona):
+    """With today's scan, the shortlist for a gap includes discovered funds, cheapest first."""
+    state = FolioState.from_persona(persona)
+    state.exposure = exposure({}, ["international_equity"])
+    candidates = vehicle_scout_node(state)["vehicle_shortlist"].candidates
+    tickers = [c.ticker for c in candidates]
+    assert {"VXUS", "IXUS"} <= set(tickers) and len(tickers) > 2
+    fees = [c.expense_ratio for c in candidates]
+    assert fees == sorted(fees)

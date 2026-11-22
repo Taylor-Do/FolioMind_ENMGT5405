@@ -10,7 +10,7 @@
         "dollars": 3480.0,
         "shares": 47.6712,
         "est_tax_cost": 0.0,
-        "rationale": "Trim BND to 60.0% of the portfolio (taxable-1); no tax in this account."
+        "rationale": "Sell in taxable-1; BND becomes 60.0% of your whole portfolio; no tax in this account."
       }
     ],
     "target_weights": {
@@ -33,7 +33,7 @@
       "Assumed market inputs (illustrative, not market data): prices for BND; covariance and CVaR scenarios (not enough price history for all tickers).",
       "$38,000 of investable cash is moved into taxable-1 to be invested.",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, default-fund-cap binding, income-target relaxed.",
+      "Constraints: dd satisfied, dd-2022 satisfied, default-fund-cap binding, income-target relaxed.",
       "Relaxed income-target by 0.0048 (Income objective: portfolio yield of at least 3.0% (indicative yields))."
     ],
     "sources": [

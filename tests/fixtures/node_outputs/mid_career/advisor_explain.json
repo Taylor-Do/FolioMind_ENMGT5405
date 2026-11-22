@@ -41,6 +41,13 @@
               "binding": false
             },
             {
+              "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
+              "cap_dollars": 10732.05,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
               "name": "Risk review: MSFT at most 9%",
               "cap_dollars": 10279.39,
               "factor": "exposure_cap",
@@ -69,7 +76,7 @@
             }
           ]
         },
-        "rationale": "Sell $6,921 of MSFT in taxable-1. That leaves $10,279 of MSFT, 8.6% of the portfolio. Estimated tax on the sale: $587. The Equity Analyst's deep dive is in the Research tab.",
+        "rationale": "Sell $6,921 of MSFT in taxable-1. That leaves $10,279 of MSFT, 8.6% of the portfolio. Estimated tax on the sale: $587. The Equity Analyst's deep dive is under 'Each position'.",
         "risk_summary": "In the 2022 decline MSFT fell about 35%. At the target size it could lose about $3,598 in a similar decline.",
         "exposure_notes": "Today you hold 15.7% in MSFT, counting what sits inside your funds.",
         "tax_impact": 586.64,
@@ -161,6 +168,13 @@
               "binding": false
             },
             {
+              "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
+              "cap_dollars": 10122.55,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
               "name": "Risk review: NVDA at most 9%",
               "cap_dollars": 9669.89,
               "factor": "exposure_cap",
@@ -189,7 +203,7 @@
             }
           ]
         },
-        "rationale": "Sell $7,130 of NVDA in taxable-1. That leaves $9,670 of NVDA, 8.1% of the portfolio. Estimated tax on the sale: $1,361. The Equity Analyst's deep dive is in the Research tab.",
+        "rationale": "Sell $7,130 of NVDA in taxable-1. That leaves $9,670 of NVDA, 8.1% of the portfolio. Estimated tax on the sale: $1,361. The Equity Analyst's deep dive is under 'Each position'.",
         "risk_summary": "In the 2022 decline NVDA fell about 35%. At the target size it could lose about $3,384 in a similar decline.",
         "exposure_notes": "Today you hold 15.8% in NVDA, counting what sits inside your funds.",
         "tax_impact": 1361.34,
@@ -271,6 +285,13 @@
               "cap_dollars": 27684.34,
               "factor": "optimizer",
               "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
+              "cap_dollars": 8146.92,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
               "binding": false
             },
             {
@@ -369,7 +390,7 @@
     },
     "expected_return": 0.031723,
     "expected_volatility": 0.118258,
-    "stress_loss_dollars": 23631.95,
+    "stress_loss_dollars": 23631.94,
     "constraint_statuses": [
       {
         "constraint_id": "ef",

@@ -36,8 +36,8 @@ def get_llm(agent: str, **overrides: Any):
     from langchain_anthropic import ChatAnthropic  # imported lazily so tests don't need the key
 
     settings = {**model_settings(agent), **overrides}
-    return ChatAnthropic(
-        model=settings["model"],
-        temperature=settings.get("temperature", 0.0),
-        max_tokens=settings.get("max_tokens", 4096),
-    )
+    kwargs: dict[str, Any] = {"model": settings["model"], "max_tokens": settings.get("max_tokens", 4096)}
+    # Claude 5 models reject a non-default temperature, so send one only if config sets it explicitly.
+    if settings.get("temperature") is not None:
+        kwargs["temperature"] = settings["temperature"]
+    return ChatAnthropic(**kwargs)

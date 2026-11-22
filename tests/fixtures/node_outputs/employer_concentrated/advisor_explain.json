@@ -21,7 +21,7 @@
           "trade_dollars": 109200.0,
           "pct_of_investable": 5.2,
           "near_optimal_range": [
-            106326.58,
+            106326.57,
             109282.27
           ],
           "max_allowed_dollars": 12847.06,
@@ -31,6 +31,13 @@
               "cap_dollars": 163800.0,
               "factor": "investable_cash",
               "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 134931.03,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
               "binding": false
             },
             {
@@ -132,7 +139,7 @@
           "trade_dollars": -142800.0,
           "pct_of_investable": null,
           "near_optimal_range": [
-            16642.74,
+            16642.73,
             18200.0
           ],
           "max_allowed_dollars": 18200.0,
@@ -142,6 +149,13 @@
               "cap_dollars": 72800.0,
               "factor": "investable_cash",
               "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 39520.0,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
               "binding": false
             },
             {
@@ -187,7 +201,7 @@
             }
           ]
         },
-        "rationale": "Sell $142,800 of AAPL in taxable-1. That leaves $18,200 of AAPL, 10% of the portfolio. Estimated tax on the sale: $12,740. The Equity Analyst's deep dive is in the Research tab.",
+        "rationale": "Sell $142,800 of AAPL in taxable-1. That leaves $18,200 of AAPL, 10% of the portfolio. Estimated tax on the sale: $12,740. The Equity Analyst's deep dive is under 'Each position'.",
         "risk_summary": "In the 2022 decline AAPL fell about 35%. At the target size it could lose about $6,370 in a similar decline.",
         "exposure_notes": "Today you hold 100% in AAPL, counting what sits inside your funds.",
         "tax_impact": 12740.24,

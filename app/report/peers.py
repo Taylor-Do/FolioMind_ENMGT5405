@@ -1,4 +1,4 @@
-"""Deterministic within-class peers from the curated universe, without network calls."""
+"""Deterministic within-class peers: curated universe first, then today's market scan; no network calls."""
 
 from app.config import load_config
 
@@ -30,7 +30,8 @@ def select_peers(ticker: str, limit: int = 3) -> list[str]:
                     if vintage is not None and item.get("target_year") is not None
                     else float("inf")
                 )
-                return exposure_rank, distance, item.get("expense_ratio", float("inf")), item["ticker"]
+                scanned = item.get("source") == "discovery"  # curated peers first; today's scan finds after
+                return scanned, exposure_rank, distance, item.get("expense_ratio", float("inf")), item["ticker"]
 
             peers.sort(key=comparison_key)
             return [item["ticker"] for item in peers[:limit]]

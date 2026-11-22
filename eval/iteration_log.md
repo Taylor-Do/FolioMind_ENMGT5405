@@ -58,3 +58,37 @@ One entry per evaluation iteration. Owner: Anjana Solipuram (everyone contribute
 - **Results:** 6/6 graph runs completed; no graph or baseline computation errors. Constraint and verifier pass rates were 6/6. Only 4/6 stress tests were within tolerance: cash_constrained and near_term_purchase remained blocked by guardrails. A passing constraint/verifier summary therefore does not mean all recommendations are approved. See eval/results/dashboard_v2.json and its companion CSV.
 - **Failures found:** A pass-rate-only summary concealed blocked outcomes; the first full-suite attempt hit Windows temporary-folder permissions.
 - **Fix / next step:** Added separate blocked and stress counts; tested scenario isolation, missing measurements, retained error denominators and invalid constraint edits. The full suite passed outside that restriction: 633 passed, 4 skipped; one existing numerical solver accuracy warning. Ruff lint and formatting passed. Review and merge before creating v0.1. Offline illustrative estimates do not establish investment performance; no walk-forward backtest is claimed.
+
+
+### Iteration 2 (2026-11-22): optimizer enforces the Risk agent's 2022 measure; new asset classes; user preferences
+- **Change tested:** (1) Every loss limit (the user's, and each Risk veto) now also constrains the 2022 replay
+  directly: the weighted sum of per-holding 2022 losses, taken from the Risk agent's own `analyze()` (real prices
+  where available, asset-class estimates otherwise). Before, the optimizer limited only a quarterly CVaR proxy, so
+  it could pass its own check while Risk's 2022 test failed. (2) Seven new asset classes (14 funds): short- and
+  long-term Treasuries, corporate, high-yield and municipal bonds, gold, broad commodities. (3) The profile form:
+  goals, desired growth, target amount and date, amount to invest, preferred and avoided areas, single stocks.
+- **Personas / cases run:** the six fictional profiles with no preferences (below), plus preference cases in
+  `tests/test_preferences.py` (aggressive tech growth with a $1M target, avoid technology, gold, municipal bonds,
+  corporate and high-yield bonds, preserve, invest cap).
+- **Configuration:** FOLIOMIND_OFFLINE=1, FOLIOMIND_PLACEHOLDER=1 (template narratives), as of 2026-11-22.
+
+| Persona | Final approval | Negotiation rounds | 2022 loss (after) | Loss limit | Headline |
+|---|---|---|---|---|---|
+| cash_constrained | auto approved | 1 | 10.0% | 10% | Rebalance: reduce VTI |
+| employer_concentrated | auto approved | 1 | 20.9% | 25% | Rebalance: buy VXUS and reduce AAPL |
+| mid_career | auto approved | 1 | 19.9% | 20% | Rebalance: reduce MSFT, NVDA, VTI |
+| near_retirement | auto approved | 1 | 9.6% | 12% | Rebalance: reduce BND |
+| near_term_purchase | auto approved | 1 | 15.0% | 15% | Rebalance: buy VXUS |
+| new_grad | auto approved | 1 | 24.6% | 30% | Rebalance: buy VTI, VFIFX and reduce AAPL, QQQ |
+
+- **Results:** all six personas are approved in the first round; each 2022 loss is at or under its limit. The two
+  personas blocked in Iteration 1 (`cash_constrained`, `near_term_purchase`) now get a recommendation. With
+  preferences, the optimizer buys the requested areas (e.g. IAU for gold, VCIT and USHY for corporate and
+  high-yield) and Risk accepts in one round. Unreachable goals are reported, not hidden: a 12% growth target is
+  relaxed (soft) and the $1M-by-2033 goal shows about a 0% chance.
+- **Failures found:** a preferred area can give way to an existing soft rule (mid_career's 25% turnover cap left
+  gold at 3.4% instead of 10%); this is intended and explained in the trade-offs. Assumptions for the new classes
+  (volatility, correlations, 2022 losses, fees) are round illustrative figures until price history is recorded.
+- **Fix / next step:** Anjana: rerun `python -m eval.harness` so `eval/results/` reflects Iteration 2 (the saved
+  v2 results still show two blocked personas). Max and Anastasia: review the 2022-replay constraint in
+  `app/agents/optimizer.py` (`stress_losses`, `STRESS_SUFFIX`). Tests: 748 passed, 6 skipped.

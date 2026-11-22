@@ -222,7 +222,7 @@ def test_offline_inputs_fall_back_to_labelled_assumptions():
     assert inputs.uses_assumptions
     assert any("covariance" in a for a in inputs.assumed)
     assert any(s.is_placeholder and s.name == "market_assumptions" for s in inputs.sources)
-    assert inputs.prices["XYZ"] == 100.0 and inputs.asset_class["XYZ"] == "technology_stocks"
+    assert inputs.prices["XYZ"] == 100.0 and inputs.asset_class["XYZ"] == "us_stocks"
     assert inputs.scenarios.shape == (500, 3)
 
 

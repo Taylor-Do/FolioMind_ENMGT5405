@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "[summary] buy $1,130 of VFIFX in taxable-1",
+        "claim": "[summary] buy $1,108 of VFIFX in taxable-1",
         "status": "supported",
-        "evidence": "$1,130 = recommendation.securities[1].sizing.stress_loss_dollars (1,128.96)",
+        "evidence": "$1,108 = recommendation.securities[1].sizing.funding[0].dollars (1,108.22)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,9 @@
         }
       },
       {
-        "claim": "[summary] buy $2,320 of VTI in taxable-1",
+        "claim": "[summary] buy $2,342 of VTI in taxable-1",
         "status": "supported",
-        "evidence": "$2,320 = recommendation.securities[0].sizing.funding[0].dollars (2,319.75)",
+        "evidence": "$2,342 = recommendation.securities[0].sizing.funding[0].dollars (2,341.78)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -99,9 +99,9 @@
         }
       },
       {
-        "claim": "[VTI rationale] Buy $2,320 of VTI in taxable-1",
+        "claim": "[VTI rationale] Buy $2,342 of VTI in taxable-1",
         "status": "supported",
-        "evidence": "$2,320 = recommendation.securities[0].sizing.funding[0].dollars (2,319.75)",
+        "evidence": "$2,342 = recommendation.securities[0].sizing.funding[0].dollars (2,341.78)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -111,9 +111,9 @@
         }
       },
       {
-        "claim": "[VTI rationale] buy $1,256 of VTI in roth-1.",
+        "claim": "[VTI rationale] buy $1,234 of VTI in roth-1.",
         "status": "supported",
-        "evidence": "$1,256 = recommendation.securities[0].sizing.funding[1].dollars (1,256.25)",
+        "evidence": "$1,234 = recommendation.securities[0].sizing.funding[1].dollars (1,234.22)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -195,9 +195,9 @@
         }
       },
       {
-        "claim": "[VFIFX rationale] Buy $1,130 of VFIFX in taxable-1",
+        "claim": "[VFIFX rationale] Buy $1,108 of VFIFX in taxable-1",
         "status": "supported",
-        "evidence": "$1,130 = recommendation.securities[1].sizing.stress_loss_dollars (1,128.96)",
+        "evidence": "$1,108 = recommendation.securities[1].sizing.funding[0].dollars (1,108.22)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -207,9 +207,9 @@
         }
       },
       {
-        "claim": "[VFIFX rationale] buy $274 of VFIFX in roth-1.",
+        "claim": "[VFIFX rationale] buy $296 of VFIFX in roth-1.",
         "status": "supported",
-        "evidence": "$274 = recommendation.securities[1].sizing.funding[1].dollars (273.75)",
+        "evidence": "$296 = recommendation.securities[1].sizing.funding[1].dollars (295.78)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -521,7 +521,7 @@
       {
         "claim": "VTI: action 'add' matches a proposed buy",
         "status": "supported",
-        "evidence": "buy $2,320 in taxable-1, buy $1,256 in roth-1",
+        "evidence": "buy $2,342 in taxable-1, buy $1,234 in roth-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -569,7 +569,7 @@
       {
         "claim": "VFIFX: action 'add' matches a proposed buy",
         "status": "supported",
-        "evidence": "buy $1,130 in taxable-1, buy $274 in roth-1",
+        "evidence": "buy $1,108 in taxable-1, buy $296 in roth-1",
         "source": {
           "name": "verifier",
           "url": null,

@@ -26,7 +26,16 @@ assumed:
     target_date: 0.14
     technology_equity: 0.22
     technology_stocks: 0.30
-  default_class: technology_stocks   # tickers not in the universe are treated as single stocks
+    short_term_treasuries: 0.02
+    long_term_treasuries: 0.14
+    corporate_bonds: 0.08
+    high_yield_bonds: 0.09
+    municipal_bonds: 0.05
+    gold: 0.15
+    commodities: 0.18
+    us_stocks: 0.28
+    sector_equity: 0.20
+  default_class: us_stocks   # tickers not in the universe are treated as individual US stocks
   # Correlation between two tickers of the same class (e.g. VTI and VOO; two individual stocks).
   within_class_correlation:
     us_equity: 0.98
@@ -39,20 +48,40 @@ assumed:
     target_date: 0.97
     technology_equity: 0.99
     technology_stocks: 0.55
+    short_term_treasuries: 0.97
+    long_term_treasuries: 0.98
+    corporate_bonds: 0.96
+    high_yield_bonds: 0.95
+    municipal_bonds: 0.96
+    gold: 0.99
+    commodities: 0.95
+    us_stocks: 0.35
+    sector_equity: 0.85
   # Correlation between classes; order matches `classes`. Checked positive semi-definite.
   classes: [us_equity, international_equity, us_bonds, international_bonds, cash_equivalents,
-            inflation_protected_bonds, real_estate, target_date, technology_equity, technology_stocks]
+            inflation_protected_bonds, real_estate, target_date, technology_equity, technology_stocks,
+            short_term_treasuries, long_term_treasuries, corporate_bonds, high_yield_bonds, municipal_bonds,
+            gold, commodities, us_stocks, sector_equity]
   correlation:
-    - [1.00, 0.85, 0.15, 0.15, 0.00, 0.25, 0.75, 0.95, 0.90, 0.75]
-    - [0.85, 1.00, 0.15, 0.20, 0.00, 0.25, 0.70, 0.90, 0.78, 0.65]
-    - [0.15, 0.15, 1.00, 0.75, 0.20, 0.75, 0.30, 0.30, 0.10, 0.10]
-    - [0.15, 0.20, 0.75, 1.00, 0.20, 0.60, 0.30, 0.30, 0.10, 0.10]
-    - [0.00, 0.00, 0.20, 0.20, 1.00, 0.10, 0.00, 0.00, 0.00, 0.00]
-    - [0.25, 0.25, 0.75, 0.60, 0.10, 1.00, 0.35, 0.35, 0.20, 0.20]
-    - [0.75, 0.70, 0.30, 0.30, 0.00, 0.35, 1.00, 0.75, 0.65, 0.55]
-    - [0.95, 0.90, 0.30, 0.30, 0.00, 0.35, 0.75, 1.00, 0.85, 0.70]
-    - [0.90, 0.78, 0.10, 0.10, 0.00, 0.20, 0.65, 0.85, 1.00, 0.85]
-    - [0.75, 0.65, 0.10, 0.10, 0.00, 0.20, 0.55, 0.70, 0.85, 1.00]
+    - [1.00, 0.85, 0.15, 0.15, 0.00, 0.25, 0.75, 0.95, 0.90, 0.75, 0.00, 0.00, 0.35, 0.65, 0.15, 0.05, 0.35, 0.70, 0.80]
+    - [0.85, 1.00, 0.15, 0.20, 0.00, 0.25, 0.70, 0.90, 0.78, 0.65, 0.00, 0.00, 0.35, 0.60, 0.15, 0.15, 0.40, 0.60, 0.70]
+    - [0.15, 0.15, 1.00, 0.75, 0.20, 0.75, 0.30, 0.30, 0.10, 0.10, 0.70, 0.85, 0.85, 0.35, 0.75, 0.25, -0.10, 0.10, 0.15]
+    - [0.15, 0.20, 0.75, 1.00, 0.20, 0.60, 0.30, 0.30, 0.10, 0.10, 0.60, 0.70, 0.70, 0.30, 0.60, 0.20, -0.05, 0.10, 0.15]
+    - [0.00, 0.00, 0.20, 0.20, 1.00, 0.10, 0.00, 0.00, 0.00, 0.00, 0.50, 0.10, 0.10, 0.00, 0.20, 0.00, 0.00, 0.00, 0.00]
+    - [0.25, 0.25, 0.75, 0.60, 0.10, 1.00, 0.35, 0.35, 0.20, 0.20, 0.60, 0.70, 0.65, 0.35, 0.60, 0.35, 0.25, 0.15, 0.25]
+    - [0.75, 0.70, 0.30, 0.30, 0.00, 0.35, 1.00, 0.75, 0.65, 0.55, 0.10, 0.20, 0.40, 0.60, 0.30, 0.10, 0.30, 0.55, 0.65]
+    - [0.95, 0.90, 0.30, 0.30, 0.00, 0.35, 0.75, 1.00, 0.85, 0.70, 0.10, 0.15, 0.45, 0.65, 0.25, 0.10, 0.35, 0.65, 0.75]
+    - [0.90, 0.78, 0.10, 0.10, 0.00, 0.20, 0.65, 0.85, 1.00, 0.85, 0.00, 0.00, 0.30, 0.55, 0.10, 0.05, 0.25, 0.60, 0.65]
+    - [0.75, 0.65, 0.10, 0.10, 0.00, 0.20, 0.55, 0.70, 0.85, 1.00, 0.00, 0.00, 0.25, 0.50, 0.10, 0.05, 0.25, 0.55, 0.55]
+    - [0.00, 0.00, 0.70, 0.60, 0.50, 0.60, 0.10, 0.10, 0.00, 0.00, 1.00, 0.60, 0.60, 0.10, 0.55, 0.20, -0.05, 0.00, 0.00]
+    - [0.00, 0.00, 0.85, 0.70, 0.10, 0.70, 0.20, 0.15, 0.00, 0.00, 0.60, 1.00, 0.75, 0.20, 0.65, 0.25, -0.15, 0.00, 0.05]
+    - [0.35, 0.35, 0.85, 0.70, 0.10, 0.65, 0.40, 0.45, 0.30, 0.25, 0.60, 0.75, 1.00, 0.60, 0.65, 0.20, 0.05, 0.25, 0.35]
+    - [0.65, 0.60, 0.35, 0.30, 0.00, 0.35, 0.60, 0.65, 0.55, 0.50, 0.10, 0.20, 0.60, 1.00, 0.40, 0.10, 0.35, 0.50, 0.55]
+    - [0.15, 0.15, 0.75, 0.60, 0.20, 0.60, 0.30, 0.25, 0.10, 0.10, 0.55, 0.65, 0.65, 0.40, 1.00, 0.20, 0.00, 0.10, 0.15]
+    - [0.05, 0.15, 0.25, 0.20, 0.00, 0.35, 0.10, 0.10, 0.05, 0.05, 0.20, 0.25, 0.20, 0.10, 0.20, 1.00, 0.40, 0.05, 0.15]
+    - [0.35, 0.40, -0.10, -0.05, 0.00, 0.25, 0.30, 0.35, 0.25, 0.25, -0.05, -0.15, 0.05, 0.35, 0.00, 0.40, 1.00, 0.30, 0.45]
+    - [0.70, 0.60, 0.10, 0.10, 0.00, 0.15, 0.55, 0.65, 0.60, 0.55, 0.00, 0.00, 0.25, 0.50, 0.10, 0.05, 0.30, 1.00, 0.65]
+    - [0.80, 0.70, 0.15, 0.15, 0.00, 0.25, 0.65, 0.75, 0.65, 0.55, 0.00, 0.05, 0.35, 0.55, 0.15, 0.15, 0.45, 0.65, 1.00]
   # Indicative prices (USD) used only when no recent close is available. Unknown tickers use default_price.
   default_price: 100.0
   prices:
@@ -79,6 +108,20 @@ assumed:
     AAPL: 230.0
     MSFT: 430.0
     NVDA: 140.0
+    VGSH: 58.5
+    SCHO: 24.3
+    VGLT: 57.0
+    TLT: 90.0
+    VCIT: 81.0
+    LQD: 108.0
+    USHY: 37.0
+    HYG: 79.0
+    VTEB: 50.0
+    MUB: 106.0
+    IAU: 60.0
+    GLD: 300.0
+    PDBC: 13.0
+    DBC: 22.0
 
 # Black-Litterman market reference portfolio (w_mkt). A rough global multi-asset split by class; tickers of
 # the same class share their class weight equally. Classes that repackage other classes (target-date funds,
@@ -96,6 +139,14 @@ market_reference:
     cash_equivalents: 0.01
     target_date: 0.0
     technology_equity: 0.0
+    short_term_treasuries: 0.03
+    long_term_treasuries: 0.03
+    corporate_bonds: 0.05
+    high_yield_bonds: 0.01
+    municipal_bonds: 0.01
+    gold: 0.01
+    commodities: 0.01
+    sector_equity: 0.0
   world_market_value: 250.0e12   # rough value of global stocks + bonds, USD
   default_stock_weight: 0.01
 
@@ -113,3 +164,12 @@ income:
     target_date: 0.02
     technology_equity: 0.006
     technology_stocks: 0.005
+    short_term_treasuries: 0.042
+    long_term_treasuries: 0.045
+    corporate_bonds: 0.05
+    high_yield_bonds: 0.07
+    municipal_bonds: 0.03
+    gold: 0.0
+    commodities: 0.0
+    us_stocks: 0.015
+    sector_equity: 0.02

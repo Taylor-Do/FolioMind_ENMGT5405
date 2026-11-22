@@ -1,7 +1,7 @@
 {
   "recommendation": {
     "headline": "Rebalance: buy VTI, VFIFX and reduce AAPL, QQQ",
-    "summary": "Proposed: sell $3,450 of AAPL in taxable-1; buy $1,130 of VFIFX in taxable-1; buy $2,320 of VTI in taxable-1; sell $1,530 of QQQ in roth-1; and 2 more trades. Expected return above cash is 4.4% a year with 15.0% volatility. In a 2022-style decline the portfolio could lose about $2,893 (24.6%). Costs: turnover 84.7%, estimated tax $173. Your emergency fund is $2,700 short of its $19,200 target, so new savings should go there first.",
+    "summary": "Proposed: sell $3,450 of AAPL in taxable-1; buy $1,108 of VFIFX in taxable-1; buy $2,342 of VTI in taxable-1; sell $1,530 of QQQ in roth-1; and 2 more trades. Expected return above cash is 4.4% a year with 15.0% volatility. In a 2022-style decline the portfolio could lose about $2,893 (24.6%). Costs: turnover 84.7%, estimated tax $173. Your emergency fund is $2,700 short of its $19,200 target, so new savings should go there first.",
     "securities": [
       {
         "ticker": "VTI",
@@ -47,12 +47,12 @@
             {
               "source": "sell:AAPL",
               "account_id": "taxable-1",
-              "dollars": 2319.75
+              "dollars": 2341.78
             },
             {
               "source": "sell:QQQ",
               "account_id": "roth-1",
-              "dollars": 1256.25
+              "dollars": 1234.22
             }
           ],
           "staging_plan": [],
@@ -73,7 +73,7 @@
             }
           ]
         },
-        "rationale": "Buy $2,320 of VTI in taxable-1; buy $1,256 of VTI in roth-1. That brings VTI (Vanguard Total Stock Market ETF) to $7,056, 60% of the portfolio.",
+        "rationale": "Buy $2,342 of VTI in taxable-1; buy $1,234 of VTI in roth-1. That brings VTI (Vanguard Total Stock Market ETF) to $7,056, 60% of the portfolio.",
         "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $1,764 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
@@ -139,8 +139,8 @@
           "trade_dollars": 1404.0,
           "pct_of_investable": null,
           "near_optimal_range": [
-            4079.93,
-            5476.41
+            4079.95,
+            5476.27
           ],
           "max_allowed_dollars": 2756.48,
           "waterfall": [
@@ -165,12 +165,12 @@
             {
               "source": "sell:AAPL",
               "account_id": "taxable-1",
-              "dollars": 1130.25
+              "dollars": 1108.22
             },
             {
               "source": "sell:QQQ",
               "account_id": "roth-1",
-              "dollars": 273.75
+              "dollars": 295.78
             }
           ],
           "staging_plan": [],
@@ -191,7 +191,7 @@
             }
           ]
         },
-        "rationale": "Buy $1,130 of VFIFX in taxable-1; buy $274 of VFIFX in roth-1. That brings VFIFX (Vanguard Target Retirement 2050 Fund) to $4,704, 40% of the portfolio.",
+        "rationale": "Buy $1,108 of VFIFX in taxable-1; buy $296 of VFIFX in roth-1. That brings VFIFX (Vanguard Target Retirement 2050 Fund) to $4,704, 40% of the portfolio.",
         "risk_summary": "In the 2022 decline VFIFX fell about 24%. At the target size it could lose about $1,129 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
@@ -256,7 +256,7 @@
           "pct_of_investable": null,
           "near_optimal_range": [
             0.0,
-            96.9
+            96.89
           ],
           "max_allowed_dollars": 0.0,
           "waterfall": [
@@ -289,7 +289,7 @@
             }
           ]
         },
-        "rationale": "Sell $3,450 of AAPL in taxable-1. That sells the whole AAPL position. Estimated tax on the sale: $173. The Equity Analyst's deep dive is in the Research tab.",
+        "rationale": "Sell $3,450 of AAPL in taxable-1. That sells the whole AAPL position. Estimated tax on the sale: $173. The Equity Analyst's deep dive is under 'Each position'.",
         "risk_summary": "",
         "exposure_notes": "Today you hold 31.3% in AAPL, counting what sits inside your funds.",
         "tax_impact": 173.1,

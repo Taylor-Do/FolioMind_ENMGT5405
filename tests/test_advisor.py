@@ -70,16 +70,28 @@ def model(monkeypatch):
 # ---------------------------------------------------------------------------
 
 
-def test_plan_researches_held_stocks_only():
+def test_plan_researches_held_stocks_and_todays_deep_dives():
+    from app.discovery.universe import deep_dive_stocks
+
     state = final("mid_career")
-    assert set(state.plan.tickers_to_research) == {"MSFT", "NVDA"}
+    research = state.plan.tickers_to_research
+    assert research[:2] == ["MSFT", "NVDA"]  # held stocks first
+    assert set(research) == {"MSFT", "NVDA", *deep_dive_stocks()}
     assert any("Deep-dive" in s for s in state.plan.steps)
 
 
-def test_plan_skips_deep_dive_without_stocks():
-    state = final("near_retirement")
-    assert state.plan.tickers_to_research == []
-    assert not any("Deep-dive" in s for s in state.plan.steps)
+def test_plan_without_stocks_researches_only_the_scan(monkeypatch):
+    from app.discovery import universe as disc
+
+    assert set(final("near_retirement").plan.tickers_to_research) == set(disc.deep_dive_stocks())
+    monkeypatch.setenv("FOLIOMIND_DISCOVERY", "0")  # no scan, no held stocks: no deep dive at all
+    disc.reset()
+    try:
+        plan = advisor.rule_plan(final("near_retirement"))
+        assert plan.tickers_to_research == [] and not any("Deep-dive" in s for s in plan.steps)
+    finally:
+        monkeypatch.delenv("FOLIOMIND_DISCOVERY")
+        disc.reset()
 
 
 def test_plan_puts_emergency_fund_first_when_short():
@@ -93,7 +105,8 @@ def test_model_cannot_add_research_targets():
     state = final("mid_career")
     plan, mode = advisor.llm_plan(state, advisor.rule_plan(state), FakeModel(copy_draft))
     assert mode == "llm" and plan.goal_summary == "Grow savings safely."
-    assert plan.tickers_to_research == ["MSFT", "NVDA"]  # "ZZZZ" is not a candidate: the rule list is kept
+    rules = advisor.rule_plan(state).tickers_to_research
+    assert plan.tickers_to_research == rules and "ZZZZ" not in rules  # not a candidate: the rule list is kept
 
 
 def test_plan_falls_back_to_rules_on_model_error():
@@ -152,10 +165,14 @@ def test_explanation_contract_costs_and_limits():
 
 
 def test_vetoed_proposal_is_explained_as_on_hold():
-    state = final("cash_constrained")
-    assert state.recommendation.headline.startswith("Recommendation on hold")
-    assert "will not present this for approval" in state.recommendation.summary
-    assert state.approvals[-1].status == "rejected"
+    from app.schemas import Veto
+
+    state = final("mid_career")
+    veto = Veto(kind="suitability", reason="test: worst loss above tolerance")
+    state = state.model_copy(update={"risk_post": state.risk_post.model_copy(update={"veto": veto})})
+    narrative = advisor.template_narrative(state, advisor.security_facts(state))
+    assert narrative.headline.startswith("Recommendation on hold")
+    assert "will not present this for approval" in narrative.summary
 
 
 def test_no_trades_means_no_change():
@@ -217,7 +234,7 @@ def test_model_failure_falls_back_to_template(model):
 
 
 def test_non_narrative_failures_are_not_rewritten():
-    state = final("cash_constrained")  # blocked by a standing veto, not by an unsupported figure
+    state = final("cash_constrained")  # every figure grounded on the first pass: no rewrite
     runs = [f for f in state.activity if f.title.startswith("Verified ")]
     assert len(runs) == 1
 

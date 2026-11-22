@@ -42,10 +42,13 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 import numpy as np
+import pandas as pd
 from pydantic import BaseModel, Field
 
 from app.config import load_config
+from app.discovery.universe import optimizer_candidates
 from app.engines.cashflow import LIQUID_ACCOUNT_TYPES, compute_cashflow
+from app.engines.preferences import cash_rate, preferred_instruments, sector_tickers
 from app.engines.tax import is_taxable, sell_cost_per_dollar, tax_rates
 from app.schemas import (
     AccountType,
@@ -54,6 +57,7 @@ from app.schemas import (
     Constraint,
     ConstraintKind,
     FolioState,
+    GoalType,
     ProposedTrades,
     RiskTolerance,
     Severity,
@@ -202,8 +206,10 @@ def universe(state: FolioState, constraints: list[Constraint], views: list[View]
                 picks.append(c.ticker.upper())
     viewed = [t.upper() for v in views for t in v.long + v.short]
     excluded = excluded_tickers(constraints)
+    preferred = preferred_instruments(state.profile, excluded)  # what the user asked to lean towards
+    scanned = optimizer_candidates(state.profile.preferences.allow_single_stocks, excluded)  # today's market scan
     out = list(held)
-    out += [t for t in picks + viewed if t not in excluded]
+    out += [t for t in picks + viewed + preferred + scanned if t not in excluded]
     return list(dict.fromkeys(out))
 
 
@@ -244,7 +250,18 @@ def default_relax_order(soft: list[OptConstraint], constraints: list[Constraint]
 
 def rule_formulation(state: FolioState, soft: list[OptConstraint], constraints: list[Constraint]) -> Formulation:
     p = state.profile
-    if p.investment_horizon_years < 3:
+    goal = p.preferences.goal_type
+    target = p.preferences.target_date
+    years_to_target = (target - as_of_date()).days / 365.25 if target else None
+    if goal == GoalType.PRESERVE:
+        objective, why = "min_variance", "Your goal is to protect what you have, so limiting losses comes first."
+    elif goal == GoalType.INCOME:
+        objective, why = "income", "Your goal is steady income: favour income and low risk."
+    elif goal == GoalType.MAJOR_PURCHASE and years_to_target is not None and years_to_target < 3:
+        objective, why = "min_variance", "Your purchase is under three years away, so limiting losses matters most."
+    elif goal == GoalType.WEALTH_GROWTH:
+        objective, why = "mean_variance", "Your goal is growth: maximize return for the risk you accept."
+    elif p.investment_horizon_years < 3:
         objective, why = "min_variance", "The horizon is short, so limiting losses matters more than return."
     elif p.age >= 60 or (p.risk_tolerance == RiskTolerance.CONSERVATIVE and p.investment_horizon_years <= 10):
         objective, why = "income", "A conservative investor near or in retirement: favour steady income and low risk."
@@ -304,6 +321,11 @@ def _llm_payload(state: FolioState, soft: list[OptConstraint], hard: list[OptCon
                 "max_drawdown_tolerance": p.max_drawdown_tolerance,
                 "investment_horizon_years": p.investment_horizon_years,
                 "planned_purchases": len(p.planned_purchases),
+                "goal": p.preferences.goal_type.value if p.preferences.goal_type else None,
+                "desired_total_return": p.preferences.target_annual_return,
+                "preferred_areas": p.preferences.preferred_sectors,
+                "avoided_areas": p.preferences.avoid_sectors,
+                "single_stocks_allowed": p.preferences.allow_single_stocks,
             },
             "soft_constraints": [{"id": c.id, "type": c.type, "description": _plain(c.description, 160)} for c in soft],
             "hard_constraints": [{"id": c.id, "type": c.type} for c in hard],
@@ -435,6 +457,20 @@ def map_constraints(
             notes.append(f"{c.id}: free-text goal, checked by the Advisor rather than the optimizer.")
         elif k == ConstraintKind.MAX_DRAWDOWN:
             out.append(OptConstraint(c.id, "max_cvar", c.value, c.hard, description=c.description))
+            # The Risk agent judges a proposal by its 2022 replay (weighted per-holding 2022 losses). That loss is
+            # linear in the weights, so enforce it directly too: otherwise the CVaR proxy can pass while Risk vetoes.
+            losses = stress_losses(inputs.tickers)
+            if losses:
+                out.append(
+                    OptConstraint(
+                        f"{c.id}{STRESS_SUFFIX}",
+                        "min_income_yield",
+                        -(c.value - STRESS_MARGIN),  # a hair inside the limit: solver tolerance must not tip it over
+                        c.hard,
+                        yields={t: -loss for t, loss in losses.items()},
+                        description=f"{c.description} (2022 replay)",
+                    )
+                )
         elif k == ConstraintKind.MAX_TURNOVER:
             out.append(OptConstraint(c.id, "max_turnover", c.value, c.hard, description=c.description))
         elif k == ConstraintKind.MAX_TAX_COST:
@@ -467,6 +503,17 @@ def map_constraints(
                         )
                     )
             capped |= set(targets)
+        elif k == ConstraintKind.MIN_SECTOR_WEIGHT:
+            area = set(sector_tickers(c.sector or ""))
+            members = [t for t in inputs.tickers if t in area]
+            if members:
+                out.append(
+                    OptConstraint(c.id, "min_group_weight", c.value, c.hard, tickers=members, description=c.description)
+                )
+            else:
+                notes.append(f"{c.id}: nothing in the {c.sector} area can be bought; not enforced.")
+        elif k == ConstraintKind.MIN_EXPECTED_RETURN:
+            pass  # needs expected returns: added by return_constraints() once Black-Litterman has run
         elif k == ConstraintKind.MAX_SECTOR_WEIGHT:
             sector = (c.sector or "").lower()
             members = [
@@ -519,6 +566,38 @@ def map_constraints(
             )
         )
     return out, notes
+
+
+STRESS_SUFFIX = "-2022"
+STRESS_MARGIN = 0.0005  # aim 0.05 percentage points inside a loss limit
+MIN_POSITION_SHARE = 0.005  # trades under 0.5% of the portfolio (or $100) are dropped: not worth a position
+
+
+def min_trade(total_value: float) -> float:
+    return max(100.0, MIN_POSITION_SHARE * total_value)
+
+
+def stress_losses(tickers: list[str]) -> dict[str, float]:
+    """Per-ticker 2022 losses exactly as the Risk agent computes them (real prices, else asset-class estimates)."""
+    from app.agents.risk import analyze  # imported here: the Risk agent module loads market data clients
+
+    risky = [t for t in tickers if t != CASH]
+    if not risky:
+        return {}
+    try:
+        return dict(analyze({t: 1.0 / len(risky) for t in risky}, 1.0).stress.per_ticker_loss)
+    except Exception:  # noqa: BLE001 - no stress data: the CVaR limit still applies
+        return {}
+
+
+def return_constraints(constraints: list[Constraint], expected: pd.Series) -> list[OptConstraint]:
+    """Desired total return -> expected excess return over cash >= target - cash rate (linear in the weights)."""
+    yields = {t: float(v) for t, v in expected.items()}
+    return [
+        OptConstraint(c.id, "min_income_yield", c.value - cash_rate(), c.hard, yields=yields, description=c.description)
+        for c in constraints
+        if c.kind == ConstraintKind.MIN_EXPECTED_RETURN and c.value is not None
+    ]
 
 
 def apply_penalties(opt: list[OptConstraint], relax_order: list[str], total_value: float) -> None:
@@ -592,9 +671,10 @@ def build_run(
     if formulation.objective == "income":
         opt.append(income_constraint(inputs))
         formulation.relax_order = ["income-target"] + [c for c in formulation.relax_order if c != "income-target"]
+    bl = bl_posterior(inputs.cov, inputs.market_weights, views)
+    opt += return_constraints(constraints, bl.posterior)
     apply_penalties(opt, formulation.relax_order, V)
 
-    bl = bl_posterior(inputs.cov, inputs.market_weights, views)
     mu = bl.posterior * 0.0 if formulation.objective == "min_variance" else bl.posterior
     problem = OptimizationProblem(
         expected_returns=mu,
@@ -603,6 +683,7 @@ def build_run(
         constraints=opt,
         risk_aversion=bl.risk_aversion / 2 * formulation.risk_multiplier,
         scenarios=inputs.scenarios,
+        min_trade=min_trade(V),
     )
     result = optimize(problem)
     for vid, why in bl.views.dropped.items():
@@ -625,10 +706,13 @@ def current_weights(problem: OptimizationProblem) -> dict[str, float]:
 
 
 def _trade_rationale(ticker: str, dollars: float, weight: float, account: str, tax: float) -> str:
+    # `weight` is the ticker's share of the WHOLE portfolio (all accounts), not of this account.
     if dollars > 0:
-        return f"Buy to bring {ticker} to {weight:.1%} of the portfolio ({account})."
+        return f"Buy in {account}; {ticker} becomes {weight:.1%} of your whole portfolio."
     tail = f"; estimated tax ${tax:,.0f}" if tax > 0 else "; no tax in this account" if tax == 0 else ""
-    return f"Trim {ticker} to {weight:.1%} of the portfolio ({account}){tail}."
+    if weight < 5e-4:
+        return f"Sell all {ticker} in {account}{tail}."
+    return f"Sell in {account}; {ticker} becomes {weight:.1%} of your whole portfolio{tail}."
 
 
 def to_proposal(run: OptimizerRun, rnd: int) -> ProposedTrades:

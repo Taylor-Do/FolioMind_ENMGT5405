@@ -53,7 +53,7 @@
       {
         "claim": "[summary] In a 2022-style decline the portfolio could lose about $23,632 (19.9%).",
         "status": "supported",
-        "evidence": "$23,632 = risk_post.stress_test.portfolio_loss_dollars (23,632); 19.9% = risk_post.max_drawdown (0.198675)",
+        "evidence": "$23,632 = risk_post.stress_test.portfolio_loss_dollars (23,631.9); 19.9% = risk_post.max_drawdown (0.198675)",
         "source": {
           "name": "verifier",
           "url": null,

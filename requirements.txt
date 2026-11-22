@@ -19,6 +19,9 @@ scipy==1.17.1
 pyportfolioopt==1.6.0           # Ledoit-Wolf covariance, Black-Litterman with Idzorek confidences
 scikit-learn==1.9.1             # required by pyportfolioopt's Ledoit-Wolf shrinkage
 
+# MCP server and client (FolioMind tools for the chat, the Equity Analyst and Claude Desktop)
+mcp==2.3.0
+
 # Dashboard
 streamlit==1.67.0
 plotly==7.1.0

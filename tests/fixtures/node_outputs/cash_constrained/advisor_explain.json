@@ -1,7 +1,7 @@
 {
   "recommendation": {
-    "headline": "Recommendation on hold: Risk still objects (suitability veto) after 3 rounds",
-    "summary": "Proposed: sell $425 of VTI in taxable-1. Expected return above cash is 1.6% a year with 4.3% volatility. In a 2022-style decline the portfolio could lose about $39 (6.7%). Costs: turnover 73.2%, estimated tax $14. Your emergency fund is $18,500 short of its $21,000 target, so new savings should go there first. FolioMind will not present this for approval until that is resolved.",
+    "headline": "Rebalance: reduce VTI",
+    "summary": "Proposed: sell $348 of VTI in taxable-1. Expected return above cash is 2.5% a year with 6.4% volatility. In a 2022-style decline the portfolio could lose about $58 (10%). Costs: turnover 60%, estimated tax $12. Your emergency fund is $18,500 short of its $21,000 target, so new savings should go there first.",
     "securities": [
       {
         "ticker": "VTI",
@@ -10,19 +10,19 @@
         "account_id": "taxable-1",
         "sizing": {
           "ticker": "VTI",
-          "dollars": 155.38,
-          "weight": 0.267898,
-          "months_of_expenses": 0.04,
-          "stress_loss_dollars": 38.85,
+          "dollars": 232.0,
+          "weight": 0.4,
+          "months_of_expenses": 0.07,
+          "stress_loss_dollars": 58.0,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "0.0 months of expenses; could lose about $39 in a 2022-style decline; 27% of dollars but 100% of portfolio risk",
+          "explanation": "0.1 months of expenses; could lose about $58 in a 2022-style decline; 40% of dollars but 100% of portfolio risk",
           "current_dollars": 580.0,
-          "trade_dollars": -424.62,
+          "trade_dollars": -348.0,
           "pct_of_investable": null,
           "near_optimal_range": [
-            152.54,
-            155.38
+            230.84,
+            232.0
           ],
           "max_allowed_dollars": 0.0,
           "waterfall": [
@@ -41,17 +41,10 @@
               "binding": false
             },
             {
-              "name": "Risk veto (round 1): Keep historical max drawdown and the 2022 stress loss at or below 6.7%",
-              "cap_dollars": 242.11,
-              "factor": "drawdown",
-              "constraint_id": "veto-r1-1",
-              "binding": false
-            },
-            {
-              "name": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 4.3%",
-              "cap_dollars": 155.38,
-              "factor": "drawdown",
-              "constraint_id": "veto-r2-1",
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 232.0,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
               "binding": false
             },
             {
@@ -83,10 +76,10 @@
             }
           ]
         },
-        "rationale": "Sell $425 of VTI in taxable-1. That leaves $155 of VTI, 26.8% of the portfolio. Estimated tax on the sale: $14.",
-        "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $39 in a similar decline.",
+        "rationale": "Sell $348 of VTI in taxable-1. That leaves $232 of VTI, 40% of the portfolio. Estimated tax on the sale: $12.",
+        "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $58 in a similar decline.",
         "exposure_notes": "",
-        "tax_impact": 14.04,
+        "tax_impact": 11.51,
         "peers": [
           "ITOT",
           "SCHB",
@@ -133,45 +126,30 @@
       }
     ],
     "target_weights": {
-      "VTI": 0.2679,
-      "CASH": 0.7321
+      "VTI": 0.4,
+      "CASH": 0.6
     },
-    "expected_return": 0.016481,
-    "expected_volatility": 0.042864,
-    "stress_loss_dollars": 38.84,
+    "expected_return": 0.024608,
+    "expected_volatility": 0.064,
+    "stress_loss_dollars": 58.0,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $2,925 vs required emergency fund $21,000 (already short by $18,500; the proposal must not draw it down) [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $2,848 vs required emergency fund $21,000 (already short by $18,500; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 4.3% vs limit 10.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Keep historical max drawdown and the 2022 stress loss at or below 6.7%: CVaR-95 of assumed quarterly scenarios 4.3% vs limit 6.7% (proxy: the post-trade stress test uses estimated inputs) [hard]"
-      },
-      {
-        "constraint_id": "veto-r2-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 4.3%: CVaR-95 of assumed quarterly scenarios 4.3% vs limit 4.3% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 6.4% vs limit 10.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       }
     ],
     "tradeoffs": [
-      "Limited by the Risk agent's rule to lose at most 4.3% in a 2022-style decline.",
-      "The Risk agent vetoed earlier proposals; 2 limit(s) were added and the optimizer re-solved.",
+      "Limited by your rule to lose at most 10% in a 2022-style decline.",
       "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
@@ -200,7 +178,7 @@
       "agent": "advisor",
       "severity": "info",
       "title": "Recommendation explained (template)",
-      "detail": "Recommendation on hold: Risk still objects (suitability veto) after 3 rounds",
+      "detail": "Rebalance: reduce VTI",
       "tickers": [
         "VTI"
       ],

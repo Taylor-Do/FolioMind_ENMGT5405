@@ -28,6 +28,23 @@ pytest                        # all green on a fresh clone
 streamlit run ui/app.py       # pick a persona, press "Run FolioMind"
 ```
 
+**Daily market scan.** FolioMind does not rely on a fixed list. The first time the app opens each day it scans the
+whole US market in the background (about 1-2 minutes; Yahoo Finance screener): every listed stock above $2B market cap
+and 300k average volume, scored within its sector, and every ETF and mutual fund in 46 Morningstar categories (stocks,
+bonds, Treasuries, munis, high yield, commodities, real estate, sectors). The best candidates feed the optimizer, and
+the top 10 stocks get an Equity Analyst deep dive (cached for the day). Run it by hand with
+`python -m app.discovery.scan`. Offline (`FOLIOMIND_OFFLINE=1`, tests, CI) uses the recorded scan in
+`data/recorded/discovery_snapshot.json`; `FOLIOMIND_DISCOVERY=0` turns the scan off (curated list only).
+
+**Ask FolioMind and the MCP server.** The **Ask FolioMind** tab answers questions about a review (why, what-if,
+goals, taxes, today's scan) by calling FolioMind's MCP tools, and every figure is checked against the tool results.
+The Advisor, Vehicle Scout and Equity Analyst also call these tools while they work (logged in the activity feed).
+The same server (`python -m app.mcp.server`) works in Claude Desktop and Claude Code; see [docs/mcp.md](docs/mcp.md).
+
+After a review, **Portfolio review (PDF)** and **Agent analysis (PDF)** download LaTeX reports. They need a
+LaTeX engine: install [Tectonic](https://tectonic-typesetting.github.io) (one binary; set `FOLIOMIND_LATEX` to use
+another engine). Without one, the dashboard offers the `.tex` files to compile in Overleaf.
+
 After a review, open **What-if lab** to compare budget/risk changes or **Evaluation**
 to run all six personas and investment baselines. Run the evaluation without the UI:
 

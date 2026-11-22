@@ -131,7 +131,12 @@ def test_view_ablation_identical_without_views_and_different_with_one():
         rationale="test", source_agent=AgentName.VEHICLE_SCOUT,
     )  # fmt: skip
     diff = by_name(compare(_with_view(no_views, bullish), include=("rule_based", "bl_with_views")))
-    assert diff["bl_with_views"].weights.get("VTI", 0) > diff["rule_based"].weights.get("VTI", 0) + 1e-3
+    from app.tools.market_inputs import asset_class_of
+
+    def us_stocks(weights):  # the view may be expressed through VTI or a cheaper same-exposure fund from the scan
+        return sum(w for t, w in weights.items() if t != "CASH" and asset_class_of(t) == "us_equity")
+
+    assert us_stocks(diff["bl_with_views"].weights) > us_stocks(diff["rule_based"].weights) + 1e-3
     assert diff["bl_with_views"].expected_return_views > diff["bl_with_views"].expected_return_prior
 
 

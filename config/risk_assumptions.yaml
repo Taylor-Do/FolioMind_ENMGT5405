@@ -22,4 +22,13 @@ stress_2022_loss_by_class:
   target_date: 0.24
   technology_equity: 0.34
   technology_stocks: 0.35
+  short_term_treasuries: 0.04
+  long_term_treasuries: 0.33
+  corporate_bonds: 0.2
+  high_yield_bonds: 0.15
+  municipal_bonds: 0.12
+  gold: 0.08
+  commodities: 0.0
+  us_stocks: 0.25
+  sector_equity: 0.20
   default: 0.35          # anything not in the universe is treated like a single stock

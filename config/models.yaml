@@ -3,7 +3,7 @@
 provider: anthropic
 default:
   model: claude-sonnet-5-5
-  temperature: 0.0
+  # temperature: not set. Claude 5 models only accept the default.
   max_tokens: 4096
 agents:
   advisor:          { model: claude-sonnet-5-5, max_tokens: 8192 }

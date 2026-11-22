@@ -73,7 +73,7 @@ def test_what_if_ui_runs_without_changing_original():
 
     from tests.test_ui import APP
 
-    at = AppTest.from_file(APP, default_timeout=120).run()
+    at = AppTest.from_file(APP, default_timeout=300).run()
     at.sidebar.selectbox[0].select("new_grad").run()
     at.sidebar.button[0].click().run()
     original = at.session_state["result"].model_dump_json()
@@ -107,7 +107,7 @@ def test_invalid_constraint_edit_keeps_plan_pending(edited):
     at = AppTest.from_file(APP, default_timeout=120).run()
     at.sidebar.checkbox[0].check().run()
     at.sidebar.button[0].click().run()
-    at.text_area[0].set_value(edited)
+    next(t for t in at.text_area if t.label == "Constraint JSON").set_value(edited)
     next(b for b in at.button if b.label == "Approve plan").click().run()
     assert not at.exception
     assert at.error

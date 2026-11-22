@@ -34,6 +34,13 @@
               "binding": false
             },
             {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 77775.0,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
               "name": "Risk budget (25% of portfolio risk)",
               "cap_dollars": 0.0,
               "factor": "optimizer",

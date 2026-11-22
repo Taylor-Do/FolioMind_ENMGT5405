@@ -10,7 +10,7 @@
         "dollars": 6920.61,
         "shares": 16.0944,
         "est_tax_cost": 586.64,
-        "rationale": "Trim MSFT to 8.6% of the portfolio (taxable-1); estimated tax $587."
+        "rationale": "Sell in taxable-1; MSFT becomes 8.6% of your whole portfolio; estimated tax $587."
       },
       {
         "account_id": "taxable-1",
@@ -19,16 +19,16 @@
         "dollars": 7130.11,
         "shares": 50.9294,
         "est_tax_cost": 1361.34,
-        "rationale": "Trim NVDA to 8.1% of the portfolio (taxable-1); estimated tax $1,361."
+        "rationale": "Sell in taxable-1; NVDA becomes 8.1% of your whole portfolio; estimated tax $1,361."
       },
       {
         "account_id": "trad-ira-1",
         "ticker": "VTI",
         "action": "sell",
-        "dollars": 15686.78,
-        "shares": 54.0923,
+        "dollars": 15686.79,
+        "shares": 54.0924,
         "est_tax_cost": 0.0,
-        "rationale": "Trim VTI to 6.3% of the portfolio (trad-ira-1); no tax in this account."
+        "rationale": "Sell in trad-ira-1; VTI becomes 6.3% of your whole portfolio; no tax in this account."
       }
     ],
     "target_weights": {
@@ -56,7 +56,7 @@
       "Assumed market inputs (illustrative, not market data): prices for BND, MSFT, NVDA, QQQ, VOO, VTI; covariance and CVaR scenarios (not enough price history for all tickers).",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
       "house: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, tax satisfied, turnover binding, risk-cap-NVDA binding, risk-cap-MSFT binding, default-stock-cap satisfied, default-fund-cap satisfied."
+      "Constraints: dd satisfied, dd-2022 satisfied, tax satisfied, turnover binding, risk-cap-NVDA binding, risk-cap-MSFT binding, default-stock-cap satisfied, default-fund-cap satisfied."
     ],
     "sources": [
       {

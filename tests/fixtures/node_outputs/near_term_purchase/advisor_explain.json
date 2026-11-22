@@ -1,71 +1,75 @@
 {
   "recommendation": {
-    "headline": "Recommendation on hold: Risk still objects (suitability veto) after 3 rounds",
-    "summary": "Proposed: sell $5,286 of VTI in taxable-1. Expected return above cash is 2.2% a year with 5.8% volatility. In a 2022-style decline the portfolio could lose about $2,304 (9.0%). Costs: turnover 20.7%, estimated tax $558. FolioMind will not present this for approval until that is resolved.",
+    "headline": "Rebalance: buy VXUS",
+    "summary": "Proposed: buy $690 of VXUS in taxable-1. Expected return above cash is 3.7% a year with 9.5% volatility. In a 2022-style decline the portfolio could lose about $3,824 (15.0%). Costs: turnover 2.7%, estimated tax $0.",
     "securities": [
       {
-        "ticker": "VTI",
-        "name": "Vanguard Total Stock Market ETF",
-        "action": "trim",
+        "ticker": "VXUS",
+        "name": "Vanguard Total International Stock ETF",
+        "action": "buy",
         "account_id": "taxable-1",
         "sizing": {
-          "ticker": "VTI",
-          "dollars": 9214.45,
-          "weight": 0.361351,
-          "months_of_expenses": 2.3,
-          "stress_loss_dollars": 2303.61,
+          "ticker": "VXUS",
+          "dollars": 689.65,
+          "weight": 0.027045,
+          "months_of_expenses": 0.17,
+          "stress_loss_dollars": 200.0,
           "limiting_factor": "optimizer",
-          "limiting_constraint_id": null,
-          "explanation": "2.3 months of expenses; could lose about $2,304 in a 2022-style decline; 36% of dollars but 100% of portfolio risk",
-          "current_dollars": 14500.0,
-          "trade_dollars": -5285.55,
-          "pct_of_investable": null,
+          "limiting_constraint_id": "dd-2022",
+          "explanation": "0.2 months of expenses; could lose about $200 in a 2022-style decline; 3% of dollars but 4% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 689.65,
+          "pct_of_investable": 0.0627,
           "near_optimal_range": [
-            9204.11,
-            9214.45
+            0.0,
+            742.29
           ],
-          "max_allowed_dollars": 0.0,
+          "max_allowed_dollars": 689.67,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 25500.0,
+              "cap_dollars": 11000.01,
               "factor": "investable_cash",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Respect the profile drawdown tolerance",
-              "cap_dollars": 23830.49,
+              "cap_dollars": 9243.22,
               "factor": "drawdown",
               "constraint_id": "dd",
               "binding": false
             },
             {
-              "name": "Risk veto (round 1): Keep historical max drawdown and the 2022 stress loss at or below 9.1%",
-              "cap_dollars": 14457.16,
-              "factor": "drawdown",
-              "constraint_id": "veto-r1-1",
-              "binding": false
-            },
-            {
-              "name": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 5.8%",
-              "cap_dollars": 9214.45,
-              "factor": "drawdown",
-              "constraint_id": "veto-r2-1",
-              "binding": false
-            },
-            {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 0.0,
+              "cap_dollars": 4910.11,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 689.67,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": true
             }
           ],
-          "risk_contribution": 1.0,
+          "risk_contribution": 0.0418,
           "size_by_confidence": {},
-          "funding": [],
-          "staging_plan": [],
+          "funding": [
+            {
+              "source": "cash",
+              "account_id": "taxable-1",
+              "dollars": 689.66
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 689.65
+            }
+          ],
           "sources": [
             {
               "name": "sizing",
@@ -83,14 +87,12 @@
             }
           ]
         },
-        "rationale": "Sell $5,286 of VTI in taxable-1. That leaves $9,214 of VTI, 36.1% of the portfolio. Estimated tax on the sale: $558.",
-        "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $2,304 in a similar decline.",
+        "rationale": "Buy $690 of VXUS in taxable-1. That brings VXUS (Vanguard Total International Stock ETF) to $690, 2.7% of the portfolio. It fills the international equity gap in your current holdings at low cost. Why not more? The size is set by your rule to lose at most 15% in a 2022-style decline.",
+        "risk_summary": "In the 2022 decline VXUS fell about 29%. At the target size it could lose about $200 in a similar decline.",
         "exposure_notes": "",
-        "tax_impact": 557.53,
+        "tax_impact": 0.0,
         "peers": [
-          "ITOT",
-          "SCHB",
-          "VOO"
+          "IXUS"
         ],
         "has_equity_report": false,
         "sources": [
@@ -133,52 +135,38 @@
       }
     ],
     "target_weights": {
-      "VTI": 0.3614,
-      "CASH": 0.6386
+      "VTI": 0.5686,
+      "VXUS": 0.027,
+      "CASH": 0.4043
     },
-    "expected_return": 0.02223,
-    "expected_volatility": 0.057816,
-    "stress_loss_dollars": 2303.61,
+    "expected_return": 0.036701,
+    "expected_volatility": 0.094919,
+    "stress_loss_dollars": 3824.32,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $120,286 vs required emergency fund $24,000 [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $114,310 vs required emergency fund $24,000 [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 5.8% vs limit 15.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 9.5% vs limit 15.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "house",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve the home down payment: Liquid cash after trades $120,286 vs required emergency fund + near-term purchases $104,000 [hard]"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Keep historical max drawdown and the 2022 stress loss at or below 9.1%: CVaR-95 of assumed quarterly scenarios 5.8% vs limit 9.1% (proxy: the post-trade stress test uses estimated inputs) [hard]"
-      },
-      {
-        "constraint_id": "veto-r2-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 2): Keep historical max drawdown and the 2022 stress loss at or below 5.8%: CVaR-95 of assumed quarterly scenarios 5.8% vs limit 5.8% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Reserve the home down payment: Liquid cash after trades $114,310 vs required emergency fund + near-term purchases $104,000 [hard]"
       }
     ],
     "tradeoffs": [
-      "Limited by the Risk agent's rule to lose at most 5.8% in a 2022-style decline.",
-      "The Risk agent vetoed earlier proposals; 2 limit(s) were added and the optimizer re-solved.",
+      "Limited by your rule to lose at most 15% in a 2022-style decline.",
       "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
@@ -207,9 +195,9 @@
       "agent": "advisor",
       "severity": "info",
       "title": "Recommendation explained (template)",
-      "detail": "Recommendation on hold: Risk still objects (suitability veto) after 3 rounds",
+      "detail": "Rebalance: buy VXUS",
       "tickers": [
-        "VTI"
+        "VXUS"
       ],
       "constraint_ids": [],
       "sources": [

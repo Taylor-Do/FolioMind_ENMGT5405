@@ -366,6 +366,33 @@ def _round_trades(model: _Model, problem: OptimizationProblem) -> tuple[np.ndarr
     return x, notes
 
 
+def _small_slots(model: _Model, problem: OptimizationProblem) -> set[int]:
+    x = np.maximum(model.x.value, 0.0)
+    delta = (x - model.x0) * model.V
+    return {j for j, (_, t) in enumerate(model.slots) if t != CASH and 0.5 <= abs(delta[j]) < problem.min_trade}
+
+
+def _resolve_without_small_trades(problem: OptimizationProblem, model: _Model, passes: int = 3) -> _Model:
+    """Re-solve with positions whose trade is too small to place held where they are.
+
+    Dropping small trades after the solve can break a floor (e.g. 'at least 10% in an area'); re-solving with those
+    positions frozen lets the optimizer make up the difference elsewhere. If a re-solve fails, the previous model
+    is kept and `_round_trades` drops the small trades as before.
+    """
+    frozen: set[int] = set()
+    for _ in range(passes):
+        small = _small_slots(model, problem) - frozen
+        if not small:
+            break
+        frozen |= small
+        again = _build(problem)
+        again.base += [again.x[j] == again.x0[j] for j in sorted(frozen)]
+        if _solve(again) not in (cp.OPTIMAL, cp.OPTIMAL_INACCURATE):
+            break
+        model = again
+    return model
+
+
 def optimize(problem: OptimizationProblem) -> OptimizationResult:
     """Solve from the current portfolio. On infeasibility, report the minimal conflicting set instead."""
     model = _build(problem)
@@ -383,6 +410,7 @@ def optimize(problem: OptimizationProblem) -> OptimizationResult:
         result.notes.append(f"Solver returned {status}; no proposal made.")
         return result
 
+    model = _resolve_without_small_trades(problem, model)
     result.status = "optimal"
     result.objective = float(model.problem.value)
 

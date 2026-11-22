@@ -302,10 +302,18 @@ def _optimized(ctx: _Context, name: str, state: FolioState, notes: list[str], ta
 
 def compare(state: FolioState, include: tuple[str, ...] = BASELINES) -> list[BaselineResult]:
     """Score every baseline for one persona. `state` should be a graph state after research (or a final state)."""
+    return compare_with_context(state, include)[1]
+
+
+def compare_with_context(
+    state: FolioState, include: tuple[str, ...] = BASELINES, extra_tickers: tuple[str, ...] = ()
+) -> tuple[_Context, list[BaselineResult]]:
+    """`compare`, plus the shared scoring context. `extra_tickers` widens the common universe (the dashboard
+    scores every curated alternative on the same inputs as the baselines)."""
     p = state.profile
     target_year = as_of_date().year + p.investment_horizon_years
     tdf, vintage = target_date_fund(target_year)
-    ctx = _context(state, [US, INTL, BONDS, tdf])
+    ctx = _context(state, [US, INTL, BONDS, tdf, *extra_tickers])
     out = []
     for name in include:
         if name == "do_nothing":
@@ -331,7 +339,7 @@ def compare(state: FolioState, include: tuple[str, ...] = BASELINES) -> list[Bas
             out.append(_optimized(ctx, name, state, ["Tax ignored when choosing trades"], tax_aware=False))
         elif name == "foliomind" and state.proposal is not None and state.proposal.objective != "none":
             out.append(_foliomind(ctx, state))
-    return out
+    return ctx, out
 
 
 def _without_views(state: FolioState) -> FolioState:

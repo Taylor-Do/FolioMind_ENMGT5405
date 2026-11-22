@@ -40,6 +40,7 @@ import numpy as np
 
 from app.agents.optimizer import collect_views, universe
 from app.engines.cashflow import LIQUID_ACCOUNT_TYPES, compute_cashflow
+from app.engines.preferences import cash_rate, sector_tickers
 from app.engines.tax import is_taxable, plan_sale, tax_rates
 from app.schemas import (
     AgentFinding,
@@ -290,11 +291,37 @@ def check_min_cash(c: Constraint, ctx: CheckContext) -> Outcome:
     )
 
 
+def check_min_sector(c: Constraint, ctx: CheckContext) -> Outcome:
+    """Preferred area: direct weight of its curated funds and stocks (soft: may be relaxed)."""
+    members = sector_tickers(c.sector or "")
+    held = [t for t in members if ctx.weights.get(t, 0.0) > 0]
+    w = sum(ctx.weights.get(t, 0.0) for t in members)
+    return Outcome(
+        w >= c.value - WEIGHT_TOL,
+        f"{c.sector} weight {w:.1%} vs at least {c.value:.1%} ({', '.join(held) or 'nothing held'})",
+        w,
+    )
+
+
+def check_min_return(c: Constraint, ctx: CheckContext) -> Outcome:
+    """Desired growth: proposal's expected excess return plus the assumed cash return (soft: may be relaxed)."""
+    rf = cash_rate()
+    total = ctx.proposal.expected_return + rf
+    return Outcome(
+        total >= c.value - 1e-4,
+        f"Expected total return {total:.1%} ({ctx.proposal.expected_return:.1%} above cash + {rf:.1%} cash) "
+        f"vs at least {c.value:.1%}",
+        total,
+    )
+
+
 def check_custom(c: Constraint, ctx: CheckContext) -> Outcome:  # noqa: ARG001 - same signature as the others
     return Outcome(True, "Free-text goal: reviewed by the Advisor, not checked numerically")
 
 
 CHECKS = {
+    ConstraintKind.MIN_SECTOR_WEIGHT: check_min_sector,
+    ConstraintKind.MIN_EXPECTED_RETURN: check_min_return,
     ConstraintKind.EMERGENCY_FUND: check_reserve,
     ConstraintKind.PLANNED_PURCHASE: check_reserve,
     ConstraintKind.MAX_DRAWDOWN: check_drawdown,

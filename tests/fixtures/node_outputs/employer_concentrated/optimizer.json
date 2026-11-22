@@ -10,7 +10,7 @@
         "dollars": 142800.0,
         "shares": 620.8696,
         "est_tax_cost": 12740.24,
-        "rationale": "Trim AAPL to 10.0% of the portfolio (taxable-1); estimated tax $12,740."
+        "rationale": "Sell in taxable-1; AAPL becomes 10.0% of your whole portfolio; estimated tax $12,740."
       },
       {
         "account_id": "taxable-1",
@@ -19,7 +19,7 @@
         "dollars": 109200.0,
         "shares": 1654.5455,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VXUS to 60.0% of the portfolio (taxable-1)."
+        "rationale": "Buy in taxable-1; VXUS becomes 60.0% of your whole portfolio."
       }
     ],
     "target_weights": {
@@ -43,7 +43,7 @@
       "Assumed market inputs (illustrative, not market data): prices for AAPL, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
       "$21,000 of investable cash is moved into taxable-1 to be invested.",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, employer-cap binding, risk-cap-AAPL binding, default-fund-cap binding."
+      "Constraints: dd satisfied, dd-2022 satisfied, employer-cap binding, risk-cap-AAPL binding, default-fund-cap binding."
     ],
     "sources": [
       {

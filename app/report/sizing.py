@@ -121,6 +121,16 @@ def staging_plan(amount: float, monthly_surplus: float, max_months: int | None =
 # ---------------------------------------------------------------------------
 
 
+def _solve(prob: cp.Problem) -> None:
+    """Clarabel, then SCS (like the optimizer); if both fail the caller sees prob.value None and falls back."""
+    for solver in (cp.CLARABEL, cp.SCS):
+        try:
+            prob.solve(solver=solver)
+            return
+        except (cp.SolverError, ArithmeticError, ValueError):
+            continue
+
+
 def _aggregate(model, ticker: str):
     idx = [j for j, (_, t) in enumerate(model.slots) if t == ticker]
     return cp.sum(model.x[idx]) if idx else None
@@ -141,7 +151,7 @@ def near_optimal_range(
         cons = list(model.base) + [k for _, cs, _ in model.user.values() for k in cs]
         cons.append(model.objective >= f_star - eps * abs(f_star) - 1e-9)
         prob = cp.Problem(sense(wi), cons)
-        prob.solve(solver=cp.CLARABEL)
+        _solve(prob)
         bounds.append(max(0.0, float(prob.value)) if prob.value is not None else result.weights.get(ticker, 0.0))
     return bounds[0], bounds[1]
 
@@ -161,7 +171,7 @@ def _max_weight_alone(
             if other is not None:
                 cons.append(other == result.weights.get(t, 0.0))
     prob = cp.Problem(cp.Maximize(wi), cons)
-    prob.solve(solver=cp.CLARABEL)
+    _solve(prob)
     if prob.status not in (cp.OPTIMAL, cp.OPTIMAL_INACCURATE):
         return None
     return max(0.0, float(prob.value))

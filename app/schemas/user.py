@@ -36,6 +36,101 @@ class AccountType(StrEnum):
     CASH = "cash"  # checking / high-yield savings; counts toward the emergency fund
 
 
+class GoalType(StrEnum):
+    RETIREMENT = "retirement"  # save for retirement
+    WEALTH_GROWTH = "wealth_growth"  # grow wealth as much as the risk limits allow
+    MAJOR_PURCHASE = "major_purchase"  # a house, car or other dated purchase
+    INCOME = "income"  # steady income from the portfolio
+    PRESERVE = "preserve"  # protect what is there; growth is secondary
+    EDUCATION = "education"  # save for education costs
+
+
+# User-facing investment areas -> asset classes in config/universe.yaml (what the optimizer can actually buy).
+SECTORS: dict[str, tuple[str, ...]] = {
+    # Stocks
+    "Technology": ("technology_equity", "technology_stocks"),
+    "US stock market": ("us_equity",),
+    "International stocks": ("international_equity",),
+    # Fixed income
+    "Bonds (broad market)": ("us_bonds", "international_bonds"),
+    "Short-term Treasuries": ("short_term_treasuries",),
+    "Long-term Treasuries": ("long_term_treasuries",),
+    "Corporate bonds": ("corporate_bonds",),
+    "High-yield bonds": ("high_yield_bonds",),
+    "Municipal bonds (tax-exempt)": ("municipal_bonds",),
+    "Inflation-protected bonds": ("inflation_protected_bonds",),
+    # Real assets
+    "Real estate": ("real_estate",),
+    "Gold": ("gold",),
+    "Commodities": ("commodities",),
+    # Cash
+    "Cash and T-bills": ("cash_equivalents",),
+    # Stock sectors: individual companies and sector funds, matched by sector (found by the daily market scan)
+    "Healthcare": (),
+    "Financials": (),
+    "Energy": (),
+    "Industrials": (),
+    "Consumer": (),
+    "Utilities": (),
+    "Materials": (),
+    "Communication services": (),
+}
+
+# Areas matched by sector tag (Yahoo sector names) rather than, or as well as, by asset class.
+SECTOR_TAGS: dict[str, tuple[str, ...]] = {
+    "Technology": ("Technology",),
+    "Real estate": ("Real Estate",),
+    "Healthcare": ("Healthcare",),
+    "Financials": ("Financial Services",),
+    "Energy": ("Energy",),
+    "Industrials": ("Industrials",),
+    "Consumer": ("Consumer Cyclical", "Consumer Defensive"),
+    "Utilities": ("Utilities",),
+    "Materials": ("Basic Materials",),
+    "Communication services": ("Communication Services",),
+}
+
+
+class InvestorPreferences(FolioModel):
+    """What the user wants, beyond their finances. Every field is optional; empty means 'no preference'.
+
+    The Advisor turns these into explicit constraints (shown at the plan step) so every agent, the constraint
+    checker and the verifier work from the same rules. Rates are TOTAL annual returns (cash return included).
+    """
+
+    goal_type: GoalType | None = None
+    target_amount: float | None = Field(default=None, gt=0, description="Portfolio value the user wants to reach.")
+    target_date: date | None = Field(default=None, description="When the user wants to reach target_amount.")
+    target_annual_return: float | None = Field(
+        default=None, ge=0, le=0.5, description="Desired total annual return, e.g. 0.08 (soft: may be relaxed)."
+    )
+    invest_amount: float | None = Field(
+        default=None, ge=0, description="Most of today's investable cash the user wants invested now (USD)."
+    )
+    preferred_sectors: list[str] = Field(default_factory=list, description="Keys of SECTORS to lean towards.")
+    avoid_sectors: list[str] = Field(default_factory=list, description="Keys of SECTORS never to buy.")
+    preferred_min_weight: float = Field(
+        default=0.10, ge=0, le=0.5, description="Soft minimum share of the portfolio in each preferred area."
+    )
+    allow_single_stocks: bool = True
+
+    @model_validator(mode="after")
+    def _check(self) -> InvestorPreferences:
+        unknown = [x for x in self.preferred_sectors + self.avoid_sectors if x not in SECTORS]
+        if unknown:
+            raise ValueError(f"Unknown investment area(s): {', '.join(unknown)}")
+        both = set(self.preferred_sectors) & set(self.avoid_sectors)
+        if both:
+            raise ValueError(f"An area cannot be both preferred and avoided: {', '.join(sorted(both))}")
+        if (self.target_amount is None) != (self.target_date is None):
+            raise ValueError("A target amount needs a target date, and the other way round")
+        return self
+
+    @property
+    def is_empty(self) -> bool:
+        return self == InvestorPreferences()
+
+
 class PlannedPurchase(FolioModel):
     name: str
     amount: float = Field(gt=0)
@@ -60,6 +155,7 @@ class UserProfile(FolioModel):
     employer_ticker: str | None = Field(default=None, description="Used by the job-risk flag.")
     employer_industry: str | None = None
     planned_purchases: list[PlannedPurchase] = Field(default_factory=list)
+    preferences: InvestorPreferences = Field(default_factory=InvestorPreferences)
 
 
 class TaxLot(FolioModel):
@@ -99,6 +195,8 @@ class ConstraintKind(StrEnum):
     MAX_TURNOVER = "max_turnover"  # fraction of portfolio traded (decimal)
     MAX_TAX_COST = "max_tax_cost"  # realized-gains tax budget (USD)
     MIN_CASH = "min_cash"  # minimum investable cash left over (USD)
+    MIN_SECTOR_WEIGHT = "min_sector_weight"  # at least `value` of the portfolio in `sector` (a SECTORS key)
+    MIN_EXPECTED_RETURN = "min_expected_return"  # expected TOTAL annual return of at least `value` (decimal)
     CUSTOM = "custom"  # free-text; checked by the Advisor, not the optimizer
 
 
@@ -121,6 +219,8 @@ class Constraint(FolioModel):
             ConstraintKind.MAX_TURNOVER,
             ConstraintKind.MAX_TAX_COST,
             ConstraintKind.MIN_CASH,
+            ConstraintKind.MIN_SECTOR_WEIGHT,
+            ConstraintKind.MIN_EXPECTED_RETURN,
             ConstraintKind.EMERGENCY_FUND,
             ConstraintKind.PLANNED_PURCHASE,
         }
@@ -128,8 +228,8 @@ class Constraint(FolioModel):
             raise ValueError(f"Constraint {self.id!r} of kind {self.kind.value} needs a value")
         if self.kind == ConstraintKind.EXCLUDE_TICKER and not self.ticker:
             raise ValueError(f"Constraint {self.id!r} of kind exclude_ticker needs a ticker")
-        if self.kind == ConstraintKind.MAX_SECTOR_WEIGHT and not self.sector:
-            raise ValueError(f"Constraint {self.id!r} of kind max_sector_weight needs a sector")
+        if self.kind in (ConstraintKind.MAX_SECTOR_WEIGHT, ConstraintKind.MIN_SECTOR_WEIGHT) and not self.sector:
+            raise ValueError(f"Constraint {self.id!r} of kind {self.kind.value} needs a sector")
         return self
 
 

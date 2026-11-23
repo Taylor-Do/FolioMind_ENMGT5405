@@ -5,7 +5,7 @@
       {
         "claim": "[summary] Proposed: sell $142,800 of AAPL in taxable-1",
         "status": "supported",
-        "evidence": "$142,800 = recommendation.securities[8].sizing.trade_dollars (-142,800)",
+        "evidence": "$142,800 = recommendation.securities[1].sizing.trade_dollars (-142,800)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "[summary] buy $6,591 of SCHF in taxable-1",
+        "claim": "[summary] buy $109,200 of VXUS in taxable-1.",
         "status": "supported",
-        "evidence": "$6,591 = recommendation.securities[5].sizing.dollars (6,590.77)",
+        "evidence": "$109,200 = recommendation.securities[0].sizing.dollars (109,200)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,9 @@
         }
       },
       {
-        "claim": "[summary] buy $6,591 of VEA in taxable-1",
+        "claim": "[summary] Expected return above cash is 4.2% a year with 12.4% volatility.",
         "status": "supported",
-        "evidence": "$6,591 = recommendation.securities[5].sizing.dollars (6,590.77)",
+        "evidence": "4.2% = proposal.expected_return (0.041749); 12.4% = proposal.expected_volatility (0.12362)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -39,9 +39,9 @@
         }
       },
       {
-        "claim": "[summary] buy $29,139 of BSV in taxable-1",
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $38,038 (20.9%).",
         "status": "supported",
-        "evidence": "$29,139 = recommendation.securities[0].sizing.dollars (29,139.5)",
+        "evidence": "$38,038 = risk_post.stress_test.portfolio_loss_dollars (38,038); 20.9% = risk_post.max_drawdown (0.209)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -51,33 +51,9 @@
         }
       },
       {
-        "claim": "[summary] Expected return above cash is 0.3% a year with 6.5% volatility.",
+        "claim": "[summary] Costs: turnover 138.5%, estimated tax $12,740.",
         "status": "supported",
-        "evidence": "0.3% = proposal.expected_return (0.002736); 6.5% = proposal.expected_volatility (0.065433)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[summary] In a 2022-style decline the portfolio could lose about $31,472 (17.3%).",
-        "status": "supported",
-        "evidence": "$31,472 = risk_post.stress_test.portfolio_loss_dollars (31,472); 17.3% = risk_post.max_drawdown (0.172924)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[summary] Costs: turnover 147.1%, estimated tax $12,740.",
-        "status": "supported",
-        "evidence": "$12,740 = recommendation.securities[8].tax_impact (12,740.2); 147.1% = proposal.turnover (1.47111)",
+        "evidence": "$12,740 = recommendation.securities[1].tax_impact (12,740.2); 138.5% = proposal.turnover (1.38461)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -89,7 +65,7 @@
       {
         "claim": "[tradeoffs[0]] Limited by your rule to keep AAPL at or under 10% of the portfolio.",
         "status": "supported",
-        "evidence": "10% = recommendation.securities[3].sizing.weight (0.103339)",
+        "evidence": "10% = recommendation.securities[1].sizing.weight (0.1)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -99,9 +75,9 @@
         }
       },
       {
-        "claim": "[BSV rationale] Buy $29,139 of BSV in taxable-1.",
+        "claim": "[VXUS rationale] Buy $109,200 of VXUS in taxable-1.",
         "status": "supported",
-        "evidence": "$29,139 = recommendation.securities[0].sizing.dollars (29,139.5)",
+        "evidence": "$109,200 = recommendation.securities[0].sizing.dollars (109,200)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -111,9 +87,9 @@
         }
       },
       {
-        "claim": "[BSV rationale] That brings BSV (Vanguard Short-Term Bond Index Fund ETF Shares) to $29,139, 16.0% of the portfolio.",
+        "claim": "[VXUS rationale] That brings VXUS (Vanguard Total International Stock ETF) to $109,200, 60% of the portfolio.",
         "status": "supported",
-        "evidence": "$29,139, = recommendation.securities[0].sizing.dollars (29,139.5); 16.0% = recommendation.securities[0].sizing.weight (0.160107)",
+        "evidence": "$109,200, = recommendation.securities[0].sizing.dollars (109,200); 60% = recommendation.securities[0].sizing.weight (0.6)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -123,9 +99,9 @@
         }
       },
       {
-        "claim": "[BSV risk summary] In the 2022 decline BSV fell about 16%.",
+        "claim": "[VXUS risk summary] In the 2022 decline VXUS fell about 29%.",
         "status": "supported",
-        "evidence": "16% = recommendation.securities[0].sizing.weight (0.160107)",
+        "evidence": "29% = risk_post.stress_test.per_ticker_loss.VXUS (0.29)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -135,9 +111,9 @@
         }
       },
       {
-        "claim": "[BSV risk summary] At the target size it could lose about $4,662 in a similar decline.",
+        "claim": "[VXUS risk summary] At the target size it could lose about $31,668 in a similar decline.",
         "status": "supported",
-        "evidence": "$4,662 = recommendation.securities[0].sizing.stress_loss_dollars (4,662.32)",
+        "evidence": "$31,668 = recommendation.securities[0].sizing.stress_loss_dollars (31,668)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -147,9 +123,9 @@
         }
       },
       {
-        "claim": "[BSV sizing] 4.5 months of expenses",
+        "claim": "[VXUS sizing] 16.8 months of expenses",
         "status": "supported",
-        "evidence": "4.5 months = recommendation.securities[0].sizing.months_of_expenses (4.48)",
+        "evidence": "16.8 months = recommendation.securities[0].sizing.months_of_expenses (16.8)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -159,9 +135,9 @@
         }
       },
       {
-        "claim": "[BSV sizing] could lose about $4,662 in a 2022-style decline",
+        "claim": "[VXUS sizing] could lose about $31,668 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$4,662 = recommendation.securities[0].sizing.stress_loss_dollars (4,662.32)",
+        "evidence": "$31,668 = recommendation.securities[0].sizing.stress_loss_dollars (31,668)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -171,597 +147,9 @@
         }
       },
       {
-        "claim": "[BSV sizing] 16% of dollars but 9% of portfolio risk",
+        "claim": "[VXUS sizing] 60% of dollars but 81% of portfolio risk",
         "status": "supported",
-        "evidence": "16% = recommendation.securities[0].sizing.weight (0.160107); 9% = recommendation.securities[0].sizing.risk_contribution (0.0868)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VWOB rationale] Buy $27,458 of VWOB in taxable-1.",
-        "status": "supported",
-        "evidence": "$27,458 = recommendation.securities[1].sizing.dollars (27,457.6)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VWOB rationale] That brings VWOB (Vanguard Emerging Markets Government Bond Index Fund ETF Shares) to $27,458, 15.1% of the portfolio.",
-        "status": "supported",
-        "evidence": "$27,458, = recommendation.securities[1].sizing.dollars (27,457.6); 15.1% = recommendation.securities[1].sizing.weight (0.150866)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VWOB risk summary] In the 2022 decline VWOB fell about 12%.",
-        "status": "supported",
-        "evidence": "12% = risk_post.stress_test.per_ticker_loss.VWOB (0.12)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VWOB risk summary] At the target size it could lose about $3,295 in a similar decline.",
-        "status": "supported",
-        "evidence": "$3,295 = recommendation.securities[1].sizing.stress_loss_dollars (3,294.91)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VWOB sizing] 4.2 months of expenses",
-        "status": "supported",
-        "evidence": "4.2 months = recommendation.securities[1].sizing.months_of_expenses (4.22)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VWOB sizing] could lose about $3,295 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$3,295 = recommendation.securities[1].sizing.stress_loss_dollars (3,294.91)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VWOB sizing] 15% of dollars but 6% of portfolio risk",
-        "status": "supported",
-        "evidence": "15% = recommendation.securities[1].sizing.weight (0.150866); 6% = recommendation.securities[1].sizing.risk_contribution (0.0608)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VGLT rationale] Buy $23,445 of VGLT in taxable-1.",
-        "status": "supported",
-        "evidence": "$23,445 = recommendation.securities[2].sizing.dollars (23,444.9)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VGLT rationale] That brings VGLT (Vanguard Long-Term Treasury ETF) to $23,445, 12.9% of the portfolio.",
-        "status": "supported",
-        "evidence": "$23,445, = recommendation.securities[2].sizing.dollars (23,444.9); 12.9% = recommendation.securities[2].sizing.weight (0.128818)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VGLT risk summary] In the 2022 decline VGLT fell about 33%.",
-        "status": "supported",
-        "evidence": "33% = risk_post.stress_test.per_ticker_loss.VGLT (0.33)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VGLT risk summary] At the target size it could lose about $7,737 in a similar decline.",
-        "status": "supported",
-        "evidence": "$7,737 = recommendation.securities[2].sizing.stress_loss_dollars (7,736.81)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VGLT sizing] 3.6 months of expenses",
-        "status": "supported",
-        "evidence": "3.6 months = recommendation.securities[2].sizing.months_of_expenses (3.61)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VGLT sizing] could lose about $7,737 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$7,737 = recommendation.securities[2].sizing.stress_loss_dollars (7,736.81)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VGLT sizing] 13% of dollars but 15% of portfolio risk",
-        "status": "supported",
-        "evidence": "13% = recommendation.securities[2].sizing.weight (0.128818); 15% = recommendation.securities[2].sizing.risk_contribution (0.1515)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VCIT rationale] Buy $18,808 of VCIT in taxable-1.",
-        "status": "supported",
-        "evidence": "$18,808 = recommendation.securities[3].sizing.dollars (18,807.7)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VCIT rationale] That brings VCIT (Vanguard Intermediate-Term Corporate Bond ETF) to $18,808, 10.3% of the portfolio.",
-        "status": "supported",
-        "evidence": "$18,808, = recommendation.securities[3].sizing.dollars (18,807.7); 10.3% = recommendation.securities[3].sizing.weight (0.103339)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VCIT risk summary] In the 2022 decline VCIT fell about 20%.",
-        "status": "supported",
-        "evidence": "20% = risk_post.stress_test.per_ticker_loss.VCIT (0.2)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VCIT risk summary] At the target size it could lose about $3,762 in a similar decline.",
-        "status": "supported",
-        "evidence": "$3,762 = recommendation.securities[3].sizing.stress_loss_dollars (3,761.54)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VCIT sizing] 2.9 months of expenses",
-        "status": "supported",
-        "evidence": "2.9 months = recommendation.securities[3].sizing.months_of_expenses (2.89)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VCIT sizing] could lose about $3,762 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$3,762 = recommendation.securities[3].sizing.stress_loss_dollars (3,761.54)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VCIT sizing] 10% of dollars but 10% of portfolio risk",
-        "status": "supported",
-        "evidence": "10% = recommendation.securities[3].sizing.weight (0.103339); 10% = recommendation.securities[3].sizing.weight (0.103339)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[XLF rationale] Buy $9,129 of XLF in taxable-1.",
-        "status": "supported",
-        "evidence": "$9,129 = recommendation.securities[4].sizing.dollars (9,129.3)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[XLF rationale] That brings XLF (State Street Financial Select Sector SPDR ETF) to $9,129, 5.0% of the portfolio.",
-        "status": "supported",
-        "evidence": "$9,129, = recommendation.securities[4].sizing.dollars (9,129.3); 5.0% = recommendation.securities[4].sizing.weight (0.050161)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[XLF risk summary] In the 2022 decline XLF fell about 20%.",
-        "status": "supported",
-        "evidence": "20% = risk_post.stress_test.per_ticker_loss.VCIT (0.2)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[XLF risk summary] At the target size it could lose about $1,826 in a similar decline.",
-        "status": "supported",
-        "evidence": "$1,826 = recommendation.securities[4].sizing.stress_loss_dollars (1,825.86)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[XLF sizing] 1.4 months of expenses",
-        "status": "supported",
-        "evidence": "1.4 months = recommendation.securities[4].sizing.months_of_expenses (1.4)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[XLF sizing] could lose about $1,826 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$1,826 = recommendation.securities[4].sizing.stress_loss_dollars (1,825.86)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[XLF sizing] 5% of dollars but 11% of portfolio risk",
-        "status": "supported",
-        "evidence": "5% = recommendation.securities[4].sizing.weight (0.050161); 11% = recommendation.securities[4].sizing.risk_contribution (0.1085)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCHF rationale] Buy $6,591 of SCHF in taxable-1.",
-        "status": "supported",
-        "evidence": "$6,591 = recommendation.securities[5].sizing.dollars (6,590.77)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCHF rationale] That brings SCHF (Schwab International Equity ETF) to $6,591, 3.6% of the portfolio.",
-        "status": "supported",
-        "evidence": "$6,591, = recommendation.securities[5].sizing.dollars (6,590.77); 3.6% = recommendation.securities[5].sizing.weight (0.036213)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCHF risk summary] In the 2022 decline SCHF fell about 29%.",
-        "status": "supported",
-        "evidence": "29% = risk_post.stress_test.per_ticker_loss.SCHF (0.29)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCHF risk summary] At the target size it could lose about $1,911 in a similar decline.",
-        "status": "supported",
-        "evidence": "$1,911 = recommendation.securities[5].sizing.stress_loss_dollars (1,911.32)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCHF sizing] 1.0 months of expenses",
-        "status": "supported",
-        "evidence": "1.0 months = recommendation.securities[5].sizing.months_of_expenses (1.01)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCHF sizing] could lose about $1,911 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$1,911 = recommendation.securities[5].sizing.stress_loss_dollars (1,911.32)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCHF sizing] 4% of dollars but 7% of portfolio risk",
-        "status": "supported",
-        "evidence": "4% = recommendation.securities[5].sizing.weight (0.036213); 7% = recommendation.securities[5].sizing.risk_contribution (0.0678)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA rationale] Buy $6,591 of VEA in taxable-1.",
-        "status": "supported",
-        "evidence": "$6,591 = recommendation.securities[6].sizing.dollars (6,590.77)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA rationale] That brings VEA (Vanguard FTSE Developed Markets Index Fund ETF Shares) to $6,591, 3.6% of the portfolio.",
-        "status": "supported",
-        "evidence": "$6,591, = recommendation.securities[6].sizing.dollars (6,590.77); 3.6% = recommendation.securities[6].sizing.weight (0.036213)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA risk summary] In the 2022 decline VEA fell about 29%.",
-        "status": "supported",
-        "evidence": "29% = risk_post.stress_test.per_ticker_loss.SCHF (0.29)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA risk summary] At the target size it could lose about $1,911 in a similar decline.",
-        "status": "supported",
-        "evidence": "$1,911 = recommendation.securities[6].sizing.stress_loss_dollars (1,911.32)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA sizing] 1.0 months of expenses",
-        "status": "supported",
-        "evidence": "1.0 months = recommendation.securities[6].sizing.months_of_expenses (1.01)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA sizing] could lose about $1,911 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$1,911 = recommendation.securities[6].sizing.stress_loss_dollars (1,911.32)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA sizing] 4% of dollars but 7% of portfolio risk",
-        "status": "supported",
-        "evidence": "4% = recommendation.securities[6].sizing.weight (0.036213); 7% = recommendation.securities[6].sizing.risk_contribution (0.0678)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI rationale] Buy $3,782 of BCI in taxable-1.",
-        "status": "supported",
-        "evidence": "$3,782 = recommendation.securities[7].sizing.dollars (3,781.6)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI rationale] That brings BCI (abrdn Bloomberg All Commodity Strategy K-1 Free ETF) to $3,782, 2.1% of the portfolio.",
-        "status": "supported",
-        "evidence": "$3,782, = recommendation.securities[7].sizing.dollars (3,781.6); 2.1% = recommendation.securities[7].sizing.weight (0.020778)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI risk summary] In the 2022 decline BCI fell about 0%.",
-        "status": "supported",
-        "evidence": "0% = recommendation.securities[7].sizing.stress_loss_dollars (0)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI risk summary] At the target size it could lose about $0 in a similar decline.",
-        "status": "supported",
-        "evidence": "$0 = recommendation.securities[7].sizing.weight (0.020778)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI sizing] 0.6 months of expenses",
-        "status": "supported",
-        "evidence": "0.6 months = recommendation.securities[7].sizing.months_of_expenses (0.58)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI sizing] could lose about $0 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$0 = recommendation.securities[7].sizing.weight (0.020778)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI sizing] 2% of dollars but 2% of portfolio risk",
-        "status": "supported",
-        "evidence": "2% = recommendation.securities[7].sizing.weight (0.020778); 2% = recommendation.securities[7].sizing.weight (0.020778)",
+        "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 81% = recommendation.securities[0].sizing.risk_contribution (0.811)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -773,7 +161,7 @@
       {
         "claim": "[AAPL rationale] Sell $142,800 of AAPL in taxable-1.",
         "status": "supported",
-        "evidence": "$142,800 = recommendation.securities[8].sizing.trade_dollars (-142,800)",
+        "evidence": "$142,800 = recommendation.securities[1].sizing.trade_dollars (-142,800)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -785,7 +173,7 @@
       {
         "claim": "[AAPL rationale] That leaves $18,200 of AAPL, 10% of the portfolio.",
         "status": "supported",
-        "evidence": "$18,200 = recommendation.securities[8].sizing.dollars (18,200); 10% = recommendation.securities[8].sizing.weight (0.1)",
+        "evidence": "$18,200 = recommendation.securities[1].sizing.dollars (18,200); 10% = recommendation.securities[1].sizing.weight (0.1)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -797,7 +185,7 @@
       {
         "claim": "[AAPL rationale] Estimated tax on the sale: $12,740.",
         "status": "supported",
-        "evidence": "$12,740 = recommendation.securities[8].tax_impact (12,740.2)",
+        "evidence": "$12,740 = recommendation.securities[1].tax_impact (12,740.2)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -821,7 +209,7 @@
       {
         "claim": "[AAPL risk summary] At the target size it could lose about $6,370 in a similar decline.",
         "status": "supported",
-        "evidence": "$6,370 = recommendation.securities[8].sizing.stress_loss_dollars (6,370)",
+        "evidence": "$6,370 = recommendation.securities[1].sizing.stress_loss_dollars (6,370)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -833,7 +221,7 @@
       {
         "claim": "[AAPL exposure notes] Today you hold 100% in AAPL, counting what sits inside your funds.",
         "status": "supported",
-        "evidence": "100% = recommendation.securities[4].sizing.staging_plan[0].month (1)",
+        "evidence": "100% = proposal.round (1)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -845,7 +233,7 @@
       {
         "claim": "[AAPL sizing] 2.8 months of expenses",
         "status": "supported",
-        "evidence": "2.8 months = recommendation.securities[8].sizing.months_of_expenses (2.8)",
+        "evidence": "2.8 months = recommendation.securities[1].sizing.months_of_expenses (2.8)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -857,7 +245,7 @@
       {
         "claim": "[AAPL sizing] could lose about $6,370 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$6,370 = recommendation.securities[8].sizing.stress_loss_dollars (6,370)",
+        "evidence": "$6,370 = recommendation.securities[1].sizing.stress_loss_dollars (6,370)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -867,9 +255,21 @@
         }
       },
       {
-        "claim": "[AAPL sizing] 10% of dollars but 34% of portfolio risk",
+        "claim": "[AAPL sizing] 10% of dollars but 19% of portfolio risk",
         "status": "supported",
-        "evidence": "10% = recommendation.securities[8].sizing.weight (0.1); 34% = recommendation.securities[8].sizing.risk_contribution (0.3448)",
+        "evidence": "10% = recommendation.securities[1].sizing.weight (0.1); 19% = recommendation.securities[1].sizing.risk_contribution (0.189)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] capped at $18,200 by exposure cap",
+        "status": "supported",
+        "evidence": "$18,200 = recommendation.securities[1].sizing.dollars (18,200)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -891,9 +291,9 @@
         }
       },
       {
-        "claim": "Expected return 0.27% and volatility 6.54%",
+        "claim": "Expected return 4.17% and volatility 12.36%",
         "status": "supported",
-        "evidence": "optimizer: 0.27% / 6.54%",
+        "evidence": "optimizer: 4.17% / 12.36%",
         "source": {
           "name": "verifier",
           "url": null,
@@ -903,9 +303,9 @@
         }
       },
       {
-        "claim": "Scenario loss $31,472",
+        "claim": "Scenario loss $38,038",
         "status": "supported",
-        "evidence": "risk review (2022): $31,472",
+        "evidence": "risk review (2022): $38,038",
         "source": {
           "name": "verifier",
           "url": null,
@@ -951,9 +351,9 @@
         }
       },
       {
-        "claim": "BSV: sizing panel is for BSV",
+        "claim": "VXUS: sizing panel is for VXUS",
         "status": "supported",
-        "evidence": "sizing.ticker = BSV",
+        "evidence": "sizing.ticker = VXUS",
         "source": {
           "name": "verifier",
           "url": null,
@@ -963,9 +363,9 @@
         }
       },
       {
-        "claim": "BSV: action 'buy' matches a proposed buy",
+        "claim": "VXUS: action 'buy' matches a proposed buy",
         "status": "supported",
-        "evidence": "buy $29,139 in taxable-1",
+        "evidence": "buy $109,200 in taxable-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -975,55 +375,7 @@
         }
       },
       {
-        "claim": "BSV: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BSV: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VWOB: sizing panel is for VWOB",
-        "status": "supported",
-        "evidence": "sizing.ticker = VWOB",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VWOB: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $27,458 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VWOB: account taxable-1 matches the trade",
+        "claim": "VXUS: account taxable-1 matches the trade",
         "status": "supported",
         "evidence": "trade account(s): taxable-1",
         "source": {
@@ -1035,295 +387,7 @@
         }
       },
       {
-        "claim": "VWOB: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VGLT: sizing panel is for VGLT",
-        "status": "supported",
-        "evidence": "sizing.ticker = VGLT",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VGLT: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $23,445 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VGLT: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VGLT: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VCIT: sizing panel is for VCIT",
-        "status": "supported",
-        "evidence": "sizing.ticker = VCIT",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VCIT: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $18,808 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VCIT: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VCIT: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "XLF: sizing panel is for XLF",
-        "status": "supported",
-        "evidence": "sizing.ticker = XLF",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "XLF: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $9,129 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "XLF: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "XLF: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SCHF: sizing panel is for SCHF",
-        "status": "supported",
-        "evidence": "sizing.ticker = SCHF",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SCHF: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $6,591 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SCHF: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SCHF: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VEA: sizing panel is for VEA",
-        "status": "supported",
-        "evidence": "sizing.ticker = VEA",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VEA: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $6,591 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VEA: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VEA: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BCI: sizing panel is for BCI",
-        "status": "supported",
-        "evidence": "sizing.ticker = BCI",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BCI: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $3,782 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BCI: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BCI: recommendation cites a source",
+        "claim": "VXUS: recommendation cites a source",
         "status": "supported",
         "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
         "source": {
@@ -1412,7 +476,7 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 117/117 claims and checks",
+      "title": "Verified 39/39 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

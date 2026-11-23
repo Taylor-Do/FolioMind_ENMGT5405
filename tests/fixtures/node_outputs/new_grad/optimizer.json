@@ -14,48 +14,21 @@
       },
       {
         "account_id": "taxable-1",
-        "ticker": "BSV",
+        "ticker": "VFIFX",
         "action": "buy",
-        "dollars": 516.25,
-        "shares": 5.1625,
+        "dollars": 1108.22,
+        "shares": 20.1495,
         "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; BSV becomes 11.2% of your whole portfolio."
+        "rationale": "Buy in taxable-1; VFIFX becomes 40.0% of your whole portfolio."
       },
       {
         "account_id": "taxable-1",
-        "ticker": "VWOB",
+        "ticker": "VTI",
         "action": "buy",
-        "dollars": 897.22,
-        "shares": 8.9722,
+        "dollars": 2341.78,
+        "shares": 8.0751,
         "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; VWOB becomes 18.1% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "VGLT",
-        "action": "buy",
-        "dollars": 856.08,
-        "shares": 15.0189,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; VGLT becomes 17.0% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "VCIT",
-        "action": "buy",
-        "dollars": 177.4,
-        "shares": 2.1901,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; VCIT becomes 4.4% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "BCI",
-        "action": "buy",
-        "dollars": 150.25,
-        "shares": 1.5025,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; BCI becomes 2.5% of your whole portfolio."
+        "rationale": "Buy in taxable-1; VTI becomes 60.0% of your whole portfolio."
       },
       {
         "account_id": "roth-1",
@@ -68,117 +41,42 @@
       },
       {
         "account_id": "roth-1",
-        "ticker": "BSV",
-        "action": "buy",
-        "dollars": 305.77,
-        "shares": 3.0577,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in roth-1; BSV becomes 11.2% of your whole portfolio."
-      },
-      {
-        "account_id": "roth-1",
-        "ticker": "VWOB",
-        "action": "buy",
-        "dollars": 404.47,
-        "shares": 4.0447,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in roth-1; VWOB becomes 18.1% of your whole portfolio."
-      },
-      {
-        "account_id": "roth-1",
-        "ticker": "VGLT",
-        "action": "buy",
-        "dollars": 365.18,
-        "shares": 6.4067,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in roth-1; VGLT becomes 17.0% of your whole portfolio."
-      },
-      {
-        "account_id": "roth-1",
-        "ticker": "VCIT",
-        "action": "buy",
-        "dollars": 151.5,
-        "shares": 1.8704,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in roth-1; VCIT becomes 4.4% of your whole portfolio."
-      },
-      {
-        "account_id": "401k-1",
         "ticker": "VFIFX",
-        "action": "sell",
-        "dollars": 3300.0,
-        "shares": 60.0,
+        "action": "buy",
+        "dollars": 295.78,
+        "shares": 5.3778,
         "est_tax_cost": 0.0,
-        "rationale": "Sell all VFIFX in 401k-1; no tax in this account."
+        "rationale": "Buy in roth-1; VFIFX becomes 40.0% of your whole portfolio."
       },
       {
-        "account_id": "401k-1",
-        "ticker": "BSV",
+        "account_id": "roth-1",
+        "ticker": "VTI",
         "action": "buy",
-        "dollars": 499.96,
-        "shares": 4.9996,
+        "dollars": 1234.22,
+        "shares": 4.2559,
         "est_tax_cost": 0.0,
-        "rationale": "Buy in 401k-1; BSV becomes 11.2% of your whole portfolio."
-      },
-      {
-        "account_id": "401k-1",
-        "ticker": "VWOB",
-        "action": "buy",
-        "dollars": 829.92,
-        "shares": 8.2992,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in 401k-1; VWOB becomes 18.1% of your whole portfolio."
-      },
-      {
-        "account_id": "401k-1",
-        "ticker": "VGLT",
-        "action": "buy",
-        "dollars": 781.83,
-        "shares": 13.7163,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in 401k-1; VGLT becomes 17.0% of your whole portfolio."
-      },
-      {
-        "account_id": "401k-1",
-        "ticker": "VCIT",
-        "action": "buy",
-        "dollars": 184.35,
-        "shares": 2.2759,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in 401k-1; VCIT becomes 4.4% of your whole portfolio."
-      },
-      {
-        "account_id": "401k-1",
-        "ticker": "BCI",
-        "action": "buy",
-        "dollars": 148.81,
-        "shares": 1.4881,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in 401k-1; BCI becomes 2.5% of your whole portfolio."
+        "rationale": "Buy in roth-1; VTI becomes 60.0% of your whole portfolio."
       }
     ],
     "target_weights": {
-      "VTI": 0.2959,
-      "BSV": 0.1124,
-      "VWOB": 0.1813,
-      "VGLT": 0.1703,
-      "VCIT": 0.0436,
-      "BCI": 0.0254,
-      "CASH": 0.171
+      "VFIFX": 0.4,
+      "VTI": 0.6
     },
-    "expected_return": 0.007054,
-    "expected_volatility": 0.066005,
-    "turnover": 1.237159,
+    "expected_return": 0.044383,
+    "expected_volatility": 0.150221,
+    "turnover": 0.846939,
     "total_tax_cost": 173.1,
-    "binding_constraints": [],
+    "binding_constraints": [
+      "default-fund-cap"
+    ],
     "relaxed_constraints": [],
     "notes": [
       "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
       "Expected return is the Black-Litterman excess return over cash, with 1 agent view(s).",
-      "Assumed market inputs (illustrative, not market data): prices for AAPL, QQQ, VFIFX, VTI, SPYM, VEA, BSV, VWOB, CLIP, VGSH, VGLT, VCIT, SCYB, VTES, SCHP, SCHH, BCI, XLK, XLF, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "Assumed market inputs (illustrative, not market data): prices for AAPL, QQQ, VFIFX, VTI; covariance and CVaR scenarios (not enough price history for all tickers).",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
       "deposit: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, dd-2022 satisfied, aapl-cap satisfied, risk-cap-AAPL satisfied, default-stock-cap satisfied, default-fund-cap satisfied."
+      "Constraints: dd satisfied, dd-2022 satisfied, aapl-cap satisfied, risk-cap-AAPL satisfied, default-fund-cap binding."
     ],
     "sources": [
       {
@@ -272,19 +170,17 @@
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Proposal round 1: 17 trade(s), expected excess return 0.7%, volatility 6.6%",
+      "title": "Proposal round 1: 6 trade(s), expected excess return 4.4%, volatility 15.0%",
       "detail": "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
       "tickers": [
         "AAPL",
-        "BCI",
-        "BSV",
         "QQQ",
-        "VCIT",
         "VFIFX",
-        "VGLT",
-        "VWOB"
+        "VTI"
       ],
-      "constraint_ids": [],
+      "constraint_ids": [
+        "default-fund-cap"
+      ],
       "sources": [
         {
           "name": "optimizer_agent",
@@ -299,7 +195,7 @@
       "agent": "optimizer",
       "severity": "warning",
       "title": "Optimizer used assumed market inputs",
-      "detail": "prices for AAPL, QQQ, VFIFX, VTI, SPYM, VEA, BSV, VWOB, CLIP, VGSH, VGLT, VCIT, SCYB, VTES, SCHP, SCHH, BCI, XLK, XLF, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
+      "detail": "prices for AAPL, QQQ, VFIFX, VTI; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

@@ -14,105 +14,36 @@
       },
       {
         "account_id": "taxable-1",
-        "ticker": "SCHF",
+        "ticker": "VXUS",
         "action": "buy",
-        "dollars": 6590.83,
-        "shares": 65.9083,
+        "dollars": 109200.0,
+        "shares": 1654.5455,
         "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; SCHF becomes 3.6% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "VEA",
-        "action": "buy",
-        "dollars": 6590.82,
-        "shares": 65.9082,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; VEA becomes 3.6% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "BSV",
-        "action": "buy",
-        "dollars": 29139.44,
-        "shares": 291.3944,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; BSV becomes 16.0% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "VWOB",
-        "action": "buy",
-        "dollars": 27457.66,
-        "shares": 274.5766,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; VWOB becomes 15.1% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "VGLT",
-        "action": "buy",
-        "dollars": 23444.84,
-        "shares": 411.313,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; VGLT becomes 12.9% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "VCIT",
-        "action": "buy",
-        "dollars": 18807.74,
-        "shares": 232.1943,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; VCIT becomes 10.3% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "BCI",
-        "action": "buy",
-        "dollars": 3781.57,
-        "shares": 37.8157,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; BCI becomes 2.1% of your whole portfolio."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "XLF",
-        "action": "buy",
-        "dollars": 9129.39,
-        "shares": 91.2939,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy in taxable-1; XLF becomes 5.0% of your whole portfolio."
+        "rationale": "Buy in taxable-1; VXUS becomes 60.0% of your whole portfolio."
       }
     ],
     "target_weights": {
       "AAPL": 0.1,
-      "SCHF": 0.0362,
-      "VEA": 0.0362,
-      "BSV": 0.1601,
-      "VWOB": 0.1509,
-      "VGLT": 0.1288,
-      "VCIT": 0.1033,
-      "BCI": 0.0208,
-      "XLF": 0.0502,
-      "CASH": 0.2135
+      "VXUS": 0.6,
+      "CASH": 0.3
     },
-    "expected_return": 0.002736,
-    "expected_volatility": 0.065433,
-    "turnover": 1.471111,
+    "expected_return": 0.041749,
+    "expected_volatility": 0.12362,
+    "turnover": 1.384615,
     "total_tax_cost": 12740.24,
     "binding_constraints": [
       "employer-cap",
-      "risk-cap-AAPL"
+      "risk-cap-AAPL",
+      "default-fund-cap"
     ],
     "relaxed_constraints": [],
     "notes": [
       "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
       "Expected return is the Black-Litterman excess return over cash, with 1 agent view(s).",
-      "Assumed market inputs (illustrative, not market data): prices for AAPL, SCHF, SPYM, VEA, BSV, VWOB, CLIP, VGSH, VGLT, VCIT, SCYB, VTES, SCHP, SCHH, BCI, XLK, XLF, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "Assumed market inputs (illustrative, not market data): prices for AAPL, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
       "$21,000 of investable cash is moved into taxable-1 to be invested.",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, dd-2022 satisfied, employer-cap binding, risk-cap-AAPL binding, default-stock-cap satisfied, default-fund-cap satisfied."
+      "Constraints: dd satisfied, dd-2022 satisfied, employer-cap binding, risk-cap-AAPL binding, default-fund-cap binding."
     ],
     "sources": [
       {
@@ -199,22 +130,16 @@
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Proposal round 1: 9 trade(s), expected excess return 0.3%, volatility 6.5%",
+      "title": "Proposal round 1: 2 trade(s), expected excess return 4.2%, volatility 12.4%",
       "detail": "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
       "tickers": [
         "AAPL",
-        "BCI",
-        "BSV",
-        "SCHF",
-        "VCIT",
-        "VEA",
-        "VGLT",
-        "VWOB",
-        "XLF"
+        "VXUS"
       ],
       "constraint_ids": [
         "employer-cap",
-        "risk-cap-AAPL"
+        "risk-cap-AAPL",
+        "default-fund-cap"
       ],
       "sources": [
         {
@@ -230,7 +155,7 @@
       "agent": "optimizer",
       "severity": "warning",
       "title": "Optimizer used assumed market inputs",
-      "detail": "prices for AAPL, SCHF, SPYM, VEA, BSV, VWOB, CLIP, VGSH, VGLT, VCIT, SCYB, VTES, SCHP, SCHH, BCI, XLK, XLF, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
+      "detail": "prices for AAPL, VXUS; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

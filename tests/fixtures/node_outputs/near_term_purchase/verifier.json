@@ -3,9 +3,9 @@
     "passed": true,
     "checks": [
       {
-        "claim": "[summary] Proposed: buy $567 of VGLT in taxable-1.",
+        "claim": "[summary] Proposed: buy $690 of VXUS in taxable-1.",
         "status": "supported",
-        "evidence": "$567 = recommendation.securities[0].sizing.dollars (567.43)",
+        "evidence": "$690 = recommendation.securities[0].sizing.dollars (689.65)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "[summary] Expected return above cash is 2.2% a year with 9.6% volatility.",
+        "claim": "[summary] Expected return above cash is 3.7% a year with 9.5% volatility.",
         "status": "supported",
-        "evidence": "2.2% = recommendation.securities[0].sizing.weight (0.022252); 9.6% = proposal.expected_volatility (0.095748)",
+        "evidence": "3.7% = proposal.expected_return (0.036701); 9.5% = proposal.expected_volatility (0.094919)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,9 @@
         }
       },
       {
-        "claim": "[summary] In a 2022-style decline the portfolio could lose about $3,812 (15.0%).",
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $3,824 (15.0%).",
         "status": "supported",
-        "evidence": "$3,812 = risk_post.stress_test.portfolio_loss_dollars (3,812.35); 15.0% = risk_post.max_drawdown (0.149509)",
+        "evidence": "$3,824 = risk_post.stress_test.portfolio_loss_dollars (3,824.32); 15.0% = risk_post.max_drawdown (0.14998)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -39,9 +39,9 @@
         }
       },
       {
-        "claim": "[summary] Costs: turnover 2.2%, estimated tax $0.",
+        "claim": "[summary] Costs: turnover 2.7%, estimated tax $0.",
         "status": "supported",
-        "evidence": "$0 = recommendation.securities[0].sizing.weight (0.022252); 2.2% = recommendation.securities[0].sizing.weight (0.022252)",
+        "evidence": "$0 = recommendation.securities[0].sizing.weight (0.027045); 2.7% = recommendation.securities[0].sizing.weight (0.027045)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -53,7 +53,7 @@
       {
         "claim": "[tradeoffs[0]] Limited by your rule to lose at most 15% in a 2022-style decline.",
         "status": "supported",
-        "evidence": "15% = risk_post.max_drawdown (0.149509)",
+        "evidence": "15% = risk_post.max_drawdown (0.14998)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -63,9 +63,9 @@
         }
       },
       {
-        "claim": "[VGLT rationale] Buy $567 of VGLT in taxable-1.",
+        "claim": "[VXUS rationale] Buy $690 of VXUS in taxable-1.",
         "status": "supported",
-        "evidence": "$567 = recommendation.securities[0].sizing.dollars (567.43)",
+        "evidence": "$690 = recommendation.securities[0].sizing.dollars (689.65)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -75,9 +75,9 @@
         }
       },
       {
-        "claim": "[VGLT rationale] That brings VGLT (Vanguard Long-Term Treasury ETF) to $567, 2.2% of the portfolio.",
+        "claim": "[VXUS rationale] That brings VXUS (Vanguard Total International Stock ETF) to $690, 2.7% of the portfolio.",
         "status": "supported",
-        "evidence": "$567, = recommendation.securities[0].sizing.dollars (567.43); 2.2% = recommendation.securities[0].sizing.weight (0.022252)",
+        "evidence": "$690, = recommendation.securities[0].sizing.dollars (689.65); 2.7% = recommendation.securities[0].sizing.weight (0.027045)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -87,9 +87,9 @@
         }
       },
       {
-        "claim": "[VGLT rationale] The size is set by your rule to lose at most 15% in a 2022-style decline.",
+        "claim": "[VXUS rationale] The size is set by your rule to lose at most 15% in a 2022-style decline.",
         "status": "supported",
-        "evidence": "15% = risk_post.max_drawdown (0.149509)",
+        "evidence": "15% = risk_post.max_drawdown (0.14998)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -99,9 +99,9 @@
         }
       },
       {
-        "claim": "[VGLT risk summary] In the 2022 decline VGLT fell about 33%.",
+        "claim": "[VXUS risk summary] In the 2022 decline VXUS fell about 29%.",
         "status": "supported",
-        "evidence": "33% = risk_post.stress_test.per_ticker_loss.VGLT (0.33)",
+        "evidence": "29% = risk_post.stress_test.per_ticker_loss.VXUS (0.29)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -111,9 +111,9 @@
         }
       },
       {
-        "claim": "[VGLT risk summary] At the target size it could lose about $187 in a similar decline.",
+        "claim": "[VXUS risk summary] At the target size it could lose about $200 in a similar decline.",
         "status": "supported",
-        "evidence": "$187 = recommendation.securities[0].sizing.stress_loss_dollars (187.25)",
+        "evidence": "$200 = recommendation.securities[0].sizing.stress_loss_dollars (200)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -123,9 +123,9 @@
         }
       },
       {
-        "claim": "[VGLT sizing] 0.1 months of expenses",
+        "claim": "[VXUS sizing] 0.2 months of expenses",
         "status": "supported",
-        "evidence": "0.1 months = recommendation.securities[0].sizing.months_of_expenses (0.14)",
+        "evidence": "0.2 months = recommendation.securities[0].sizing.months_of_expenses (0.17)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -135,9 +135,9 @@
         }
       },
       {
-        "claim": "[VGLT sizing] could lose about $187 in a 2022-style decline",
+        "claim": "[VXUS sizing] could lose about $200 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$187 = recommendation.securities[0].sizing.stress_loss_dollars (187.25)",
+        "evidence": "$200 = recommendation.securities[0].sizing.stress_loss_dollars (200)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -147,9 +147,9 @@
         }
       },
       {
-        "claim": "[VGLT sizing] 2% of dollars but 0% of portfolio risk",
+        "claim": "[VXUS sizing] 3% of dollars but 4% of portfolio risk",
         "status": "supported",
-        "evidence": "2% = recommendation.securities[0].sizing.weight (0.022252); 0% = recommendation.securities[0].sizing.current_dollars (0)",
+        "evidence": "3% = recommendation.securities[0].sizing.weight (0.027045); 4% = recommendation.securities[0].sizing.risk_contribution (0.0418)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -171,9 +171,9 @@
         }
       },
       {
-        "claim": "Expected return 2.22% and volatility 9.57%",
+        "claim": "Expected return 3.67% and volatility 9.49%",
         "status": "supported",
-        "evidence": "optimizer: 2.22% / 9.57%",
+        "evidence": "optimizer: 3.67% / 9.49%",
         "source": {
           "name": "verifier",
           "url": null,
@@ -183,9 +183,9 @@
         }
       },
       {
-        "claim": "Scenario loss $3,812",
+        "claim": "Scenario loss $3,824",
         "status": "supported",
-        "evidence": "risk review (2022): $3,812",
+        "evidence": "risk review (2022): $3,824",
         "source": {
           "name": "verifier",
           "url": null,
@@ -231,9 +231,9 @@
         }
       },
       {
-        "claim": "VGLT: sizing panel is for VGLT",
+        "claim": "VXUS: sizing panel is for VXUS",
         "status": "supported",
-        "evidence": "sizing.ticker = VGLT",
+        "evidence": "sizing.ticker = VXUS",
         "source": {
           "name": "verifier",
           "url": null,
@@ -243,9 +243,9 @@
         }
       },
       {
-        "claim": "VGLT: action 'buy' matches a proposed buy",
+        "claim": "VXUS: action 'buy' matches a proposed buy",
         "status": "supported",
-        "evidence": "buy $567 in taxable-1",
+        "evidence": "buy $690 in taxable-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -255,7 +255,7 @@
         }
       },
       {
-        "claim": "VGLT: account taxable-1 matches the trade",
+        "claim": "VXUS: account taxable-1 matches the trade",
         "status": "supported",
         "evidence": "trade account(s): taxable-1",
         "source": {
@@ -267,7 +267,7 @@
         }
       },
       {
-        "claim": "VGLT: recommendation cites a source",
+        "claim": "VXUS: recommendation cites a source",
         "status": "supported",
         "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
         "source": {

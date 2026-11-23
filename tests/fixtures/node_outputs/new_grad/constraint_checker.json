@@ -7,28 +7,28 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $17,353 vs required emergency fund $19,200 (already short by $2,700; the proposal must not draw it down) [hard]"
+        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $16,500 vs required emergency fund $19,200 (already short by $2,700; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "deposit",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve $4,000 for the June 2027 security deposit: Liquid cash after trades $17,353 vs required emergency fund + near-term purchases $23,200 (already short by $6,700; the proposal must not draw it down) [hard]"
+        "detail": "Reserve $4,000 for the June 2027 security deposit: Liquid cash after trades $16,500 vs required emergency fund + near-term purchases $23,200 (already short by $6,700; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 30% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 6.9% vs limit 30.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Portfolio should not lose more than 30% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 14.6% vs limit 30.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "aapl-cap",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep employer stock under 10% (look-through): AAPL look-through weight 2.0% vs cap 10.0% [soft]"
+        "detail": "Keep employer stock under 10% (look-through): AAPL look-through weight 4.0% vs cap 10.0% [soft]"
       }
     ]
   },

@@ -1,30 +1,30 @@
 {
   "recommendation": {
-    "headline": "Rebalance: buy VGLT",
-    "summary": "Proposed: buy $567 of VGLT in taxable-1. Expected return above cash is 2.2% a year with 9.6% volatility. In a 2022-style decline the portfolio could lose about $3,812 (15.0%). Costs: turnover 2.2%, estimated tax $0.",
+    "headline": "Rebalance: buy VXUS",
+    "summary": "Proposed: buy $690 of VXUS in taxable-1. Expected return above cash is 3.7% a year with 9.5% volatility. In a 2022-style decline the portfolio could lose about $3,824 (15.0%). Costs: turnover 2.7%, estimated tax $0.",
     "securities": [
       {
-        "ticker": "VGLT",
-        "name": "Vanguard Long-Term Treasury ETF",
+        "ticker": "VXUS",
+        "name": "Vanguard Total International Stock ETF",
         "action": "buy",
         "account_id": "taxable-1",
         "sizing": {
-          "ticker": "VGLT",
-          "dollars": 567.43,
-          "weight": 0.022252,
-          "months_of_expenses": 0.14,
-          "stress_loss_dollars": 187.25,
+          "ticker": "VXUS",
+          "dollars": 689.65,
+          "weight": 0.027045,
+          "months_of_expenses": 0.17,
+          "stress_loss_dollars": 200.0,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": "dd-2022",
-          "explanation": "0.1 months of expenses; could lose about $187 in a 2022-style decline; 2% of dollars but 0% of portfolio risk",
+          "explanation": "0.2 months of expenses; could lose about $200 in a 2022-style decline; 3% of dollars but 4% of portfolio risk",
           "current_dollars": 0.0,
-          "trade_dollars": 567.43,
-          "pct_of_investable": 0.0516,
+          "trade_dollars": 689.65,
+          "pct_of_investable": 0.0627,
           "near_optimal_range": [
             0.0,
-            587.85
+            742.29
           ],
-          "max_allowed_dollars": 567.43,
+          "max_allowed_dollars": 689.67,
           "waterfall": [
             {
               "name": "Investable cash",
@@ -34,33 +34,40 @@
               "binding": false
             },
             {
+              "name": "Respect the profile drawdown tolerance",
+              "cap_dollars": 9243.22,
+              "factor": "drawdown",
+              "constraint_id": "dd",
+              "binding": false
+            },
+            {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 10138.81,
+              "cap_dollars": 4910.11,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Respect the profile drawdown tolerance (2022 replay)",
-              "cap_dollars": 567.43,
+              "cap_dollars": 689.67,
               "factor": "optimizer",
               "constraint_id": "dd-2022",
               "binding": true
             }
           ],
-          "risk_contribution": 0.0006,
+          "risk_contribution": 0.0418,
           "size_by_confidence": {},
           "funding": [
             {
               "source": "cash",
               "account_id": "taxable-1",
-              "dollars": 567.42
+              "dollars": 689.66
             }
           ],
           "staging_plan": [
             {
               "month": 1,
-              "dollars": 567.43
+              "dollars": 689.65
             }
           ],
           "sources": [
@@ -80,14 +87,12 @@
             }
           ]
         },
-        "rationale": "Buy $567 of VGLT in taxable-1. That brings VGLT (Vanguard Long-Term Treasury ETF) to $567, 2.2% of the portfolio. Why not more? The size is set by your rule to lose at most 15% in a 2022-style decline.",
-        "risk_summary": "In the 2022 decline VGLT fell about 33%. At the target size it could lose about $187 in a similar decline.",
+        "rationale": "Buy $690 of VXUS in taxable-1. That brings VXUS (Vanguard Total International Stock ETF) to $690, 2.7% of the portfolio. It fills the international equity gap in your current holdings at low cost. Why not more? The size is set by your rule to lose at most 15% in a 2022-style decline.",
+        "risk_summary": "In the 2022 decline VXUS fell about 29%. At the target size it could lose about $200 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
         "peers": [
-          "TLT",
-          "SCHQ",
-          "SPTL"
+          "IXUS"
         ],
         "has_equity_report": false,
         "sources": [
@@ -131,33 +136,33 @@
     ],
     "target_weights": {
       "VTI": 0.5686,
-      "VGLT": 0.0223,
-      "CASH": 0.4091
+      "VXUS": 0.027,
+      "CASH": 0.4043
     },
-    "expected_return": 0.022154,
-    "expected_volatility": 0.095748,
-    "stress_loss_dollars": 3812.35,
+    "expected_return": 0.036701,
+    "expected_volatility": 0.094919,
+    "stress_loss_dollars": 3824.32,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $114,433 vs required emergency fund $24,000 [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $114,310 vs required emergency fund $24,000 [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 9.4% vs limit 15.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 9.5% vs limit 15.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "house",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve the home down payment: Liquid cash after trades $114,433 vs required emergency fund + near-term purchases $104,000 [hard]"
+        "detail": "Reserve the home down payment: Liquid cash after trades $114,310 vs required emergency fund + near-term purchases $104,000 [hard]"
       }
     ],
     "tradeoffs": [
@@ -190,9 +195,9 @@
       "agent": "advisor",
       "severity": "info",
       "title": "Recommendation explained (template)",
-      "detail": "Rebalance: buy VGLT",
+      "detail": "Rebalance: buy VXUS",
       "tickers": [
-        "VGLT"
+        "VXUS"
       ],
       "constraint_ids": [],
       "sources": [

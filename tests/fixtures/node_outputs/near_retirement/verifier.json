@@ -3,9 +3,9 @@
     "passed": true,
     "checks": [
       {
-        "claim": "[summary] Proposed: sell $34,364 of BND in taxable-1",
+        "claim": "[summary] Proposed: sell $3,480 of BND in taxable-1.",
         "status": "supported",
-        "evidence": "$34,364 = recommendation.securities[5].sizing.trade_dollars (-34,363.9)",
+        "evidence": "$3,480 = recommendation.securities[0].sizing.trade_dollars (-3,480)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "[summary] buy $15,223 of SPYM in taxable-1",
+        "claim": "[summary] Expected return above cash is 0.5% a year with 3.3% volatility.",
         "status": "supported",
-        "evidence": "$15,223 = recommendation.securities[1].sizing.dollars (15,223.2)",
+        "evidence": "0.5% = proposal.expected_return (0.004537); 3.3% = proposal.expected_volatility (0.033)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,9 @@
         }
       },
       {
-        "claim": "[summary] buy $11,422 of VEA in taxable-1",
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $9,955 (9.6%).",
         "status": "supported",
-        "evidence": "$11,422 = recommendation.securities[2].sizing.dollars (11,421.6)",
+        "evidence": "$9,955 = recommendation.securities[0].sizing.stress_loss_dollars (9,955.2); 9.6% = risk_post.max_drawdown (0.096)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -39,9 +39,9 @@
         }
       },
       {
-        "claim": "[summary] buy $25,175 of CLIP in taxable-1",
+        "claim": "[summary] Costs: turnover 3.4%, estimated tax $0.",
         "status": "supported",
-        "evidence": "$25,175 = recommendation.securities[0].sizing.dollars (25,174.6)",
+        "evidence": "$0 = recommendation.securities[0].sizing.max_allowed_dollars (0); 3.4% = proposal.turnover (0.033558)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -51,9 +51,9 @@
         }
       },
       {
-        "claim": "[summary] Expected return above cash is 1.2% a year with 4.9% volatility.",
+        "claim": "[BND rationale] Sell $3,480 of BND in taxable-1.",
         "status": "supported",
-        "evidence": "1.2% = proposal.expected_return (0.012083); 4.9% = proposal.expected_volatility (0.049475)",
+        "evidence": "$3,480 = recommendation.securities[0].sizing.trade_dollars (-3,480)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -63,489 +63,9 @@
         }
       },
       {
-        "claim": "[summary] In a 2022-style decline the portfolio could lose about $12,391 (11.9%).",
+        "claim": "[BND rationale] That leaves $62,220 of BND, 60% of the portfolio.",
         "status": "supported",
-        "evidence": "$12,391 = risk_post.stress_test.portfolio_loss_dollars (12,390.8); 11.9% = risk_post.max_drawdown (0.119486)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[summary] Costs: turnover 85.6%, estimated tax $0.",
-        "status": "supported",
-        "evidence": "$0 = recommendation.securities[0].sizing.weight (0.242764); 85.6% = proposal.turnover (0.855505)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[tradeoffs[0]] Limited by your rule to lose at most 12% in a 2022-style decline.",
-        "status": "supported",
-        "evidence": "12% = risk_post.max_drawdown (0.119486)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[CLIP rationale] Buy $25,175 of CLIP in taxable-1.",
-        "status": "supported",
-        "evidence": "$25,175 = recommendation.securities[0].sizing.dollars (25,174.6)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[CLIP rationale] That brings CLIP (Global X 1-3 Month T-Bill ETF) to $25,175, 24.3% of the portfolio.",
-        "status": "supported",
-        "evidence": "$25,175, = recommendation.securities[0].sizing.dollars (25,174.6); 24.3% = recommendation.securities[0].sizing.weight (0.242764); 3 Month = recommendation.securities[1].sizing.months_of_expenses (3.38)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[CLIP risk summary] In the 2022 decline CLIP fell about 0%.",
-        "status": "supported",
-        "evidence": "0% = recommendation.securities[0].sizing.stress_loss_dollars (0)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[CLIP risk summary] At the target size it could lose about $0 in a similar decline.",
-        "status": "supported",
-        "evidence": "$0 = recommendation.securities[0].sizing.weight (0.242764)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[CLIP sizing] 5.6 months of expenses",
-        "status": "supported",
-        "evidence": "5.6 months = recommendation.securities[0].sizing.months_of_expenses (5.59)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[CLIP sizing] could lose about $0 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$0 = recommendation.securities[0].sizing.weight (0.242764)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[CLIP sizing] 24% of dollars but 0% of portfolio risk",
-        "status": "supported",
-        "evidence": "24% = recommendation.securities[0].sizing.weight (0.242764); 0% = recommendation.securities[0].sizing.stress_loss_dollars (0)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SPYM rationale] Buy $15,223 of SPYM in taxable-1.",
-        "status": "supported",
-        "evidence": "$15,223 = recommendation.securities[1].sizing.dollars (15,223.2)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SPYM rationale] That brings SPYM (State Street SPDR Portfolio S&P 500 ETF) to $15,223, 14.7% of the portfolio.",
-        "status": "supported",
-        "evidence": "$15,223, = recommendation.securities[1].sizing.dollars (15,223.2); 14.7% = recommendation.securities[1].sizing.weight (0.1468)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SPYM risk summary] In the 2022 decline SPYM fell about 25%.",
-        "status": "supported",
-        "evidence": "25% = risk_post.stress_test.per_ticker_loss.SPYM (0.25)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SPYM risk summary] At the target size it could lose about $3,806 in a similar decline.",
-        "status": "supported",
-        "evidence": "$3,806 = recommendation.securities[1].sizing.stress_loss_dollars (3,805.79)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SPYM sizing] 3.4 months of expenses",
-        "status": "supported",
-        "evidence": "3.4 months = recommendation.securities[1].sizing.months_of_expenses (3.38)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SPYM sizing] could lose about $3,806 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$3,806 = recommendation.securities[1].sizing.stress_loss_dollars (3,805.79)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SPYM sizing] 15% of dollars but 46% of portfolio risk",
-        "status": "supported",
-        "evidence": "15% = recommendation.securities[1].sizing.weight (0.1468); 46% = recommendation.securities[1].sizing.risk_contribution (0.4605)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA rationale] Buy $11,422 of VEA in taxable-1.",
-        "status": "supported",
-        "evidence": "$11,422 = recommendation.securities[2].sizing.dollars (11,421.6)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA rationale] That brings VEA (Vanguard FTSE Developed Markets Index Fund ETF Shares) to $11,422, 11.0% of the portfolio.",
-        "status": "supported",
-        "evidence": "$11,422, = recommendation.securities[2].sizing.dollars (11,421.6); 11.0% = recommendation.securities[2].sizing.weight (0.110141)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA risk summary] In the 2022 decline VEA fell about 29%.",
-        "status": "supported",
-        "evidence": "29% = risk_post.stress_test.per_ticker_loss.VEA (0.29)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA risk summary] At the target size it could lose about $3,312 in a similar decline.",
-        "status": "supported",
-        "evidence": "$3,312 = recommendation.securities[2].sizing.stress_loss_dollars (3,312.27)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA sizing] 2.5 months of expenses",
-        "status": "supported",
-        "evidence": "2.5 months = recommendation.securities[2].sizing.months_of_expenses (2.54)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA sizing] could lose about $3,312 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$3,312 = recommendation.securities[2].sizing.stress_loss_dollars (3,312.27)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[VEA sizing] 11% of dollars but 34% of portfolio risk",
-        "status": "supported",
-        "evidence": "11% = recommendation.securities[2].sizing.weight (0.110141); 34% = recommendation.securities[2].sizing.risk_contribution (0.3444)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCYB rationale] Buy $1,735 of SCYB in taxable-1.",
-        "status": "supported",
-        "evidence": "$1,735 = recommendation.securities[3].sizing.dollars (1,735.42)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCYB rationale] That brings SCYB (Schwab High Yield Bond ETF) to $1,735, 1.7% of the portfolio.",
-        "status": "supported",
-        "evidence": "$1,735, = recommendation.securities[3].sizing.dollars (1,735.42); 1.7% = recommendation.securities[3].sizing.weight (0.016735)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCYB rationale] The size is set by your rule to lose at most 12% in a 2022-style decline.",
-        "status": "supported",
-        "evidence": "12% = risk_post.max_drawdown (0.119486)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCYB risk summary] In the 2022 decline SCYB fell about 15%.",
-        "status": "supported",
-        "evidence": "15% = recommendation.securities[1].sizing.weight (0.1468)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCYB risk summary] At the target size it could lose about $260 in a similar decline.",
-        "status": "supported",
-        "evidence": "$260 = recommendation.securities[3].sizing.stress_loss_dollars (260.31)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCYB sizing] 0.4 months of expenses",
-        "status": "supported",
-        "evidence": "0.4 months = recommendation.securities[3].sizing.months_of_expenses (0.39)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCYB sizing] could lose about $260 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$260 = recommendation.securities[3].sizing.stress_loss_dollars (260.31)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[SCYB sizing] 2% of dollars but 2% of portfolio risk",
-        "status": "supported",
-        "evidence": "2% = recommendation.securities[3].sizing.weight (0.016735); 2% = recommendation.securities[3].sizing.weight (0.016735)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI rationale] Buy $797 of BCI in taxable-1.",
-        "status": "supported",
-        "evidence": "$797 = recommendation.securities[4].sizing.dollars (797.14)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI rationale] That brings BCI (abrdn Bloomberg All Commodity Strategy K-1 Free ETF) to $797, 0.8% of the portfolio.",
-        "status": "supported",
-        "evidence": "$797, = recommendation.securities[4].sizing.dollars (797.14); 0.8% = recommendation.securities[4].sizing.weight (0.007687)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI risk summary] In the 2022 decline BCI fell about 0%.",
-        "status": "supported",
-        "evidence": "0% = recommendation.securities[4].sizing.stress_loss_dollars (0)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI risk summary] At the target size it could lose about $0 in a similar decline.",
-        "status": "supported",
-        "evidence": "$0 = recommendation.securities[4].sizing.weight (0.007687)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI sizing] 0.2 months of expenses",
-        "status": "supported",
-        "evidence": "0.2 months = recommendation.securities[4].sizing.months_of_expenses (0.18)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI sizing] could lose about $0 in a 2022-style decline",
-        "status": "supported",
-        "evidence": "$0 = recommendation.securities[4].sizing.weight (0.007687)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BCI sizing] 1% of dollars but 1% of portfolio risk",
-        "status": "supported",
-        "evidence": "1% = recommendation.securities[4].sizing.weight (0.007687); 1% = recommendation.securities[4].sizing.weight (0.007687)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BND rationale] Sell $34,364 of BND in taxable-1.",
-        "status": "supported",
-        "evidence": "$34,364 = recommendation.securities[5].sizing.trade_dollars (-34,363.9)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[BND rationale] That leaves $31,336 of BND, 30.2% of the portfolio.",
-        "status": "supported",
-        "evidence": "$31,336 = recommendation.securities[5].sizing.dollars (31,336.1); 30.2% = recommendation.securities[5].sizing.weight (0.30218)",
+        "evidence": "$62,220 = recommendation.securities[0].sizing.dollars (62,220); 60% = recommendation.securities[0].sizing.weight (0.6)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -557,7 +77,7 @@
       {
         "claim": "[BND risk summary] In the 2022 decline BND fell about 16%.",
         "status": "supported",
-        "evidence": "16% = recommendation.securities[5].sizing.risk_contribution (0.1601)",
+        "evidence": "16% = risk_post.stress_test.per_ticker_loss.BND (0.16)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -567,9 +87,9 @@
         }
       },
       {
-        "claim": "[BND risk summary] At the target size it could lose about $5,014 in a similar decline.",
+        "claim": "[BND risk summary] At the target size it could lose about $9,955 in a similar decline.",
         "status": "supported",
-        "evidence": "$5,014 = recommendation.securities[5].sizing.stress_loss_dollars (5,013.77)",
+        "evidence": "$9,955 = recommendation.securities[0].sizing.stress_loss_dollars (9,955.2)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -579,9 +99,9 @@
         }
       },
       {
-        "claim": "[BND sizing] 7.0 months of expenses",
+        "claim": "[BND sizing] 13.8 months of expenses",
         "status": "supported",
-        "evidence": "7.0 months = recommendation.securities[5].sizing.months_of_expenses (6.96)",
+        "evidence": "13.8 months = recommendation.securities[0].sizing.months_of_expenses (13.83)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -591,9 +111,9 @@
         }
       },
       {
-        "claim": "[BND sizing] could lose about $5,014 in a 2022-style decline",
+        "claim": "[BND sizing] could lose about $9,955 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$5,014 = recommendation.securities[5].sizing.stress_loss_dollars (5,013.77)",
+        "evidence": "$9,955 = recommendation.securities[0].sizing.stress_loss_dollars (9,955.2)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -603,9 +123,9 @@
         }
       },
       {
-        "claim": "[BND sizing] 30% of dollars but 16% of portfolio risk",
+        "claim": "[BND sizing] 60% of dollars but 100% of portfolio risk",
         "status": "supported",
-        "evidence": "30% = recommendation.securities[5].sizing.weight (0.30218); 16% = recommendation.securities[5].sizing.risk_contribution (0.1601)",
+        "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 100% = recommendation.securities[0].sizing.risk_contribution (1)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -627,9 +147,9 @@
         }
       },
       {
-        "claim": "Expected return 1.21% and volatility 4.95%",
+        "claim": "Expected return 0.45% and volatility 3.30%",
         "status": "supported",
-        "evidence": "optimizer: 1.21% / 4.95%",
+        "evidence": "optimizer: 0.45% / 3.30%",
         "source": {
           "name": "verifier",
           "url": null,
@@ -639,9 +159,9 @@
         }
       },
       {
-        "claim": "Scenario loss $12,391",
+        "claim": "Scenario loss $9,955",
         "status": "supported",
-        "evidence": "risk review (2022): $12,391",
+        "evidence": "risk review (2022): $9,955",
         "source": {
           "name": "verifier",
           "url": null,
@@ -687,246 +207,6 @@
         }
       },
       {
-        "claim": "CLIP: sizing panel is for CLIP",
-        "status": "supported",
-        "evidence": "sizing.ticker = CLIP",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "CLIP: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $25,175 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "CLIP: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "CLIP: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SPYM: sizing panel is for SPYM",
-        "status": "supported",
-        "evidence": "sizing.ticker = SPYM",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SPYM: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $15,223 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SPYM: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SPYM: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VEA: sizing panel is for VEA",
-        "status": "supported",
-        "evidence": "sizing.ticker = VEA",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VEA: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $11,422 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VEA: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "VEA: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SCYB: sizing panel is for SCYB",
-        "status": "supported",
-        "evidence": "sizing.ticker = SCYB",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SCYB: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $1,735 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SCYB: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "SCYB: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BCI: sizing panel is for BCI",
-        "status": "supported",
-        "evidence": "sizing.ticker = BCI",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BCI: action 'buy' matches a proposed buy",
-        "status": "supported",
-        "evidence": "buy $797 in taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BCI: account taxable-1 matches the trade",
-        "status": "supported",
-        "evidence": "trade account(s): taxable-1",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "BCI: recommendation cites a source",
-        "status": "supported",
-        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
         "claim": "BND: sizing panel is for BND",
         "status": "supported",
         "evidence": "sizing.ticker = BND",
@@ -941,7 +221,7 @@
       {
         "claim": "BND: action 'trim' matches a proposed sell",
         "status": "supported",
-        "evidence": "sell $34,364 in taxable-1",
+        "evidence": "sell $3,480 in taxable-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -980,7 +260,7 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 81/81 claims and checks",
+      "title": "Verified 21/21 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

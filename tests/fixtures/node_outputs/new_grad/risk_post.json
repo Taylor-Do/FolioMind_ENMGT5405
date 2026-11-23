@@ -1,23 +1,19 @@
 {
   "risk_post": {
     "stage": "post",
-    "annual_volatility": 0.064636,
-    "var_95": 0.006697,
-    "cvar_95": 0.008399,
-    "max_drawdown": 0.178634,
+    "annual_volatility": 0.150221,
+    "var_95": 0.015565,
+    "cvar_95": 0.01952,
+    "max_drawdown": 0.246,
     "beta": null,
     "sharpe": null,
     "stress_test": {
       "scenario": "2022",
-      "portfolio_loss": 0.178634,
-      "portfolio_loss_dollars": 2100.73,
+      "portfolio_loss": 0.246,
+      "portfolio_loss_dollars": 2892.96,
       "per_ticker_loss": {
-        "VTI": 0.25,
-        "BSV": 0.16,
-        "VWOB": 0.12,
-        "VGLT": 0.33,
-        "VCIT": 0.2,
-        "BCI": 0.0
+        "VFIFX": 0.24,
+        "VTI": 0.25
       }
     },
     "suitability": {
@@ -32,15 +28,11 @@
       {
         "agent": "risk",
         "severity": "info",
-        "title": "Proposal: volatility 6.5%/yr, 1-day VaR 0.7%, 2022 loss 18% ($2,101) (estimated)",
-        "detail": "Historical max drawdown 18%.",
+        "title": "Proposal: volatility 15.0%/yr, 1-day VaR 1.6%, 2022 loss 25% ($2,893) (estimated)",
+        "detail": "Historical max drawdown 25%.",
         "tickers": [
-          "BCI",
-          "BSV",
-          "VCIT",
-          "VGLT",
-          "VTI",
-          "VWOB"
+          "VFIFX",
+          "VTI"
         ],
         "constraint_ids": [],
         "sources": [
@@ -85,7 +77,7 @@
         "agent": "risk",
         "severity": "info",
         "title": "Some risk figures are estimates",
-        "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for VTI, BSV, VWOB, VGLT, VCIT, BCI are asset-class estimates.",
+        "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for VFIFX, VTI are asset-class estimates.",
         "tickers": [],
         "constraint_ids": [],
         "sources": [
@@ -172,15 +164,11 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Proposal: volatility 6.5%/yr, 1-day VaR 0.7%, 2022 loss 18% ($2,101) (estimated)",
-      "detail": "Historical max drawdown 18%.",
+      "title": "Proposal: volatility 15.0%/yr, 1-day VaR 1.6%, 2022 loss 25% ($2,893) (estimated)",
+      "detail": "Historical max drawdown 25%.",
       "tickers": [
-        "BCI",
-        "BSV",
-        "VCIT",
-        "VGLT",
-        "VTI",
-        "VWOB"
+        "VFIFX",
+        "VTI"
       ],
       "constraint_ids": [],
       "sources": [
@@ -225,7 +213,7 @@
       "agent": "risk",
       "severity": "info",
       "title": "Some risk figures are estimates",
-      "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for VTI, BSV, VWOB, VGLT, VCIT, BCI are asset-class estimates.",
+      "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for VFIFX, VTI are asset-class estimates.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

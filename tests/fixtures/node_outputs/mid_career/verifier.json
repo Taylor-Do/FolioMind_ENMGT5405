@@ -39,9 +39,9 @@
         }
       },
       {
-        "claim": "[summary] Expected return above cash is 2.8% a year with 12.0% volatility.",
+        "claim": "[summary] Expected return above cash is 3.2% a year with 11.8% volatility.",
         "status": "supported",
-        "evidence": "2.8% = proposal.expected_return (0.027855); 12.0% = proposal.expected_volatility (0.120373)",
+        "evidence": "3.2% = proposal.expected_return (0.031723); 11.8% = proposal.expected_volatility (0.118258)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -53,7 +53,7 @@
       {
         "claim": "[summary] In a 2022-style decline the portfolio could lose about $23,632 (19.9%).",
         "status": "supported",
-        "evidence": "$23,632 = risk_post.stress_test.portfolio_loss_dollars (23,632); 19.9% = risk_post.max_drawdown (0.198675)",
+        "evidence": "$23,632 = risk_post.stress_test.portfolio_loss_dollars (23,631.9); 19.9% = risk_post.max_drawdown (0.198675)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -183,9 +183,9 @@
         }
       },
       {
-        "claim": "[MSFT sizing] 9% of dollars but 18% of portfolio risk",
+        "claim": "[MSFT sizing] 9% of dollars but 19% of portfolio risk",
         "status": "supported",
-        "evidence": "9% = recommendation.securities[0].sizing.weight (0.086418); 18% = recommendation.securities[0].sizing.risk_contribution (0.1848)",
+        "evidence": "9% = recommendation.securities[0].sizing.weight (0.086418); 19% = recommendation.securities[0].sizing.risk_contribution (0.186)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -305,7 +305,7 @@
       {
         "claim": "[NVDA sizing] 8% of dollars but 17% of portfolio risk",
         "status": "supported",
-        "evidence": "8% = recommendation.securities[1].sizing.weight (0.081294); 17% = recommendation.securities[1].sizing.risk_contribution (0.1727)",
+        "evidence": "8% = recommendation.securities[1].sizing.weight (0.081294); 17% = recommendation.securities[1].sizing.risk_contribution (0.1737)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -401,7 +401,7 @@
       {
         "claim": "[VTI sizing] 6% of dollars but 8% of portfolio risk",
         "status": "supported",
-        "evidence": "6% = recommendation.securities[2].sizing.weight (0.063163); 8% = recommendation.securities[2].sizing.risk_contribution (0.083)",
+        "evidence": "6% = recommendation.securities[2].sizing.weight (0.063163); 8% = recommendation.securities[2].sizing.risk_contribution (0.0815)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -435,9 +435,9 @@
         }
       },
       {
-        "claim": "Expected return 2.79% and volatility 12.04%",
+        "claim": "Expected return 3.17% and volatility 11.83%",
         "status": "supported",
-        "evidence": "optimizer: 2.79% / 12.04%",
+        "evidence": "optimizer: 3.17% / 11.83%",
         "source": {
           "name": "verifier",
           "url": null,

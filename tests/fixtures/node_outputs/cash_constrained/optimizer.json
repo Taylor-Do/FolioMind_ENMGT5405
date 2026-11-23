@@ -7,20 +7,20 @@
         "account_id": "taxable-1",
         "ticker": "VTI",
         "action": "sell",
-        "dollars": 349.16,
-        "shares": 1.204,
-        "est_tax_cost": 11.55,
-        "rationale": "Sell in taxable-1; VTI becomes 39.8% of your whole portfolio; estimated tax $12."
+        "dollars": 348.0,
+        "shares": 1.2,
+        "est_tax_cost": 11.51,
+        "rationale": "Sell in taxable-1; VTI becomes 40.0% of your whole portfolio; estimated tax $12."
       }
     ],
     "target_weights": {
-      "VTI": 0.398,
-      "CASH": 0.602
+      "VTI": 0.4,
+      "CASH": 0.6
     },
-    "expected_return": 0.015399,
-    "expected_volatility": 0.067012,
-    "turnover": 0.602,
-    "total_tax_cost": 11.55,
+    "expected_return": 0.024608,
+    "expected_volatility": 0.064,
+    "turnover": 0.6,
+    "total_tax_cost": 11.51,
     "binding_constraints": [
       "dd-2022"
     ],
@@ -28,9 +28,9 @@
     "notes": [
       "Objective: maximize risk-adjusted return (risk aversion 2.50; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated conservative tolerance.",
       "Expected return is the Black-Litterman excess return over cash, with 0 agent view(s).",
-      "Assumed market inputs (illustrative, not market data): prices for VTI, SCHF, SPYM, VEA, BSV, VWOB, CLIP, VGSH, VGLT, VCIT, SCYB, VTES, SCHP, SCHH, BCI, XLK, XLF, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "Assumed market inputs (illustrative, not market data): prices for VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, dd-2022 binding, default-stock-cap satisfied, default-fund-cap satisfied."
+      "Constraints: dd satisfied, dd-2022 binding, default-fund-cap satisfied."
     ],
     "sources": [
       {
@@ -89,7 +89,7 @@
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Proposal round 1: 1 trade(s), expected excess return 1.5%, volatility 6.7%",
+      "title": "Proposal round 1: 1 trade(s), expected excess return 2.5%, volatility 6.4%",
       "detail": "Objective: maximize risk-adjusted return (risk aversion 2.50; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated conservative tolerance.",
       "tickers": [
         "VTI"
@@ -111,7 +111,7 @@
       "agent": "optimizer",
       "severity": "warning",
       "title": "Optimizer used assumed market inputs",
-      "detail": "prices for VTI, SCHF, SPYM, VEA, BSV, VWOB, CLIP, VGSH, VGLT, VCIT, SCYB, VTES, SCHP, SCHH, BCI, XLK, XLF, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
+      "detail": "prices for VTI, VXUS; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

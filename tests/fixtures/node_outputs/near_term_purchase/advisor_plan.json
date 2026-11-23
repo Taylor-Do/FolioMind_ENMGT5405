@@ -5,43 +5,20 @@
       "Measure look-through exposure and hidden concentration",
       "Review current risk and set position caps",
       "Shortlist low-cost funds for exposure gaps",
-      "Deep-dive individual stocks: STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR",
       "Optimize from the current portfolio within your limits",
       "Risk review of the proposal (veto and re-solve if needed)",
       "Check every constraint, explain, and fact-check the explanation"
     ],
-    "tickers_to_research": [
-      "STGW",
-      "GEO",
-      "CXW",
-      "BGC",
-      "JXN",
-      "MPC",
-      "OVV",
-      "CROX",
-      "ANF",
-      "DAR"
-    ],
+    "tickers_to_research": [],
     "questions_for_user": []
   },
   "activity": [
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Plan drafted (rules): 7 steps",
-      "detail": "Review Casey (home buyer)'s portfolio for a 15-year horizon at moderate risk, within the stated limits. Stocks to research: STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR.",
-      "tickers": [
-        "STGW",
-        "GEO",
-        "CXW",
-        "BGC",
-        "JXN",
-        "MPC",
-        "OVV",
-        "CROX",
-        "ANF",
-        "DAR"
-      ],
+      "title": "Plan drafted (rules): 6 steps",
+      "detail": "Review Casey (home buyer)'s portfolio for a 15-year horizon at moderate risk, within the stated limits. Stocks to research: none.",
+      "tickers": [],
       "constraint_ids": [],
       "sources": [
         {

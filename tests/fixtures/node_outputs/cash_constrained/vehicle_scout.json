@@ -5,6 +5,144 @@
     ],
     "candidates": [
       {
+        "ticker": "SCHF",
+        "name": "Schwab International Equity ETF",
+        "asset_class": "international_equity",
+        "expense_ratio": 0.0003,
+        "fills_gap": "international_equity",
+        "lens": "cost and exposure",
+        "rationale": "Broad developed and emerging market equity. Indicative annual expense ratio: 0.03%. Tracking, liquidity and account-specific tax efficiency are not measured here.",
+        "sources": [
+          {
+            "name": "universe",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/universe.yaml: curated descriptions and indicative fees; not live quotes",
+            "is_placeholder": false
+          },
+          {
+            "name": "vehicle_scout",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Explicit gaps take priority; infer international equity only when all positive reported asset-class weights are U.S. equity classes",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "yfinance",
+            "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+            "retrieved_at": "2026-11-12T01:33:00.681204Z",
+            "detail": "holdings: {\"ticker\": \"VTI\"}",
+            "is_placeholder": false
+          },
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through exposure, overlap, sector and asset-class weights",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "SPDW",
+        "name": "State Street SPDR Portfolio Developed World ex-US ETF",
+        "asset_class": "international_equity",
+        "expense_ratio": 0.0003,
+        "fills_gap": "international_equity",
+        "lens": "cost and exposure",
+        "rationale": "Broad developed and emerging market equity. Indicative annual expense ratio: 0.03%. Tracking, liquidity and account-specific tax efficiency are not measured here.",
+        "sources": [
+          {
+            "name": "universe",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/universe.yaml: curated descriptions and indicative fees; not live quotes",
+            "is_placeholder": false
+          },
+          {
+            "name": "vehicle_scout",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Explicit gaps take priority; infer international equity only when all positive reported asset-class weights are U.S. equity classes",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "yfinance",
+            "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+            "retrieved_at": "2026-11-12T01:33:00.681204Z",
+            "detail": "holdings: {\"ticker\": \"VTI\"}",
+            "is_placeholder": false
+          },
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through exposure, overlap, sector and asset-class weights",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VEA",
+        "name": "Vanguard FTSE Developed Markets Index Fund ETF Shares",
+        "asset_class": "international_equity",
+        "expense_ratio": 0.0003,
+        "fills_gap": "international_equity",
+        "lens": "cost and exposure",
+        "rationale": "Broad developed and emerging market equity. Indicative annual expense ratio: 0.03%. Tracking, liquidity and account-specific tax efficiency are not measured here.",
+        "sources": [
+          {
+            "name": "universe",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/universe.yaml: curated descriptions and indicative fees; not live quotes",
+            "is_placeholder": false
+          },
+          {
+            "name": "vehicle_scout",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Explicit gaps take priority; infer international equity only when all positive reported asset-class weights are U.S. equity classes",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "yfinance",
+            "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+            "retrieved_at": "2026-11-12T01:33:00.681204Z",
+            "detail": "holdings: {\"ticker\": \"VTI\"}",
+            "is_placeholder": false
+          },
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through exposure, overlap, sector and asset-class weights",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
         "ticker": "VXUS",
         "name": "Vanguard Total International Stock ETF",
         "asset_class": "international_equity",
@@ -104,9 +242,12 @@
     {
       "agent": "vehicle_scout",
       "severity": "info",
-      "title": "Shortlisted 2 instrument(s)",
+      "title": "Shortlisted 5 instrument(s)",
       "detail": "",
       "tickers": [
+        "SCHF",
+        "SPDW",
+        "VEA",
         "VXUS",
         "IXUS"
       ],

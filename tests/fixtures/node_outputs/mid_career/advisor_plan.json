@@ -5,14 +5,24 @@
       "Measure look-through exposure and hidden concentration",
       "Review current risk and set position caps",
       "Shortlist low-cost funds for exposure gaps",
-      "Deep-dive individual stocks: MSFT, NVDA",
+      "Deep-dive individual stocks: MSFT, NVDA, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR",
       "Optimize from the current portfolio within your limits",
       "Risk review of the proposal (veto and re-solve if needed)",
       "Check every constraint, explain, and fact-check the explanation"
     ],
     "tickers_to_research": [
       "MSFT",
-      "NVDA"
+      "NVDA",
+      "STGW",
+      "GEO",
+      "CXW",
+      "BGC",
+      "JXN",
+      "MPC",
+      "OVV",
+      "CROX",
+      "ANF",
+      "DAR"
     ],
     "questions_for_user": []
   },
@@ -21,10 +31,20 @@
       "agent": "advisor",
       "severity": "info",
       "title": "Plan drafted (rules): 7 steps",
-      "detail": "Review Sam (mid-career)'s portfolio for a 25-year horizon at moderate risk, within the stated limits. Stocks to research: MSFT, NVDA.",
+      "detail": "Review Sam (mid-career)'s portfolio for a 25-year horizon at moderate risk, within the stated limits. Stocks to research: MSFT, NVDA, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR.",
       "tickers": [
         "MSFT",
-        "NVDA"
+        "NVDA",
+        "STGW",
+        "GEO",
+        "CXW",
+        "BGC",
+        "JXN",
+        "MPC",
+        "OVV",
+        "CROX",
+        "ANF",
+        "DAR"
       ],
       "constraint_ids": [],
       "sources": [

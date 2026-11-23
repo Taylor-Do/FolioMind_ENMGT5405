@@ -5,7 +5,7 @@
       {
         "claim": "[summary] Proposed: sell $3,450 of AAPL in taxable-1",
         "status": "supported",
-        "evidence": "$3,450 = recommendation.securities[2].sizing.current_dollars (3,450)",
+        "evidence": "$3,450 = recommendation.securities[5].sizing.current_dollars (3,450)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "[summary] buy $1,108 of VFIFX in taxable-1",
+        "claim": "[summary] buy $516 of BSV in taxable-1",
         "status": "supported",
-        "evidence": "$1,108 = recommendation.securities[1].sizing.funding[0].dollars (1,108.22)",
+        "evidence": "$516 = recommendation.securities[2].sizing.funding[0].dollars (516.25)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,9 @@
         }
       },
       {
-        "claim": "[summary] buy $2,342 of VTI in taxable-1",
+        "claim": "[summary] buy $897 of VWOB in taxable-1",
         "status": "supported",
-        "evidence": "$2,342 = recommendation.securities[0].sizing.funding[0].dollars (2,341.78)",
+        "evidence": "$897 = recommendation.securities[0].sizing.funding[0].dollars (897.22)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -39,9 +39,9 @@
         }
       },
       {
-        "claim": "[summary] sell $1,530 of QQQ in roth-1",
+        "claim": "[summary] buy $856 of VGLT in taxable-1",
         "status": "supported",
-        "evidence": "$1,530 = recommendation.securities[3].sizing.current_dollars (1,530)",
+        "evidence": "$856 = recommendation.securities[1].sizing.funding[0].dollars (856.08)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -51,9 +51,9 @@
         }
       },
       {
-        "claim": "[summary] Expected return above cash is 4.4% a year with 15.0% volatility.",
+        "claim": "[summary] Expected return above cash is 0.7% a year with 6.6% volatility.",
         "status": "supported",
-        "evidence": "4.4% = proposal.expected_return (0.044383); 15.0% = proposal.expected_volatility (0.150221)",
+        "evidence": "0.7% = proposal.expected_return (0.007054); 6.6% = proposal.expected_volatility (0.066005)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -63,9 +63,9 @@
         }
       },
       {
-        "claim": "[summary] In a 2022-style decline the portfolio could lose about $2,893 (24.6%).",
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $2,101 (17.9%).",
         "status": "supported",
-        "evidence": "$2,893 = risk_post.stress_test.portfolio_loss_dollars (2,892.96); 24.6% = risk_post.max_drawdown (0.246)",
+        "evidence": "$2,101 = risk_post.stress_test.portfolio_loss_dollars (2,100.73); 17.9% = risk_post.max_drawdown (0.178634)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -75,9 +75,9 @@
         }
       },
       {
-        "claim": "[summary] Costs: turnover 84.7%, estimated tax $173.",
+        "claim": "[summary] Costs: turnover 123.7%, estimated tax $173.",
         "status": "supported",
-        "evidence": "$173 = recommendation.securities[2].tax_impact (173.1); 84.7% = proposal.turnover (0.846939)",
+        "evidence": "$173 = recommendation.securities[5].tax_impact (173.1); 123.7% = proposal.turnover (1.23716)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -99,9 +99,9 @@
         }
       },
       {
-        "claim": "[VTI rationale] Buy $2,342 of VTI in taxable-1",
+        "claim": "[VWOB rationale] Buy $897 of VWOB in taxable-1",
         "status": "supported",
-        "evidence": "$2,342 = recommendation.securities[0].sizing.funding[0].dollars (2,341.78)",
+        "evidence": "$897 = recommendation.securities[0].sizing.funding[0].dollars (897.22)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -111,9 +111,9 @@
         }
       },
       {
-        "claim": "[VTI rationale] buy $1,234 of VTI in roth-1.",
+        "claim": "[VWOB rationale] buy $404 of VWOB in roth-1",
         "status": "supported",
-        "evidence": "$1,234 = recommendation.securities[0].sizing.funding[1].dollars (1,234.22)",
+        "evidence": "$404 = recommendation.securities[0].sizing.funding[1].dollars (404.47)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -123,9 +123,9 @@
         }
       },
       {
-        "claim": "[VTI rationale] That brings VTI (Vanguard Total Stock Market ETF) to $7,056, 60% of the portfolio.",
+        "claim": "[VWOB rationale] buy $830 of VWOB in 401k-1.",
         "status": "supported",
-        "evidence": "$7,056, = recommendation.securities[0].sizing.dollars (7,056); 60% = recommendation.securities[0].sizing.weight (0.6)",
+        "evidence": "$830 = recommendation.securities[0].sizing.funding[2].dollars (829.92)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -135,9 +135,9 @@
         }
       },
       {
-        "claim": "[VTI risk summary] In the 2022 decline VTI fell about 25%.",
+        "claim": "[VWOB rationale] That brings VWOB (Vanguard Emerging Markets Government Bond Index Fund ETF Shares) to $2,132, 18.1% of the portfolio.",
         "status": "supported",
-        "evidence": "25% = risk_post.max_drawdown (0.246)",
+        "evidence": "$2,132, = recommendation.securities[0].sizing.dollars (2,131.62); 18.1% = recommendation.securities[0].sizing.weight (0.18126)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -147,9 +147,9 @@
         }
       },
       {
-        "claim": "[VTI risk summary] At the target size it could lose about $1,764 in a similar decline.",
+        "claim": "[VWOB risk summary] In the 2022 decline VWOB fell about 12%.",
         "status": "supported",
-        "evidence": "$1,764 = recommendation.securities[0].sizing.stress_loss_dollars (1,764)",
+        "evidence": "12% = risk_post.stress_test.per_ticker_loss.VWOB (0.12)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -159,9 +159,9 @@
         }
       },
       {
-        "claim": "[VTI sizing] 2.2 months of expenses",
+        "claim": "[VWOB risk summary] At the target size it could lose about $256 in a similar decline.",
         "status": "supported",
-        "evidence": "2.2 months = recommendation.securities[0].sizing.months_of_expenses (2.21)",
+        "evidence": "$256 = recommendation.securities[0].sizing.stress_loss_dollars (255.79)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -171,9 +171,9 @@
         }
       },
       {
-        "claim": "[VTI sizing] could lose about $1,764 in a 2022-style decline",
+        "claim": "[VWOB sizing] 0.7 months of expenses",
         "status": "supported",
-        "evidence": "$1,764 = recommendation.securities[0].sizing.stress_loss_dollars (1,764)",
+        "evidence": "0.7 months = recommendation.securities[0].sizing.months_of_expenses (0.67)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -183,9 +183,9 @@
         }
       },
       {
-        "claim": "[VTI sizing] 60% of dollars but 63% of portfolio risk",
+        "claim": "[VWOB sizing] could lose about $256 in a 2022-style decline",
         "status": "supported",
-        "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 63% = recommendation.securities[0].sizing.risk_contribution (0.6347)",
+        "evidence": "$256 = recommendation.securities[0].sizing.stress_loss_dollars (255.79)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -195,9 +195,9 @@
         }
       },
       {
-        "claim": "[VFIFX rationale] Buy $1,108 of VFIFX in taxable-1",
+        "claim": "[VWOB sizing] 18% of dollars but 7% of portfolio risk",
         "status": "supported",
-        "evidence": "$1,108 = recommendation.securities[1].sizing.funding[0].dollars (1,108.22)",
+        "evidence": "18% = recommendation.securities[0].sizing.weight (0.18126); 7% = recommendation.securities[0].sizing.risk_contribution (0.072)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -207,9 +207,9 @@
         }
       },
       {
-        "claim": "[VFIFX rationale] buy $296 of VFIFX in roth-1.",
+        "claim": "[VGLT rationale] Buy $856 of VGLT in taxable-1",
         "status": "supported",
-        "evidence": "$296 = recommendation.securities[1].sizing.funding[1].dollars (295.78)",
+        "evidence": "$856 = recommendation.securities[1].sizing.funding[0].dollars (856.08)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -219,9 +219,9 @@
         }
       },
       {
-        "claim": "[VFIFX rationale] That brings VFIFX (Vanguard Target Retirement 2050 Fund) to $4,704, 40% of the portfolio.",
+        "claim": "[VGLT rationale] buy $365 of VGLT in roth-1",
         "status": "supported",
-        "evidence": "$4,704, = recommendation.securities[1].sizing.dollars (4,704); 40% = recommendation.securities[1].sizing.weight (0.4)",
+        "evidence": "$365 = recommendation.securities[1].sizing.funding[1].dollars (365.18)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -231,9 +231,9 @@
         }
       },
       {
-        "claim": "[VFIFX risk summary] In the 2022 decline VFIFX fell about 24%.",
+        "claim": "[VGLT rationale] buy $782 of VGLT in 401k-1.",
         "status": "supported",
-        "evidence": "24% = risk_post.stress_test.per_ticker_loss.VFIFX (0.24)",
+        "evidence": "$782 = recommendation.securities[1].sizing.funding[2].dollars (781.83)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -243,9 +243,9 @@
         }
       },
       {
-        "claim": "[VFIFX risk summary] At the target size it could lose about $1,129 in a similar decline.",
+        "claim": "[VGLT rationale] That brings VGLT (Vanguard Long-Term Treasury ETF) to $2,003, 17.0% of the portfolio.",
         "status": "supported",
-        "evidence": "$1,129 = recommendation.securities[1].sizing.stress_loss_dollars (1,128.96)",
+        "evidence": "$2,003, = recommendation.securities[1].sizing.dollars (2,003.09); 17.0% = recommendation.securities[1].sizing.weight (0.170331)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -255,9 +255,9 @@
         }
       },
       {
-        "claim": "[VFIFX sizing] 1.5 months of expenses",
+        "claim": "[VGLT risk summary] In the 2022 decline VGLT fell about 33%.",
         "status": "supported",
-        "evidence": "1.5 months = recommendation.securities[1].sizing.months_of_expenses (1.47)",
+        "evidence": "33% = risk_post.stress_test.per_ticker_loss.VGLT (0.33)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -267,9 +267,9 @@
         }
       },
       {
-        "claim": "[VFIFX sizing] could lose about $1,129 in a 2022-style decline",
+        "claim": "[VGLT risk summary] At the target size it could lose about $661 in a similar decline.",
         "status": "supported",
-        "evidence": "$1,129 = recommendation.securities[1].sizing.stress_loss_dollars (1,128.96)",
+        "evidence": "$661 = recommendation.securities[1].sizing.stress_loss_dollars (661.02)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -279,9 +279,345 @@
         }
       },
       {
-        "claim": "[VFIFX sizing] 40% of dollars but 37% of portfolio risk",
+        "claim": "[VGLT sizing] 0.6 months of expenses",
         "status": "supported",
-        "evidence": "40% = recommendation.securities[1].sizing.weight (0.4); 37% = recommendation.securities[1].sizing.risk_contribution (0.3653)",
+        "evidence": "0.6 months = recommendation.securities[1].sizing.months_of_expenses (0.63)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VGLT sizing] could lose about $661 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$661 = recommendation.securities[1].sizing.stress_loss_dollars (661.02)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VGLT sizing] 17% of dollars but 20% of portfolio risk",
+        "status": "supported",
+        "evidence": "17% = recommendation.securities[1].sizing.weight (0.170331); 20% = recommendation.securities[1].sizing.risk_contribution (0.1972)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV rationale] Buy $516 of BSV in taxable-1",
+        "status": "supported",
+        "evidence": "$516 = recommendation.securities[2].sizing.funding[0].dollars (516.25)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV rationale] buy $306 of BSV in roth-1",
+        "status": "supported",
+        "evidence": "$306 = recommendation.securities[2].sizing.funding[1].dollars (305.77)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV rationale] buy $500 of BSV in 401k-1.",
+        "status": "supported",
+        "evidence": "$500 = recommendation.securities[2].sizing.funding[2].dollars (499.96)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV rationale] That brings BSV (Vanguard Short-Term Bond Index Fund ETF Shares) to $1,322, 11.2% of the portfolio.",
+        "status": "supported",
+        "evidence": "$1,322, = recommendation.securities[2].sizing.dollars (1,321.99); 11.2% = recommendation.securities[2].sizing.weight (0.112414)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV risk summary] In the 2022 decline BSV fell about 16%.",
+        "status": "supported",
+        "evidence": "16% = recommendation.securities[3].sizing.months_of_expenses (0.16)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV risk summary] At the target size it could lose about $212 in a similar decline.",
+        "status": "supported",
+        "evidence": "$212 = recommendation.securities[2].sizing.stress_loss_dollars (211.52)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV sizing] 0.4 months of expenses",
+        "status": "supported",
+        "evidence": "0.4 months = recommendation.securities[2].sizing.months_of_expenses (0.41)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV sizing] could lose about $212 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$212 = recommendation.securities[2].sizing.stress_loss_dollars (211.52)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BSV sizing] 11% of dollars but 6% of portfolio risk",
+        "status": "supported",
+        "evidence": "11% = recommendation.securities[2].sizing.weight (0.112414); 6% = recommendation.securities[2].sizing.risk_contribution (0.0597)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT rationale] Buy $177 of VCIT in taxable-1",
+        "status": "supported",
+        "evidence": "$177 = recommendation.securities[3].sizing.funding[0].dollars (177.4)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT rationale] buy $152 of VCIT in roth-1",
+        "status": "supported",
+        "evidence": "$152 = recommendation.securities[3].sizing.funding[1].dollars (151.5)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT rationale] buy $184 of VCIT in 401k-1.",
+        "status": "supported",
+        "evidence": "$184 = recommendation.securities[3].sizing.funding[2].dollars (184.35)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT rationale] That brings VCIT (Vanguard Intermediate-Term Corporate Bond ETF) to $513, 4.4% of the portfolio.",
+        "status": "supported",
+        "evidence": "$513, = recommendation.securities[3].sizing.dollars (513.25); 4.4% = recommendation.securities[3].sizing.weight (0.043644)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT risk summary] In the 2022 decline VCIT fell about 20%.",
+        "status": "supported",
+        "evidence": "20% = recommendation.securities[1].sizing.risk_contribution (0.1972)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT risk summary] At the target size it could lose about $103 in a similar decline.",
+        "status": "supported",
+        "evidence": "$103 = recommendation.securities[3].sizing.stress_loss_dollars (102.65)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT sizing] 0.2 months of expenses",
+        "status": "supported",
+        "evidence": "0.2 months = recommendation.securities[3].sizing.months_of_expenses (0.16)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT sizing] could lose about $103 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$103 = recommendation.securities[3].sizing.stress_loss_dollars (102.65)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VCIT sizing] 4% of dollars but 4% of portfolio risk",
+        "status": "supported",
+        "evidence": "4% = recommendation.securities[3].sizing.weight (0.043644); 4% = recommendation.securities[3].sizing.weight (0.043644)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BCI rationale] Buy $150 of BCI in taxable-1",
+        "status": "supported",
+        "evidence": "$150 = recommendation.securities[4].sizing.funding[0].dollars (150.25)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BCI rationale] buy $149 of BCI in 401k-1.",
+        "status": "supported",
+        "evidence": "$149 = recommendation.securities[4].sizing.funding[1].dollars (148.81)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BCI rationale] That brings BCI (abrdn Bloomberg All Commodity Strategy K-1 Free ETF) to $299, 2.5% of the portfolio.",
+        "status": "supported",
+        "evidence": "$299, = recommendation.securities[4].sizing.dollars (299.07); 2.5% = recommendation.securities[4].sizing.weight (0.025431)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BCI risk summary] In the 2022 decline BCI fell about 0%.",
+        "status": "supported",
+        "evidence": "0% = recommendation.securities[4].sizing.stress_loss_dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BCI risk summary] At the target size it could lose about $0 in a similar decline.",
+        "status": "supported",
+        "evidence": "$0 = recommendation.securities[4].sizing.weight (0.025431)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BCI sizing] 0.1 months of expenses",
+        "status": "supported",
+        "evidence": "0.1 months = recommendation.securities[4].sizing.months_of_expenses (0.09)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BCI sizing] could lose about $0 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$0 = recommendation.securities[4].sizing.weight (0.025431)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BCI sizing] 3% of dollars but 2% of portfolio risk",
+        "status": "supported",
+        "evidence": "3% = recommendation.securities[4].sizing.weight (0.025431); 2% = recommendation.securities[4].sizing.risk_contribution (0.0188)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -293,7 +629,7 @@
       {
         "claim": "[AAPL rationale] Sell $3,450 of AAPL in taxable-1.",
         "status": "supported",
-        "evidence": "$3,450 = recommendation.securities[2].sizing.current_dollars (3,450)",
+        "evidence": "$3,450 = recommendation.securities[5].sizing.current_dollars (3,450)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -305,7 +641,7 @@
       {
         "claim": "[AAPL rationale] Estimated tax on the sale: $173.",
         "status": "supported",
-        "evidence": "$173 = recommendation.securities[2].tax_impact (173.1)",
+        "evidence": "$173 = recommendation.securities[5].tax_impact (173.1)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -329,7 +665,7 @@
       {
         "claim": "[AAPL sizing] 0.0 months of expenses",
         "status": "supported",
-        "evidence": "0.0 months = recommendation.securities[2].sizing.dollars (0)",
+        "evidence": "0.0 months = recommendation.securities[5].sizing.dollars (0)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -341,7 +677,7 @@
       {
         "claim": "[AAPL sizing] could lose about $0 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$0 = recommendation.securities[2].sizing.dollars (0)",
+        "evidence": "$0 = recommendation.securities[5].sizing.dollars (0)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -353,19 +689,7 @@
       {
         "claim": "[AAPL sizing] 0% of dollars but 0% of portfolio risk",
         "status": "supported",
-        "evidence": "0% = recommendation.securities[2].sizing.dollars (0); 0% = recommendation.securities[2].sizing.dollars (0)",
-        "source": {
-          "name": "verifier",
-          "url": null,
-          "retrieved_at": null,
-          "detail": "Deterministic grounding and consistency checks",
-          "is_placeholder": false
-        }
-      },
-      {
-        "claim": "[AAPL sizing] capped at $0 by investable cash",
-        "status": "supported",
-        "evidence": "$0 = recommendation.securities[2].sizing.dollars (0)",
+        "evidence": "0% = recommendation.securities[5].sizing.dollars (0); 0% = recommendation.securities[5].sizing.dollars (0)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -377,7 +701,7 @@
       {
         "claim": "[QQQ rationale] Sell $1,530 of QQQ in roth-1.",
         "status": "supported",
-        "evidence": "$1,530 = recommendation.securities[3].sizing.current_dollars (1,530)",
+        "evidence": "$1,530 = recommendation.securities[6].sizing.current_dollars (1,530)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -389,7 +713,7 @@
       {
         "claim": "[QQQ sizing] 0.0 months of expenses",
         "status": "supported",
-        "evidence": "0.0 months = recommendation.securities[3].sizing.dollars (0)",
+        "evidence": "0.0 months = recommendation.securities[6].sizing.dollars (0)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -401,7 +725,7 @@
       {
         "claim": "[QQQ sizing] could lose about $0 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$0 = recommendation.securities[3].sizing.dollars (0)",
+        "evidence": "$0 = recommendation.securities[6].sizing.dollars (0)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -413,7 +737,7 @@
       {
         "claim": "[QQQ sizing] 0% of dollars but 0% of portfolio risk",
         "status": "supported",
-        "evidence": "0% = recommendation.securities[3].sizing.dollars (0); 0% = recommendation.securities[3].sizing.dollars (0)",
+        "evidence": "0% = recommendation.securities[6].sizing.dollars (0); 0% = recommendation.securities[6].sizing.dollars (0)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -423,9 +747,45 @@
         }
       },
       {
-        "claim": "[QQQ sizing] capped at $0 by investable cash",
+        "claim": "[VFIFX rationale] Sell $3,300 of VFIFX in 401k-1.",
         "status": "supported",
-        "evidence": "$0 = recommendation.securities[3].sizing.dollars (0)",
+        "evidence": "$3,300 = recommendation.securities[7].sizing.current_dollars (3,300)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX sizing] 0.0 months of expenses",
+        "status": "supported",
+        "evidence": "0.0 months = recommendation.securities[7].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX sizing] could lose about $0 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$0 = recommendation.securities[7].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX sizing] 0% of dollars but 0% of portfolio risk",
+        "status": "supported",
+        "evidence": "0% = recommendation.securities[7].sizing.dollars (0); 0% = recommendation.securities[7].sizing.dollars (0)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -447,9 +807,9 @@
         }
       },
       {
-        "claim": "Expected return 4.44% and volatility 15.02%",
+        "claim": "Expected return 0.71% and volatility 6.60%",
         "status": "supported",
-        "evidence": "optimizer: 4.44% / 15.02%",
+        "evidence": "optimizer: 0.71% / 6.60%",
         "source": {
           "name": "verifier",
           "url": null,
@@ -459,9 +819,9 @@
         }
       },
       {
-        "claim": "Scenario loss $2,893",
+        "claim": "Scenario loss $2,101",
         "status": "supported",
-        "evidence": "risk review (2022): $2,893",
+        "evidence": "risk review (2022): $2,101",
         "source": {
           "name": "verifier",
           "url": null,
@@ -507,9 +867,9 @@
         }
       },
       {
-        "claim": "VTI: sizing panel is for VTI",
+        "claim": "VWOB: sizing panel is for VWOB",
         "status": "supported",
-        "evidence": "sizing.ticker = VTI",
+        "evidence": "sizing.ticker = VWOB",
         "source": {
           "name": "verifier",
           "url": null,
@@ -519,9 +879,9 @@
         }
       },
       {
-        "claim": "VTI: action 'add' matches a proposed buy",
+        "claim": "VWOB: action 'buy' matches a proposed buy",
         "status": "supported",
-        "evidence": "buy $2,342 in taxable-1, buy $1,234 in roth-1",
+        "evidence": "buy $897 in taxable-1, buy $404 in roth-1, buy $830 in 401k-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -531,9 +891,9 @@
         }
       },
       {
-        "claim": "VTI: account taxable-1 matches the trade",
+        "claim": "VWOB: account taxable-1 matches the trade",
         "status": "supported",
-        "evidence": "trade account(s): roth-1, taxable-1",
+        "evidence": "trade account(s): 401k-1, roth-1, taxable-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -543,7 +903,7 @@
         }
       },
       {
-        "claim": "VTI: recommendation cites a source",
+        "claim": "VWOB: recommendation cites a source",
         "status": "supported",
         "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
         "source": {
@@ -555,9 +915,9 @@
         }
       },
       {
-        "claim": "VFIFX: sizing panel is for VFIFX",
+        "claim": "VGLT: sizing panel is for VGLT",
         "status": "supported",
-        "evidence": "sizing.ticker = VFIFX",
+        "evidence": "sizing.ticker = VGLT",
         "source": {
           "name": "verifier",
           "url": null,
@@ -567,9 +927,9 @@
         }
       },
       {
-        "claim": "VFIFX: action 'add' matches a proposed buy",
+        "claim": "VGLT: action 'buy' matches a proposed buy",
         "status": "supported",
-        "evidence": "buy $1,108 in taxable-1, buy $296 in roth-1",
+        "evidence": "buy $856 in taxable-1, buy $365 in roth-1, buy $782 in 401k-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -579,9 +939,9 @@
         }
       },
       {
-        "claim": "VFIFX: account taxable-1 matches the trade",
+        "claim": "VGLT: account taxable-1 matches the trade",
         "status": "supported",
-        "evidence": "trade account(s): roth-1, taxable-1",
+        "evidence": "trade account(s): 401k-1, roth-1, taxable-1",
         "source": {
           "name": "verifier",
           "url": null,
@@ -591,7 +951,151 @@
         }
       },
       {
-        "claim": "VFIFX: recommendation cites a source",
+        "claim": "VGLT: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BSV: sizing panel is for BSV",
+        "status": "supported",
+        "evidence": "sizing.ticker = BSV",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BSV: action 'buy' matches a proposed buy",
+        "status": "supported",
+        "evidence": "buy $516 in taxable-1, buy $306 in roth-1, buy $500 in 401k-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BSV: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): 401k-1, roth-1, taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BSV: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VCIT: sizing panel is for VCIT",
+        "status": "supported",
+        "evidence": "sizing.ticker = VCIT",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VCIT: action 'buy' matches a proposed buy",
+        "status": "supported",
+        "evidence": "buy $177 in taxable-1, buy $152 in roth-1, buy $184 in 401k-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VCIT: account 401k-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): 401k-1, roth-1, taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VCIT: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BCI: sizing panel is for BCI",
+        "status": "supported",
+        "evidence": "sizing.ticker = BCI",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BCI: action 'buy' matches a proposed buy",
+        "status": "supported",
+        "evidence": "buy $150 in taxable-1, buy $149 in 401k-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BCI: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): 401k-1, taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BCI: recommendation cites a source",
         "status": "supported",
         "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
         "source": {
@@ -699,6 +1203,54 @@
         }
       },
       {
+        "claim": "VFIFX: sizing panel is for VFIFX",
+        "status": "supported",
+        "evidence": "sizing.ticker = VFIFX",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VFIFX: action 'sell' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $3,300 in 401k-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VFIFX: account 401k-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): 401k-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VFIFX: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
         "claim": "View eq-AAPL-1 (AAPL) is within the caps",
         "status": "supported",
         "evidence": "return -15.0% (cap \u00b115%), confidence 0.40 (cap 0.80)",
@@ -728,7 +1280,7 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 60/60 claims and checks",
+      "title": "Verified 106/106 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],

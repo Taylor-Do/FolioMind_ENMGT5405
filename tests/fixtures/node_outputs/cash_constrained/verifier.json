@@ -3,9 +3,9 @@
     "passed": true,
     "checks": [
       {
-        "claim": "[summary] Proposed: sell $348 of VTI in taxable-1.",
+        "claim": "[summary] Proposed: sell $349 of VTI in taxable-1.",
         "status": "supported",
-        "evidence": "$348 = recommendation.securities[0].sizing.trade_dollars (-348)",
+        "evidence": "$349 = recommendation.securities[0].sizing.trade_dollars (-349.16)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -15,9 +15,9 @@
         }
       },
       {
-        "claim": "[summary] Expected return above cash is 2.5% a year with 6.4% volatility.",
+        "claim": "[summary] Expected return above cash is 1.5% a year with 6.7% volatility.",
         "status": "supported",
-        "evidence": "2.5% = proposal.expected_return (0.024608); 6.4% = proposal.expected_volatility (0.064)",
+        "evidence": "1.5% = proposal.expected_return (0.015399); 6.7% = proposal.expected_volatility (0.067012)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -27,9 +27,9 @@
         }
       },
       {
-        "claim": "[summary] In a 2022-style decline the portfolio could lose about $58 (10%).",
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $58 (10.0%).",
         "status": "supported",
-        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (58); 10% = risk_post.max_drawdown (0.1)",
+        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (57.71); 10.0% = risk_post.max_drawdown (0.0995)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -39,9 +39,9 @@
         }
       },
       {
-        "claim": "[summary] Costs: turnover 60%, estimated tax $12.",
+        "claim": "[summary] Costs: turnover 60.2%, estimated tax $12.",
         "status": "supported",
-        "evidence": "$12 = recommendation.securities[0].tax_impact (11.51); 60% = proposal.target_weights.CASH (0.6)",
+        "evidence": "$12 = recommendation.securities[0].tax_impact (11.55); 60.2% = proposal.target_weights.CASH (0.602)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -65,7 +65,7 @@
       {
         "claim": "[tradeoffs[0]] Limited by your rule to lose at most 10% in a 2022-style decline.",
         "status": "supported",
-        "evidence": "10% = risk_post.max_drawdown (0.1)",
+        "evidence": "10% = risk_post.max_drawdown (0.0995)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -75,9 +75,9 @@
         }
       },
       {
-        "claim": "[VTI rationale] Sell $348 of VTI in taxable-1.",
+        "claim": "[VTI rationale] Sell $349 of VTI in taxable-1.",
         "status": "supported",
-        "evidence": "$348 = recommendation.securities[0].sizing.trade_dollars (-348)",
+        "evidence": "$349 = recommendation.securities[0].sizing.trade_dollars (-349.16)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -87,9 +87,9 @@
         }
       },
       {
-        "claim": "[VTI rationale] That leaves $232 of VTI, 40% of the portfolio.",
+        "claim": "[VTI rationale] That leaves $231 of VTI, 39.8% of the portfolio.",
         "status": "supported",
-        "evidence": "$232 = recommendation.securities[0].sizing.dollars (232); 40% = recommendation.securities[0].sizing.weight (0.4)",
+        "evidence": "$231 = recommendation.securities[0].sizing.dollars (230.84); 39.8% = recommendation.securities[0].sizing.weight (0.398)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -101,7 +101,7 @@
       {
         "claim": "[VTI rationale] Estimated tax on the sale: $12.",
         "status": "supported",
-        "evidence": "$12 = recommendation.securities[0].tax_impact (11.51)",
+        "evidence": "$12 = recommendation.securities[0].tax_impact (11.55)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -125,7 +125,7 @@
       {
         "claim": "[VTI risk summary] At the target size it could lose about $58 in a similar decline.",
         "status": "supported",
-        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (58)",
+        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (57.71)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -149,7 +149,7 @@
       {
         "claim": "[VTI sizing] could lose about $58 in a 2022-style decline",
         "status": "supported",
-        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (58)",
+        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (57.71)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -161,7 +161,7 @@
       {
         "claim": "[VTI sizing] 40% of dollars but 100% of portfolio risk",
         "status": "supported",
-        "evidence": "40% = recommendation.securities[0].sizing.weight (0.4); 100% = recommendation.securities[0].sizing.risk_contribution (1)",
+        "evidence": "40% = recommendation.securities[0].sizing.weight (0.398); 100% = recommendation.securities[0].sizing.risk_contribution (1)",
         "source": {
           "name": "verifier",
           "url": null,
@@ -183,9 +183,9 @@
         }
       },
       {
-        "claim": "Expected return 2.46% and volatility 6.40%",
+        "claim": "Expected return 1.54% and volatility 6.70%",
         "status": "supported",
-        "evidence": "optimizer: 2.46% / 6.40%",
+        "evidence": "optimizer: 1.54% / 6.70%",
         "source": {
           "name": "verifier",
           "url": null,
@@ -257,7 +257,7 @@
       {
         "claim": "VTI: action 'trim' matches a proposed sell",
         "status": "supported",
-        "evidence": "sell $348 in taxable-1",
+        "evidence": "sell $349 in taxable-1",
         "source": {
           "name": "verifier",
           "url": null,

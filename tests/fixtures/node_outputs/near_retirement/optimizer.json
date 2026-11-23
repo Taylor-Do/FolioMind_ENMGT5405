@@ -7,34 +7,82 @@
         "account_id": "taxable-1",
         "ticker": "BND",
         "action": "sell",
-        "dollars": 3480.0,
-        "shares": 47.6712,
+        "dollars": 34363.94,
+        "shares": 470.7389,
         "est_tax_cost": 0.0,
-        "rationale": "Sell in taxable-1; BND becomes 60.0% of your whole portfolio; no tax in this account."
+        "rationale": "Sell in taxable-1; BND becomes 30.2% of your whole portfolio; no tax in this account."
+      },
+      {
+        "account_id": "taxable-1",
+        "ticker": "SPYM",
+        "action": "buy",
+        "dollars": 15223.17,
+        "shares": 152.2317,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy in taxable-1; SPYM becomes 14.7% of your whole portfolio."
+      },
+      {
+        "account_id": "taxable-1",
+        "ticker": "VEA",
+        "action": "buy",
+        "dollars": 11421.65,
+        "shares": 114.2165,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy in taxable-1; VEA becomes 11.0% of your whole portfolio."
+      },
+      {
+        "account_id": "taxable-1",
+        "ticker": "CLIP",
+        "action": "buy",
+        "dollars": 25174.59,
+        "shares": 251.7459,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy in taxable-1; CLIP becomes 24.3% of your whole portfolio."
+      },
+      {
+        "account_id": "taxable-1",
+        "ticker": "SCYB",
+        "action": "buy",
+        "dollars": 1735.4,
+        "shares": 17.354,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy in taxable-1; SCYB becomes 1.7% of your whole portfolio."
+      },
+      {
+        "account_id": "taxable-1",
+        "ticker": "BCI",
+        "action": "buy",
+        "dollars": 797.15,
+        "shares": 7.9715,
+        "est_tax_cost": 0.0,
+        "rationale": "Buy in taxable-1; BCI becomes 0.8% of your whole portfolio."
       }
     ],
     "target_weights": {
-      "BND": 0.6,
-      "CASH": 0.4
+      "BND": 0.3022,
+      "SPYM": 0.1468,
+      "VEA": 0.1101,
+      "CLIP": 0.2428,
+      "SCYB": 0.0167,
+      "BCI": 0.0077,
+      "CASH": 0.1737
     },
-    "expected_return": 0.004537,
-    "expected_volatility": 0.033,
-    "turnover": 0.033558,
+    "expected_return": 0.012083,
+    "expected_volatility": 0.049475,
+    "turnover": 0.855505,
     "total_tax_cost": 0.0,
     "binding_constraints": [
-      "default-fund-cap"
-    ],
-    "relaxed_constraints": [
+      "dd-2022",
       "income-target"
     ],
+    "relaxed_constraints": [],
     "notes": [
       "Objective: income-oriented (risk aversion 2.50; chosen by rules on the profile). A conservative investor near or in retirement: favour steady income and low risk. Risk aversion follows the stated conservative tolerance.",
       "Expected return is the Black-Litterman excess return over cash, with 0 agent view(s).",
-      "Assumed market inputs (illustrative, not market data): prices for BND; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "Assumed market inputs (illustrative, not market data): prices for BND, SPYM, VEA, BSV, VWOB, CLIP, VGSH, VGLT, VCIT, SCYB, VTES, SCHP, SCHH, BCI, XLK, XLF, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR; covariance and CVaR scenarios (not enough price history for all tickers).",
       "$38,000 of investable cash is moved into taxable-1 to be invested.",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, dd-2022 satisfied, default-fund-cap binding, income-target relaxed.",
-      "Relaxed income-target by 0.0048 (Income objective: portfolio yield of at least 3.0% (indicative yields))."
+      "Constraints: dd satisfied, dd-2022 binding, default-stock-cap satisfied, default-fund-cap satisfied, income-target binding."
     ],
     "sources": [
       {
@@ -86,13 +134,19 @@
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Proposal round 1: 1 trade(s), expected excess return 0.5%, volatility 3.3%",
+      "title": "Proposal round 1: 6 trade(s), expected excess return 1.2%, volatility 4.9%",
       "detail": "Objective: income-oriented (risk aversion 2.50; chosen by rules on the profile). A conservative investor near or in retirement: favour steady income and low risk. Risk aversion follows the stated conservative tolerance.",
       "tickers": [
-        "BND"
+        "BCI",
+        "BND",
+        "CLIP",
+        "SCYB",
+        "SPYM",
+        "VEA"
       ],
       "constraint_ids": [
-        "default-fund-cap"
+        "dd-2022",
+        "income-target"
       ],
       "sources": [
         {
@@ -107,19 +161,8 @@
     {
       "agent": "optimizer",
       "severity": "warning",
-      "title": "Relaxed soft constraint income-target",
-      "detail": "Income objective: portfolio yield of at least 3.0% (indicative yields): relaxed by 0.0048",
-      "tickers": [],
-      "constraint_ids": [
-        "income-target"
-      ],
-      "sources": []
-    },
-    {
-      "agent": "optimizer",
-      "severity": "warning",
       "title": "Optimizer used assumed market inputs",
-      "detail": "prices for BND; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
+      "detail": "prices for BND, SPYM, VEA, BSV, VWOB, CLIP, VGSH, VGLT, VCIT, SCYB, VTES, SCHP, SCHH, BCI, XLK, XLF, STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

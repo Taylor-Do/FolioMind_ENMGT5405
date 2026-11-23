@@ -1,7 +1,7 @@
 {
   "recommendation": {
     "headline": "Rebalance: reduce VTI",
-    "summary": "Proposed: sell $348 of VTI in taxable-1. Expected return above cash is 2.5% a year with 6.4% volatility. In a 2022-style decline the portfolio could lose about $58 (10%). Costs: turnover 60%, estimated tax $12. Your emergency fund is $18,500 short of its $21,000 target, so new savings should go there first.",
+    "summary": "Proposed: sell $349 of VTI in taxable-1. Expected return above cash is 1.5% a year with 6.7% volatility. In a 2022-style decline the portfolio could lose about $58 (10.0%). Costs: turnover 60.2%, estimated tax $12. Your emergency fund is $18,500 short of its $21,000 target, so new savings should go there first.",
     "securities": [
       {
         "ticker": "VTI",
@@ -10,19 +10,19 @@
         "account_id": "taxable-1",
         "sizing": {
           "ticker": "VTI",
-          "dollars": 232.0,
-          "weight": 0.4,
+          "dollars": 230.84,
+          "weight": 0.398,
           "months_of_expenses": 0.07,
-          "stress_loss_dollars": 58.0,
+          "stress_loss_dollars": 57.71,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
           "explanation": "0.1 months of expenses; could lose about $58 in a 2022-style decline; 40% of dollars but 100% of portfolio risk",
           "current_dollars": 580.0,
-          "trade_dollars": -348.0,
+          "trade_dollars": -349.16,
           "pct_of_investable": null,
           "near_optimal_range": [
-            230.84,
-            232.0
+            223.37,
+            230.84
           ],
           "max_allowed_dollars": 0.0,
           "waterfall": [
@@ -35,14 +35,14 @@
             },
             {
               "name": "Respect the profile drawdown tolerance",
-              "cap_dollars": 361.35,
+              "cap_dollars": 351.69,
               "factor": "drawdown",
               "constraint_id": "dd",
               "binding": false
             },
             {
               "name": "Respect the profile drawdown tolerance (2022 replay)",
-              "cap_dollars": 232.0,
+              "cap_dollars": 230.84,
               "factor": "optimizer",
               "constraint_id": "dd-2022",
               "binding": false
@@ -76,10 +76,10 @@
             }
           ]
         },
-        "rationale": "Sell $348 of VTI in taxable-1. That leaves $232 of VTI, 40% of the portfolio. Estimated tax on the sale: $12.",
+        "rationale": "Sell $349 of VTI in taxable-1. That leaves $231 of VTI, 39.8% of the portfolio. Estimated tax on the sale: $12.",
         "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $58 in a similar decline.",
         "exposure_notes": "",
-        "tax_impact": 11.51,
+        "tax_impact": 11.55,
         "peers": [
           "ITOT",
           "SCHB",
@@ -126,26 +126,26 @@
       }
     ],
     "target_weights": {
-      "VTI": 0.4,
-      "CASH": 0.6
+      "VTI": 0.398,
+      "CASH": 0.602
     },
-    "expected_return": 0.024608,
-    "expected_volatility": 0.064,
-    "stress_loss_dollars": 58.0,
+    "expected_return": 0.015399,
+    "expected_volatility": 0.067012,
+    "stress_loss_dollars": 57.71,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $2,848 vs required emergency fund $21,000 (already short by $18,500; the proposal must not draw it down) [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $2,849 vs required emergency fund $21,000 (already short by $18,500; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 6.4% vs limit 10.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 6.6% vs limit 10.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       }
     ],
     "tradeoffs": [

@@ -55,6 +55,286 @@
         }
       ],
       "sources": []
+    },
+    {
+      "ticker": "STGW",
+      "company_name": "STGW",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "STGW"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "GEO",
+      "company_name": "GEO",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "GEO"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "CXW",
+      "company_name": "CXW",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "CXW"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "BGC",
+      "company_name": "BGC",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "BGC"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "JXN",
+      "company_name": "JXN",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "JXN"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "MPC",
+      "company_name": "MPC",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "MPC"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "OVV",
+      "company_name": "OVV",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "OVV"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "CROX",
+      "company_name": "CROX",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "CROX"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "ANF",
+      "company_name": "ANF",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "ANF"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
+    },
+    {
+      "ticker": "DAR",
+      "company_name": "DAR",
+      "summary": "Company research unavailable: no SEC filing data could be loaded for this ticker.",
+      "quality": {
+        "piotroski_f": null,
+        "altman_z": null,
+        "roic": null
+      },
+      "valuation": null,
+      "risk_factors": [],
+      "analyst_signals": null,
+      "views": [],
+      "findings": [
+        {
+          "agent": "equity_analyst",
+          "severity": "warning",
+          "title": "Research data unavailable",
+          "detail": "cik: OfflineDataMissing",
+          "tickers": [
+            "DAR"
+          ],
+          "constraint_ids": [],
+          "sources": []
+        }
+      ],
+      "sources": []
     }
   ],
   "activity": [
@@ -76,6 +356,116 @@
       "detail": "sec_company_facts: OfflineDataMissing, sec_submissions: OfflineDataMissing, yfinance_profile: OfflineDataMissing",
       "tickers": [
         "NVDA"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "STGW: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "STGW"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "GEO: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "GEO"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "CXW: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "CXW"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "BGC: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "BGC"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "JXN: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "JXN"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "MPC: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "MPC"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "OVV: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "OVV"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "CROX: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "CROX"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "ANF: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "ANF"
+      ],
+      "constraint_ids": [],
+      "sources": []
+    },
+    {
+      "agent": "equity_analyst",
+      "severity": "info",
+      "title": "DAR: research unavailable",
+      "detail": "cik: OfflineDataMissing",
+      "tickers": [
+        "DAR"
       ],
       "constraint_ids": [],
       "sources": []

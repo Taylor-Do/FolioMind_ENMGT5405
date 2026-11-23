@@ -31,7 +31,9 @@ def score(state: FolioState) -> dict:
     supported = sum(c.status == "supported" for c in checks)
     risk = state.risk_post
     limits = [state.profile.max_drawdown_tolerance]
-    limits += [c.value for c in state.constraints if c.kind == "max_drawdown" and c.value is not None]
+    limits += [
+        c.value for c in state.constraints if c.kind == "max_drawdown" and c.value is not None and c.source != "risk"
+    ]  # the user's limit: tighter limits added after a Risk veto are Risk's asks, not the user's tolerance
     tolerance = min(limits)
     final = next((a for a in reversed(state.approvals) if a.step == "recommendation"), None)
     sources = [s for finding in state.activity for s in finding.sources]

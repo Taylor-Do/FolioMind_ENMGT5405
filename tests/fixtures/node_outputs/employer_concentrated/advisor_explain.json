@@ -1,60 +1,46 @@
 {
   "recommendation": {
-    "headline": "Rebalance: buy VXUS and reduce AAPL",
-    "summary": "Proposed: sell $142,800 of AAPL in taxable-1; buy $109,200 of VXUS in taxable-1. Expected return above cash is 4.2% a year with 12.4% volatility. In a 2022-style decline the portfolio could lose about $38,038 (20.9%). Costs: turnover 138.5%, estimated tax $12,740.",
+    "headline": "Rebalance: buy BSV, VWOB, VGLT, VCIT, XLF, SCHF, VEA, BCI and reduce AAPL",
+    "summary": "Proposed: sell $142,800 of AAPL in taxable-1; buy $6,591 of SCHF in taxable-1; buy $6,591 of VEA in taxable-1; buy $29,139 of BSV in taxable-1; and 5 more trades. Expected return above cash is 0.3% a year with 6.5% volatility. In a 2022-style decline the portfolio could lose about $31,472 (17.3%). Costs: turnover 147.1%, estimated tax $12,740.",
     "securities": [
       {
-        "ticker": "VXUS",
-        "name": "Vanguard Total International Stock ETF",
+        "ticker": "BSV",
+        "name": "Vanguard Short-Term Bond Index Fund ETF Shares",
         "action": "buy",
         "account_id": "taxable-1",
         "sizing": {
-          "ticker": "VXUS",
-          "dollars": 109200.0,
-          "weight": 0.6,
-          "months_of_expenses": 16.8,
-          "stress_loss_dollars": 31668.0,
+          "ticker": "BSV",
+          "dollars": 29139.47,
+          "weight": 0.160107,
+          "months_of_expenses": 4.48,
+          "stress_loss_dollars": 4662.32,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "16.8 months of expenses; could lose about $31,668 in a 2022-style decline; 60% of dollars but 81% of portfolio risk",
+          "explanation": "4.5 months of expenses; could lose about $4,662 in a 2022-style decline; 16% of dollars but 9% of portfolio risk",
           "current_dollars": 0.0,
-          "trade_dollars": 109200.0,
-          "pct_of_investable": 5.2,
+          "trade_dollars": 29139.47,
+          "pct_of_investable": 1.3876,
           "near_optimal_range": [
-            106326.57,
-            109282.27
+            0.0,
+            109258.0
           ],
-          "max_allowed_dollars": 12847.06,
+          "max_allowed_dollars": 67997.38,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 163800.0,
+              "cap_dollars": 67997.38,
               "factor": "investable_cash",
-              "constraint_id": null,
-              "binding": false
-            },
-            {
-              "name": "Respect the profile drawdown tolerance (2022 replay)",
-              "cap_dollars": 134931.03,
-              "factor": "optimizer",
-              "constraint_id": "dd-2022",
-              "binding": false
-            },
-            {
-              "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 12847.06,
-              "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             }
           ],
-          "risk_contribution": 0.811,
+          "risk_contribution": 0.0868,
           "size_by_confidence": {},
           "funding": [
             {
               "source": "sell:AAPL",
               "account_id": "taxable-1",
-              "dollars": 109200.0
+              "dollars": 29139.44
             }
           ],
           "staging_plan": [],
@@ -75,12 +61,833 @@
             }
           ]
         },
-        "rationale": "Buy $109,200 of VXUS in taxable-1. That brings VXUS (Vanguard Total International Stock ETF) to $109,200, 60% of the portfolio. It fills the international equity gap in your current holdings at low cost.",
-        "risk_summary": "In the 2022 decline VXUS fell about 29%. At the target size it could lose about $31,668 in a similar decline.",
+        "rationale": "Buy $29,139 of BSV in taxable-1. That brings BSV (Vanguard Short-Term Bond Index Fund ETF Shares) to $29,139, 16.0% of the portfolio.",
+        "risk_summary": "In the 2022 decline BSV fell about 16%. At the target size it could lose about $4,662 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
         "peers": [
-          "IXUS"
+          "AGG",
+          "BND",
+          "VCSH"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VWOB",
+        "name": "Vanguard Emerging Markets Government Bond Index Fund ETF Shares",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VWOB",
+          "dollars": 27457.61,
+          "weight": 0.150866,
+          "months_of_expenses": 4.22,
+          "stress_loss_dollars": 3294.91,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "4.2 months of expenses; could lose about $3,295 in a 2022-style decline; 15% of dollars but 6% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 27457.61,
+          "pct_of_investable": 1.3075,
+          "near_optimal_range": [
+            0.0,
+            109252.14
+          ],
+          "max_allowed_dollars": 66315.52,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 66315.52,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0608,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 27457.66
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $27,458 of VWOB in taxable-1. That brings VWOB (Vanguard Emerging Markets Government Bond Index Fund ETF Shares) to $27,458, 15.1% of the portfolio.",
+        "risk_summary": "In the 2022 decline VWOB fell about 12%. At the target size it could lose about $3,295 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "BNDX",
+          "IAGG",
+          "XEMD"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VGLT",
+        "name": "Vanguard Long-Term Treasury ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VGLT",
+          "dollars": 23444.88,
+          "weight": 0.128818,
+          "months_of_expenses": 3.61,
+          "stress_loss_dollars": 7736.81,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "3.6 months of expenses; could lose about $7,737 in a 2022-style decline; 13% of dollars but 15% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 23444.88,
+          "pct_of_investable": 1.1164,
+          "near_optimal_range": [
+            0.0,
+            81318.36
+          ],
+          "max_allowed_dollars": 36083.0,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 62302.79,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 36083.0,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.1515,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 23444.84
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $23,445 of VGLT in taxable-1. That brings VGLT (Vanguard Long-Term Treasury ETF) to $23,445, 12.9% of the portfolio.",
+        "risk_summary": "In the 2022 decline VGLT fell about 33%. At the target size it could lose about $7,737 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "TLT",
+          "SCHQ",
+          "SPTL"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VCIT",
+        "name": "Vanguard Intermediate-Term Corporate Bond ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VCIT",
+          "dollars": 18807.7,
+          "weight": 0.103339,
+          "months_of_expenses": 2.89,
+          "stress_loss_dollars": 3761.54,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "2.9 months of expenses; could lose about $3,762 in a 2022-style decline; 10% of dollars but 10% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 18807.7,
+          "pct_of_investable": 0.8956,
+          "near_optimal_range": [
+            0.0,
+            109235.11
+          ],
+          "max_allowed_dollars": 52483.39,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 57665.61,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 52483.39,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0965,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 18807.74
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $18,808 of VCIT in taxable-1. That brings VCIT (Vanguard Intermediate-Term Corporate Bond ETF) to $18,808, 10.3% of the portfolio.",
+        "risk_summary": "In the 2022 decline VCIT fell about 20%. At the target size it could lose about $3,762 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "LQD",
+          "SCHI",
+          "VCLT"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "XLF",
+        "name": "State Street Financial Select Sector SPDR ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "XLF",
+          "dollars": 9129.3,
+          "weight": 0.050161,
+          "months_of_expenses": 1.4,
+          "stress_loss_dollars": 1825.86,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "1.4 months of expenses; could lose about $1,826 in a 2022-style decline; 5% of dollars but 11% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 9129.3,
+          "pct_of_investable": 0.4347,
+          "near_optimal_range": [
+            0.0,
+            41731.27
+          ],
+          "max_allowed_dollars": 21146.57,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 47987.21,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 21146.57,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.1085,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 9129.39
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 4500.0
+            },
+            {
+              "month": 2,
+              "dollars": 4500.0
+            },
+            {
+              "month": 3,
+              "dollars": 129.3
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $9,129 of XLF in taxable-1. That brings XLF (State Street Financial Select Sector SPDR ETF) to $9,129, 5.0% of the portfolio.",
+        "risk_summary": "In the 2022 decline XLF fell about 20%. At the target size it could lose about $1,826 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "XLE",
+          "XLV"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "SCHF",
+        "name": "Schwab International Equity ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "SCHF",
+          "dollars": 6590.77,
+          "weight": 0.036213,
+          "months_of_expenses": 1.01,
+          "stress_loss_dollars": 1911.32,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "1.0 months of expenses; could lose about $1,911 in a 2022-style decline; 4% of dollars but 7% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 6590.77,
+          "pct_of_investable": 0.3138,
+          "near_optimal_range": [
+            0.0,
+            53735.03
+          ],
+          "max_allowed_dollars": 25743.9,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 45448.68,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 25743.9,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0678,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 6590.83
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 4500.0
+            },
+            {
+              "month": 2,
+              "dollars": 2090.77
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $6,591 of SCHF in taxable-1. That brings SCHF (Schwab International Equity ETF) to $6,591, 3.6% of the portfolio. It fills the international equity gap in your current holdings at low cost.",
+        "risk_summary": "In the 2022 decline SCHF fell about 29%. At the target size it could lose about $1,911 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "VXUS",
+          "IXUS",
+          "SPDW"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VEA",
+        "name": "Vanguard FTSE Developed Markets Index Fund ETF Shares",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VEA",
+          "dollars": 6590.77,
+          "weight": 0.036213,
+          "months_of_expenses": 1.01,
+          "stress_loss_dollars": 1911.32,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "1.0 months of expenses; could lose about $1,911 in a 2022-style decline; 4% of dollars but 7% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 6590.77,
+          "pct_of_investable": 0.3138,
+          "near_optimal_range": [
+            0.0,
+            53735.03
+          ],
+          "max_allowed_dollars": 25743.9,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 45448.68,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 25743.9,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0678,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 6590.82
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 4500.0
+            },
+            {
+              "month": 2,
+              "dollars": 2090.77
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $6,591 of VEA in taxable-1. That brings VEA (Vanguard FTSE Developed Markets Index Fund ETF Shares) to $6,591, 3.6% of the portfolio. It fills the international equity gap in your current holdings at low cost.",
+        "risk_summary": "In the 2022 decline VEA fell about 29%. At the target size it could lose about $1,911 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "VXUS",
+          "IXUS",
+          "SCHF"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "BCI",
+        "name": "abrdn Bloomberg All Commodity Strategy K-1 Free ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "BCI",
+          "dollars": 3781.6,
+          "weight": 0.020778,
+          "months_of_expenses": 0.58,
+          "stress_loss_dollars": 0.0,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "0.6 months of expenses; could lose about $0 in a 2022-style decline; 2% of dollars but 2% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 3781.6,
+          "pct_of_investable": 0.1801,
+          "near_optimal_range": [
+            0.0,
+            36204.84
+          ],
+          "max_allowed_dollars": 33130.08,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 42639.51,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 33130.08,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0156,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 3781.57
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 3781.6
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $3,782 of BCI in taxable-1. That brings BCI (abrdn Bloomberg All Commodity Strategy K-1 Free ETF) to $3,782, 2.1% of the portfolio.",
+        "risk_summary": "In the 2022 decline BCI fell about 0%. At the target size it could lose about $0 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "PDBC",
+          "DBC",
+          "CMDY"
         ],
         "has_equity_report": false,
         "sources": [
@@ -132,36 +939,22 @@
           "weight": 0.1,
           "months_of_expenses": 2.8,
           "stress_loss_dollars": 6370.0,
-          "limiting_factor": "exposure_cap",
-          "limiting_constraint_id": "risk-cap-AAPL",
-          "explanation": "2.8 months of expenses; could lose about $6,370 in a 2022-style decline; 10% of dollars but 19% of portfolio risk; capped at $18,200 by exposure cap",
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "2.8 months of expenses; could lose about $6,370 in a 2022-style decline; 10% of dollars but 34% of portfolio risk",
           "current_dollars": 161000.0,
           "trade_dollars": -142800.0,
           "pct_of_investable": null,
           "near_optimal_range": [
-            16642.73,
+            13990.38,
             18200.0
           ],
-          "max_allowed_dollars": 18200.0,
+          "max_allowed_dollars": 13148.56,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 72800.0,
+              "cap_dollars": 57057.91,
               "factor": "investable_cash",
-              "constraint_id": null,
-              "binding": false
-            },
-            {
-              "name": "Respect the profile drawdown tolerance (2022 replay)",
-              "cap_dollars": 39520.0,
-              "factor": "optimizer",
-              "constraint_id": "dd-2022",
-              "binding": false
-            },
-            {
-              "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 24752.0,
-              "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             },
@@ -177,10 +970,17 @@
               "cap_dollars": 18200.0,
               "factor": "exposure_cap",
               "constraint_id": "risk-cap-AAPL",
-              "binding": true
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 13148.56,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
             }
           ],
-          "risk_contribution": 0.189,
+          "risk_contribution": 0.3448,
           "size_by_confidence": {},
           "funding": [],
           "staging_plan": [],
@@ -207,7 +1007,8 @@
         "tax_impact": 12740.24,
         "peers": [
           "MSFT",
-          "NVDA"
+          "NVDA",
+          "GCT"
         ],
         "has_equity_report": true,
         "sources": [
@@ -251,26 +1052,33 @@
     ],
     "target_weights": {
       "AAPL": 0.1,
-      "VXUS": 0.6,
-      "CASH": 0.3
+      "SCHF": 0.0362,
+      "VEA": 0.0362,
+      "BSV": 0.1601,
+      "VWOB": 0.1509,
+      "VGLT": 0.1288,
+      "VCIT": 0.1033,
+      "BCI": 0.0208,
+      "XLF": 0.0502,
+      "CASH": 0.2135
     },
-    "expected_return": 0.041749,
-    "expected_volatility": 0.12362,
-    "stress_loss_dollars": 38038.0,
+    "expected_return": 0.002736,
+    "expected_volatility": 0.065433,
+    "stress_loss_dollars": 31472.01,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $93,600 vs required emergency fund $39,000 [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $77,858 vs required emergency fund $39,000 [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 12.5% vs limit 25.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 6.7% vs limit 25.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "employer-cap",
@@ -283,7 +1091,6 @@
     "tradeoffs": [
       "Limited by your rule to keep AAPL at or under 10% of the portfolio.",
       "Limited by the Risk agent's cap on AAPL.",
-      "Limited by the default single-fund cap.",
       "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
@@ -312,9 +1119,16 @@
       "agent": "advisor",
       "severity": "info",
       "title": "Recommendation explained (template)",
-      "detail": "Rebalance: buy VXUS and reduce AAPL",
+      "detail": "Rebalance: buy BSV, VWOB, VGLT, VCIT, XLF, SCHF, VEA, BCI and reduce AAPL",
       "tickers": [
-        "VXUS",
+        "BSV",
+        "VWOB",
+        "VGLT",
+        "VCIT",
+        "XLF",
+        "SCHF",
+        "VEA",
+        "BCI",
         "AAPL"
       ],
       "constraint_ids": [],

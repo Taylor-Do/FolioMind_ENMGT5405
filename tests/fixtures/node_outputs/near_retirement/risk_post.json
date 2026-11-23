@@ -1,18 +1,23 @@
 {
   "risk_post": {
     "stage": "post",
-    "annual_volatility": 0.033,
-    "var_95": 0.003419,
-    "cvar_95": 0.004288,
-    "max_drawdown": 0.096,
+    "annual_volatility": 0.047826,
+    "var_95": 0.004956,
+    "cvar_95": 0.006214,
+    "max_drawdown": 0.119486,
     "beta": null,
     "sharpe": null,
     "stress_test": {
       "scenario": "2022",
-      "portfolio_loss": 0.096,
-      "portfolio_loss_dollars": 9955.2,
+      "portfolio_loss": 0.119486,
+      "portfolio_loss_dollars": 12390.8,
       "per_ticker_loss": {
-        "BND": 0.16
+        "BND": 0.16,
+        "SPYM": 0.25,
+        "VEA": 0.29,
+        "CLIP": 0.0,
+        "SCYB": 0.15,
+        "BCI": 0.0
       }
     },
     "suitability": {
@@ -25,10 +30,15 @@
       {
         "agent": "risk",
         "severity": "info",
-        "title": "Proposal: volatility 3.3%/yr, 1-day VaR 0.3%, 2022 loss 10% ($9,955) (estimated)",
-        "detail": "Historical max drawdown 10%.",
+        "title": "Proposal: volatility 4.8%/yr, 1-day VaR 0.5%, 2022 loss 12% ($12,391) (estimated)",
+        "detail": "Historical max drawdown 12%.",
         "tickers": [
-          "BND"
+          "BCI",
+          "BND",
+          "CLIP",
+          "SCYB",
+          "SPYM",
+          "VEA"
         ],
         "constraint_ids": [],
         "sources": [
@@ -73,7 +83,7 @@
         "agent": "risk",
         "severity": "info",
         "title": "Some risk figures are estimates",
-        "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for BND are asset-class estimates.",
+        "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for BND, SPYM, VEA, CLIP, SCYB, BCI are asset-class estimates.",
         "tickers": [],
         "constraint_ids": [],
         "sources": [
@@ -160,10 +170,15 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Proposal: volatility 3.3%/yr, 1-day VaR 0.3%, 2022 loss 10% ($9,955) (estimated)",
-      "detail": "Historical max drawdown 10%.",
+      "title": "Proposal: volatility 4.8%/yr, 1-day VaR 0.5%, 2022 loss 12% ($12,391) (estimated)",
+      "detail": "Historical max drawdown 12%.",
       "tickers": [
-        "BND"
+        "BCI",
+        "BND",
+        "CLIP",
+        "SCYB",
+        "SPYM",
+        "VEA"
       ],
       "constraint_ids": [],
       "sources": [
@@ -208,7 +223,7 @@
       "agent": "risk",
       "severity": "info",
       "title": "Some risk figures are estimates",
-      "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for BND are asset-class estimates.",
+      "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for BND, SPYM, VEA, CLIP, SCYB, BCI are asset-class estimates.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

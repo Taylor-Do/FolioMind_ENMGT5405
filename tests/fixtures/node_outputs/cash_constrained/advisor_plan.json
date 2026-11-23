@@ -6,11 +6,23 @@
       "Measure look-through exposure and hidden concentration",
       "Review current risk and set position caps",
       "Shortlist low-cost funds for exposure gaps",
+      "Deep-dive individual stocks: STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR",
       "Optimize from the current portfolio within your limits",
       "Risk review of the proposal (veto and re-solve if needed)",
       "Check every constraint, explain, and fact-check the explanation"
     ],
-    "tickers_to_research": [],
+    "tickers_to_research": [
+      "STGW",
+      "GEO",
+      "CXW",
+      "BGC",
+      "JXN",
+      "MPC",
+      "OVV",
+      "CROX",
+      "ANF",
+      "DAR"
+    ],
     "questions_for_user": [
       "Your emergency fund is below target. Should new savings go there first?"
     ]
@@ -19,9 +31,20 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Plan drafted (rules): 7 steps",
-      "detail": "Review Morgan (cash reserve gap)'s portfolio for a 30-year horizon at conservative risk, within the stated limits. Stocks to research: none.",
-      "tickers": [],
+      "title": "Plan drafted (rules): 8 steps",
+      "detail": "Review Morgan (cash reserve gap)'s portfolio for a 30-year horizon at conservative risk, within the stated limits. Stocks to research: STGW, GEO, CXW, BGC, JXN, MPC, OVV, CROX, ANF, DAR.",
+      "tickers": [
+        "STGW",
+        "GEO",
+        "CXW",
+        "BGC",
+        "JXN",
+        "MPC",
+        "OVV",
+        "CROX",
+        "ANF",
+        "DAR"
+      ],
       "constraint_ids": [],
       "sources": [
         {

@@ -1,8 +1,615 @@
 {
   "recommendation": {
-    "headline": "Rebalance: reduce BND",
-    "summary": "Proposed: sell $3,480 of BND in taxable-1. Expected return above cash is 0.5% a year with 3.3% volatility. In a 2022-style decline the portfolio could lose about $9,955 (9.6%). Costs: turnover 3.4%, estimated tax $0.",
+    "headline": "Rebalance: buy CLIP, SPYM, VEA, SCYB, BCI and reduce BND",
+    "summary": "Proposed: sell $34,364 of BND in taxable-1; buy $15,223 of SPYM in taxable-1; buy $11,422 of VEA in taxable-1; buy $25,175 of CLIP in taxable-1; and 2 more trades. Expected return above cash is 1.2% a year with 4.9% volatility. In a 2022-style decline the portfolio could lose about $12,391 (11.9%). Costs: turnover 85.6%, estimated tax $0.",
     "securities": [
+      {
+        "ticker": "CLIP",
+        "name": "Global X 1-3 Month T-Bill ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "CLIP",
+          "dollars": 25174.63,
+          "weight": 0.242764,
+          "months_of_expenses": 5.59,
+          "stress_loss_dollars": 0.0,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "5.6 months of expenses; could lose about $0 in a 2022-style decline; 24% of dollars but 0% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 25174.63,
+          "pct_of_investable": 0.6625,
+          "near_optimal_range": [
+            15325.59,
+            33453.86
+          ],
+          "max_allowed_dollars": 43186.59,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 43186.59,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0023,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:BND",
+              "account_id": "taxable-1",
+              "dollars": 15916.59
+            },
+            {
+              "source": "cash",
+              "account_id": "taxable-1",
+              "dollars": 9258.0
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $25,175 of CLIP in taxable-1. That brings CLIP (Global X 1-3 Month T-Bill ETF) to $25,175, 24.3% of the portfolio.",
+        "risk_summary": "In the 2022 decline CLIP fell about 0%. At the target size it could lose about $0 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "SGOV",
+          "BIL",
+          "ICSH"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "SPYM",
+        "name": "State Street SPDR Portfolio S&P 500 ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "SPYM",
+          "dollars": 15223.16,
+          "weight": 0.1468,
+          "months_of_expenses": 3.38,
+          "stress_loss_dollars": 3805.79,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "3.4 months of expenses; could lose about $3,806 in a 2022-style decline; 15% of dollars but 46% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 15223.16,
+          "pct_of_investable": 0.4006,
+          "near_optimal_range": [
+            1423.9,
+            20774.47
+          ],
+          "max_allowed_dollars": 6780.05,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 33235.12,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 15223.19,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 6780.05,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.4605,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:BND",
+              "account_id": "taxable-1",
+              "dollars": 9624.82
+            },
+            {
+              "source": "cash",
+              "account_id": "taxable-1",
+              "dollars": 5598.35
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $15,223 of SPYM in taxable-1. That brings SPYM (State Street SPDR Portfolio S&P 500 ETF) to $15,223, 14.7% of the portfolio.",
+        "risk_summary": "In the 2022 decline SPYM fell about 25%. At the target size it could lose about $3,806 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "ITOT",
+          "SCHB",
+          "VOO"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VEA",
+        "name": "Vanguard FTSE Developed Markets Index Fund ETF Shares",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VEA",
+          "dollars": 11421.62,
+          "weight": 0.110141,
+          "months_of_expenses": 2.54,
+          "stress_loss_dollars": 3312.27,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "2.5 months of expenses; could lose about $3,312 in a 2022-style decline; 11% of dollars but 34% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 11421.62,
+          "pct_of_investable": 0.3006,
+          "near_optimal_range": [
+            5334.08,
+            16631.21
+          ],
+          "max_allowed_dollars": 7619.59,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 29433.59,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 11421.64,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 7619.59,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.3444,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:BND",
+              "account_id": "taxable-1",
+              "dollars": 7221.32
+            },
+            {
+              "source": "cash",
+              "account_id": "taxable-1",
+              "dollars": 4200.33
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $11,422 of VEA in taxable-1. That brings VEA (Vanguard FTSE Developed Markets Index Fund ETF Shares) to $11,422, 11.0% of the portfolio.",
+        "risk_summary": "In the 2022 decline VEA fell about 29%. At the target size it could lose about $3,312 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "VXUS",
+          "IXUS",
+          "SCHF"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "SCYB",
+        "name": "Schwab High Yield Bond ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "SCYB",
+          "dollars": 1735.42,
+          "weight": 0.016735,
+          "months_of_expenses": 0.39,
+          "stress_loss_dollars": 260.31,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": "dd-2022",
+          "explanation": "0.4 months of expenses; could lose about $260 in a 2022-style decline; 2% of dollars but 2% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 1735.42,
+          "pct_of_investable": 0.0457,
+          "near_optimal_range": [
+            0.0,
+            9323.03
+          ],
+          "max_allowed_dollars": 1735.46,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 19747.38,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 1735.46,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": true
+            }
+          ],
+          "risk_contribution": 0.0232,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:BND",
+              "account_id": "taxable-1",
+              "dollars": 1097.2
+            },
+            {
+              "source": "cash",
+              "account_id": "taxable-1",
+              "dollars": 638.2
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 1735.42
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $1,735 of SCYB in taxable-1. That brings SCYB (Schwab High Yield Bond ETF) to $1,735, 1.7% of the portfolio. Why not more? The size is set by your rule to lose at most 12% in a 2022-style decline.",
+        "risk_summary": "In the 2022 decline SCYB fell about 15%. At the target size it could lose about $260 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "USHY",
+          "HYG",
+          "HYLB"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "BCI",
+        "name": "abrdn Bloomberg All Commodity Strategy K-1 Free ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "BCI",
+          "dollars": 797.14,
+          "weight": 0.007687,
+          "months_of_expenses": 0.18,
+          "stress_loss_dollars": 0.0,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "0.2 months of expenses; could lose about $0 in a 2022-style decline; 1% of dollars but 1% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 797.14,
+          "pct_of_investable": 0.021,
+          "near_optimal_range": [
+            0.0,
+            3836.97
+          ],
+          "max_allowed_dollars": 13581.45,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 18809.11,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 13581.45,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0095,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:BND",
+              "account_id": "taxable-1",
+              "dollars": 504.0
+            },
+            {
+              "source": "cash",
+              "account_id": "taxable-1",
+              "dollars": 293.15
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 797.14
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $797 of BCI in taxable-1. That brings BCI (abrdn Bloomberg All Commodity Strategy K-1 Free ETF) to $797, 0.8% of the portfolio.",
+        "risk_summary": "In the 2022 decline BCI fell about 0%. At the target size it could lose about $0 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "PDBC",
+          "DBC",
+          "CMDY"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
       {
         "ticker": "BND",
         "name": "Vanguard Total Bond Market ETF",
@@ -10,45 +617,45 @@
         "account_id": "taxable-1",
         "sizing": {
           "ticker": "BND",
-          "dollars": 62220.0,
-          "weight": 0.6,
-          "months_of_expenses": 13.83,
-          "stress_loss_dollars": 9955.2,
+          "dollars": 31336.07,
+          "weight": 0.30218,
+          "months_of_expenses": 6.96,
+          "stress_loss_dollars": 5013.77,
           "limiting_factor": "optimizer",
-          "limiting_constraint_id": null,
-          "explanation": "13.8 months of expenses; could lose about $9,955 in a 2022-style decline; 60% of dollars but 100% of portfolio risk",
+          "limiting_constraint_id": "dd-2022",
+          "explanation": "7.0 months of expenses; could lose about $5,014 in a 2022-style decline; 30% of dollars but 16% of portfolio risk",
           "current_dollars": 65700.0,
-          "trade_dollars": -3480.0,
+          "trade_dollars": -34363.93,
           "pct_of_investable": null,
           "near_optimal_range": [
-            62144.56,
-            62221.6
+            23381.84,
+            37235.42
           ],
-          "max_allowed_dollars": 0.0,
+          "max_allowed_dollars": 31336.11,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 103700.0,
+              "cap_dollars": 49348.03,
               "factor": "investable_cash",
               "constraint_id": null,
               "binding": false
             },
             {
-              "name": "Respect the profile drawdown tolerance (2022 replay)",
-              "cap_dollars": 77775.0,
-              "factor": "optimizer",
-              "constraint_id": "dd-2022",
-              "binding": false
-            },
-            {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 0.0,
+              "cap_dollars": 43775.28,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 31336.11,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": true
             }
           ],
-          "risk_contribution": 1.0,
+          "risk_contribution": 0.1601,
           "size_by_confidence": {},
           "funding": [],
           "staging_plan": [],
@@ -69,12 +676,14 @@
             }
           ]
         },
-        "rationale": "Sell $3,480 of BND in taxable-1. That leaves $62,220 of BND, 60% of the portfolio. The sale is in an account where selling costs no tax.",
-        "risk_summary": "In the 2022 decline BND fell about 16%. At the target size it could lose about $9,955 in a similar decline.",
+        "rationale": "Sell $34,364 of BND in taxable-1. That leaves $31,336 of BND, 30.2% of the portfolio. The sale is in an account where selling costs no tax.",
+        "risk_summary": "In the 2022 decline BND fell about 16%. At the target size it could lose about $5,014 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
         "peers": [
-          "AGG"
+          "AGG",
+          "BSV",
+          "VCSH"
         ],
         "has_equity_report": false,
         "sources": [
@@ -117,31 +726,36 @@
       }
     ],
     "target_weights": {
-      "BND": 0.6,
-      "CASH": 0.4
+      "BND": 0.3022,
+      "SPYM": 0.1468,
+      "VEA": 0.1101,
+      "CLIP": 0.2428,
+      "SCYB": 0.0167,
+      "BCI": 0.0077,
+      "CASH": 0.1737
     },
-    "expected_return": 0.004537,
-    "expected_volatility": 0.033,
-    "stress_loss_dollars": 9955.2,
+    "expected_return": 0.012083,
+    "expected_volatility": 0.049475,
+    "stress_loss_dollars": 12390.8,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $68,480 vs required emergency fund $27,000 [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $45,012 vs required emergency fund $27,000 [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 3.3% vs limit 12.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 4.8% vs limit 12.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       }
     ],
     "tradeoffs": [
-      "Limited by the default single-fund cap.",
-      "Relaxed to make your goals fit: the income target.",
+      "Limited by your rule to lose at most 12% in a 2022-style decline.",
+      "Limited by the income target.",
       "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
@@ -170,8 +784,13 @@
       "agent": "advisor",
       "severity": "info",
       "title": "Recommendation explained (template)",
-      "detail": "Rebalance: reduce BND",
+      "detail": "Rebalance: buy CLIP, SPYM, VEA, SCYB, BCI and reduce BND",
       "tickers": [
+        "CLIP",
+        "SPYM",
+        "VEA",
+        "SCYB",
+        "BCI",
         "BND"
       ],
       "constraint_ids": [],

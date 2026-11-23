@@ -7,14 +7,14 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $2,848 vs required emergency fund $21,000 (already short by $18,500; the proposal must not draw it down) [hard]"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $2,849 vs required emergency fund $21,000 (already short by $18,500; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 6.4% vs limit 10.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 6.6% vs limit 10.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       }
     ]
   },

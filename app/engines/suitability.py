@@ -23,15 +23,24 @@ from app.schemas import Constraint, ConstraintKind, SuitabilityResult, UserProfi
 from app.tools.risk_metrics import STRESS_WINDOWS, history_start_covers
 
 
+def _user_drawdown_limits(constraints: Iterable[Constraint]) -> list[Constraint]:
+    """Hard max-drawdown limits the user set. Limits the optimizer added after a Risk veto (source "risk") are
+    excluded: they are Risk's own asks, not the user's tolerance. Counting them made the tolerance shrink every
+    negotiation round (each veto asked for a tighter limit than the last one it had itself created)."""
+    return [
+        c
+        for c in constraints
+        if c.kind == ConstraintKind.MAX_DRAWDOWN and c.hard and c.value is not None and c.source != "risk"
+    ]
+
+
 def drawdown_tolerance(profile: UserProfile, constraints: Iterable[Constraint] = ()) -> float:
-    """The tightest of the profile's stated tolerance and any hard max-drawdown constraint."""
-    limits = [profile.max_drawdown_tolerance]
-    limits += [c.value for c in constraints if c.kind == ConstraintKind.MAX_DRAWDOWN and c.hard and c.value is not None]
-    return min(limits)
+    """The tightest of the profile's stated tolerance and any hard max-drawdown limit the user set."""
+    return min([profile.max_drawdown_tolerance, *(c.value for c in _user_drawdown_limits(constraints))])
 
 
 def drawdown_constraint_ids(constraints: Iterable[Constraint]) -> list[str]:
-    return [c.id for c in constraints if c.kind == ConstraintKind.MAX_DRAWDOWN and c.hard]
+    return [c.id for c in _user_drawdown_limits(constraints)]
 
 
 def check_suitability(

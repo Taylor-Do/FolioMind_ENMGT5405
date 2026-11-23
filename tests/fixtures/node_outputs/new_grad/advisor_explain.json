@@ -1,58 +1,56 @@
 {
   "recommendation": {
-    "headline": "Rebalance: buy VTI, VFIFX and reduce AAPL, QQQ",
-    "summary": "Proposed: sell $3,450 of AAPL in taxable-1; buy $1,108 of VFIFX in taxable-1; buy $2,342 of VTI in taxable-1; sell $1,530 of QQQ in roth-1; and 2 more trades. Expected return above cash is 4.4% a year with 15.0% volatility. In a 2022-style decline the portfolio could lose about $2,893 (24.6%). Costs: turnover 84.7%, estimated tax $173. Your emergency fund is $2,700 short of its $19,200 target, so new savings should go there first.",
+    "headline": "Rebalance: buy VWOB, VGLT, BSV, VCIT, BCI and reduce AAPL, QQQ, VFIFX",
+    "summary": "Proposed: sell $3,450 of AAPL in taxable-1; buy $516 of BSV in taxable-1; buy $897 of VWOB in taxable-1; buy $856 of VGLT in taxable-1; and 13 more trades. Expected return above cash is 0.7% a year with 6.6% volatility. In a 2022-style decline the portfolio could lose about $2,101 (17.9%). Costs: turnover 123.7%, estimated tax $173. Your emergency fund is $2,700 short of its $19,200 target, so new savings should go there first.",
     "securities": [
       {
-        "ticker": "VTI",
-        "name": "Vanguard Total Stock Market ETF",
-        "action": "add",
+        "ticker": "VWOB",
+        "name": "Vanguard Emerging Markets Government Bond Index Fund ETF Shares",
+        "action": "buy",
         "account_id": "taxable-1",
         "sizing": {
-          "ticker": "VTI",
-          "dollars": 7056.0,
-          "weight": 0.6,
-          "months_of_expenses": 2.21,
-          "stress_loss_dollars": 1764.0,
+          "ticker": "VWOB",
+          "dollars": 2131.62,
+          "weight": 0.18126,
+          "months_of_expenses": 0.67,
+          "stress_loss_dollars": 255.79,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "2.2 months of expenses; could lose about $1,764 in a 2022-style decline; 60% of dollars but 63% of portfolio risk",
-          "current_dollars": 3480.0,
-          "trade_dollars": 3576.0,
+          "explanation": "0.7 months of expenses; could lose about $256 in a 2022-style decline; 18% of dollars but 7% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 2131.62,
           "pct_of_investable": null,
           "near_optimal_range": [
-            6283.75,
-            7056.9
+            0.0,
+            6738.43
           ],
-          "max_allowed_dollars": 1406.95,
+          "max_allowed_dollars": 4142.6,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 7056.0,
+              "cap_dollars": 4142.6,
               "factor": "investable_cash",
-              "constraint_id": null,
-              "binding": false
-            },
-            {
-              "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 1406.95,
-              "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             }
           ],
-          "risk_contribution": 0.6347,
+          "risk_contribution": 0.072,
           "size_by_confidence": {},
           "funding": [
             {
               "source": "sell:AAPL",
               "account_id": "taxable-1",
-              "dollars": 2341.78
+              "dollars": 897.22
             },
             {
               "source": "sell:QQQ",
               "account_id": "roth-1",
-              "dollars": 1234.22
+              "dollars": 404.47
+            },
+            {
+              "source": "sell:VFIFX",
+              "account_id": "401k-1",
+              "dollars": 829.92
             }
           ],
           "staging_plan": [],
@@ -73,14 +71,14 @@
             }
           ]
         },
-        "rationale": "Buy $2,342 of VTI in taxable-1; buy $1,234 of VTI in roth-1. That brings VTI (Vanguard Total Stock Market ETF) to $7,056, 60% of the portfolio.",
-        "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $1,764 in a similar decline.",
+        "rationale": "Buy $897 of VWOB in taxable-1; buy $404 of VWOB in roth-1; buy $830 of VWOB in 401k-1. That brings VWOB (Vanguard Emerging Markets Government Bond Index Fund ETF Shares) to $2,132, 18.1% of the portfolio.",
+        "risk_summary": "In the 2022 decline VWOB fell about 12%. At the target size it could lose about $256 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
         "peers": [
-          "ITOT",
-          "SCHB",
-          "VOO"
+          "BNDX",
+          "IAGG",
+          "XEMD"
         ],
         "has_equity_report": false,
         "sources": [
@@ -122,55 +120,60 @@
         ]
       },
       {
-        "ticker": "VFIFX",
-        "name": "Vanguard Target Retirement 2050 Fund",
-        "action": "add",
+        "ticker": "VGLT",
+        "name": "Vanguard Long-Term Treasury ETF",
+        "action": "buy",
         "account_id": "taxable-1",
         "sizing": {
-          "ticker": "VFIFX",
-          "dollars": 4704.0,
-          "weight": 0.4,
-          "months_of_expenses": 1.47,
-          "stress_loss_dollars": 1128.96,
+          "ticker": "VGLT",
+          "dollars": 2003.09,
+          "weight": 0.170331,
+          "months_of_expenses": 0.63,
+          "stress_loss_dollars": 661.02,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "1.5 months of expenses; could lose about $1,129 in a 2022-style decline; 40% of dollars but 37% of portfolio risk",
-          "current_dollars": 3300.0,
-          "trade_dollars": 1404.0,
+          "explanation": "0.6 months of expenses; could lose about $661 in a 2022-style decline; 17% of dollars but 20% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 2003.09,
           "pct_of_investable": null,
           "near_optimal_range": [
-            4079.95,
-            5476.27
+            79.14,
+            3834.55
           ],
-          "max_allowed_dollars": 2756.48,
+          "max_allowed_dollars": 2425.77,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 4704.0,
+              "cap_dollars": 4014.08,
               "factor": "investable_cash",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 2756.48,
+              "cap_dollars": 2425.77,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             }
           ],
-          "risk_contribution": 0.3653,
+          "risk_contribution": 0.1972,
           "size_by_confidence": {},
           "funding": [
             {
               "source": "sell:AAPL",
               "account_id": "taxable-1",
-              "dollars": 1108.22
+              "dollars": 856.08
             },
             {
               "source": "sell:QQQ",
               "account_id": "roth-1",
-              "dollars": 295.78
+              "dollars": 365.18
+            },
+            {
+              "source": "sell:VFIFX",
+              "account_id": "401k-1",
+              "dollars": 781.83
             }
           ],
           "staging_plan": [],
@@ -191,12 +194,378 @@
             }
           ]
         },
-        "rationale": "Buy $1,108 of VFIFX in taxable-1; buy $296 of VFIFX in roth-1. That brings VFIFX (Vanguard Target Retirement 2050 Fund) to $4,704, 40% of the portfolio.",
-        "risk_summary": "In the 2022 decline VFIFX fell about 24%. At the target size it could lose about $1,129 in a similar decline.",
+        "rationale": "Buy $856 of VGLT in taxable-1; buy $365 of VGLT in roth-1; buy $782 of VGLT in 401k-1. That brings VGLT (Vanguard Long-Term Treasury ETF) to $2,003, 17.0% of the portfolio.",
+        "risk_summary": "In the 2022 decline VGLT fell about 33%. At the target size it could lose about $661 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
         "peers": [
-          "VLXVX"
+          "TLT",
+          "SCHQ",
+          "SPTL"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "BSV",
+        "name": "Vanguard Short-Term Bond Index Fund ETF Shares",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "BSV",
+          "dollars": 1321.99,
+          "weight": 0.112414,
+          "months_of_expenses": 0.41,
+          "stress_loss_dollars": 211.52,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "0.4 months of expenses; could lose about $212 in a 2022-style decline; 11% of dollars but 6% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 1321.99,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            0.0,
+            7056.0
+          ],
+          "max_allowed_dollars": 3332.97,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 3332.97,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0597,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 516.25
+            },
+            {
+              "source": "sell:QQQ",
+              "account_id": "roth-1",
+              "dollars": 305.77
+            },
+            {
+              "source": "sell:VFIFX",
+              "account_id": "401k-1",
+              "dollars": 499.96
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $516 of BSV in taxable-1; buy $306 of BSV in roth-1; buy $500 of BSV in 401k-1. That brings BSV (Vanguard Short-Term Bond Index Fund ETF Shares) to $1,322, 11.2% of the portfolio.",
+        "risk_summary": "In the 2022 decline BSV fell about 16%. At the target size it could lose about $212 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "AGG",
+          "BND",
+          "VCSH"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VCIT",
+        "name": "Vanguard Intermediate-Term Corporate Bond ETF",
+        "action": "buy",
+        "account_id": "401k-1",
+        "sizing": {
+          "ticker": "VCIT",
+          "dollars": 513.25,
+          "weight": 0.043644,
+          "months_of_expenses": 0.16,
+          "stress_loss_dollars": 102.65,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "0.2 months of expenses; could lose about $103 in a 2022-style decline; 4% of dollars but 4% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 513.25,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            0.0,
+            3731.81
+          ],
+          "max_allowed_dollars": 2524.24,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 2524.24,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0398,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 177.4
+            },
+            {
+              "source": "sell:QQQ",
+              "account_id": "roth-1",
+              "dollars": 151.5
+            },
+            {
+              "source": "sell:VFIFX",
+              "account_id": "401k-1",
+              "dollars": 184.35
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 308.33
+            },
+            {
+              "month": 2,
+              "dollars": 204.92
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $177 of VCIT in taxable-1; buy $152 of VCIT in roth-1; buy $184 of VCIT in 401k-1. That brings VCIT (Vanguard Intermediate-Term Corporate Bond ETF) to $513, 4.4% of the portfolio.",
+        "risk_summary": "In the 2022 decline VCIT fell about 20%. At the target size it could lose about $103 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "LQD",
+          "SCHI",
+          "VCLT"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "BCI",
+        "name": "abrdn Bloomberg All Commodity Strategy K-1 Free ETF",
+        "action": "buy",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "BCI",
+          "dollars": 299.07,
+          "weight": 0.025431,
+          "months_of_expenses": 0.09,
+          "stress_loss_dollars": 0.0,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "0.1 months of expenses; could lose about $0 in a 2022-style decline; 3% of dollars but 2% of portfolio risk",
+          "current_dollars": 0.0,
+          "trade_dollars": 299.07,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            0.0,
+            1101.14
+          ],
+          "max_allowed_dollars": 2167.87,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 2310.05,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 2167.87,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0188,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 150.25
+            },
+            {
+              "source": "sell:VFIFX",
+              "account_id": "401k-1",
+              "dollars": 148.81
+            }
+          ],
+          "staging_plan": [
+            {
+              "month": 1,
+              "dollars": 299.07
+            }
+          ],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $150 of BCI in taxable-1; buy $149 of BCI in 401k-1. That brings BCI (abrdn Bloomberg All Commodity Strategy K-1 Free ETF) to $299, 2.5% of the portfolio.",
+        "risk_summary": "In the 2022 decline BCI fell about 0%. At the target size it could lose about $0 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "PDBC",
+          "DBC",
+          "CMDY"
         ],
         "has_equity_report": false,
         "sources": [
@@ -248,24 +617,38 @@
           "weight": 0.0,
           "months_of_expenses": 0.0,
           "stress_loss_dollars": 0.0,
-          "limiting_factor": "investable_cash",
+          "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "0.0 months of expenses; could lose about $0 in a 2022-style decline; 0% of dollars but 0% of portfolio risk; capped at $0 by investable cash",
+          "explanation": "0.0 months of expenses; could lose about $0 in a 2022-style decline; 0% of dollars but 0% of portfolio risk",
           "current_dollars": 3450.0,
           "trade_dollars": -3450.0,
           "pct_of_investable": null,
           "near_optimal_range": [
             0.0,
-            96.89
+            270.63
           ],
-          "max_allowed_dollars": 0.0,
+          "max_allowed_dollars": 714.73,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 0.0,
+              "cap_dollars": 2010.98,
               "factor": "investable_cash",
               "constraint_id": null,
-              "binding": true
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 1050.93,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk review: AAPL at most 8%",
+              "cap_dollars": 714.73,
+              "factor": "exposure_cap",
+              "constraint_id": "risk-cap-AAPL",
+              "binding": false
             }
           ],
           "risk_contribution": 0.0,
@@ -295,7 +678,8 @@
         "tax_impact": 173.1,
         "peers": [
           "MSFT",
-          "NVDA"
+          "NVDA",
+          "GCT"
         ],
         "has_equity_report": true,
         "sources": [
@@ -347,24 +731,31 @@
           "weight": 0.0,
           "months_of_expenses": 0.0,
           "stress_loss_dollars": 0.0,
-          "limiting_factor": "investable_cash",
+          "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "0.0 months of expenses; could lose about $0 in a 2022-style decline; 0% of dollars but 0% of portfolio risk; capped at $0 by investable cash",
+          "explanation": "0.0 months of expenses; could lose about $0 in a 2022-style decline; 0% of dollars but 0% of portfolio risk",
           "current_dollars": 1530.0,
           "trade_dollars": -1530.0,
           "pct_of_investable": null,
           "near_optimal_range": [
             0.0,
-            60.1
+            75.55
           ],
-          "max_allowed_dollars": 0.0,
+          "max_allowed_dollars": 1357.37,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 0.0,
+              "cap_dollars": 2010.98,
               "factor": "investable_cash",
               "constraint_id": null,
-              "binding": true
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 1357.37,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
             }
           ],
           "risk_contribution": 0.0,
@@ -393,7 +784,114 @@
         "exposure_notes": "",
         "tax_impact": 0.0,
         "peers": [
-          "QQQM"
+          "QQQM",
+          "XLK",
+          "FTEC"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VFIFX",
+        "name": "Vanguard Target Retirement 2050 Fund",
+        "action": "sell",
+        "account_id": "401k-1",
+        "sizing": {
+          "ticker": "VFIFX",
+          "dollars": 0.0,
+          "weight": 0.0,
+          "months_of_expenses": 0.0,
+          "stress_loss_dollars": 0.0,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "0.0 months of expenses; could lose about $0 in a 2022-style decline; 0% of dollars but 0% of portfolio risk",
+          "current_dollars": 3300.0,
+          "trade_dollars": -3300.0,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            0.0,
+            862.07
+          ],
+          "max_allowed_dollars": 1932.23,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 2010.98,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 1932.23,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.0,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $3,300 of VFIFX in 401k-1. That sells the whole VFIFX position. The sale is in an account where selling costs no tax.",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "VLXVX"
         ],
         "has_equity_report": false,
         "sources": [
@@ -436,44 +934,48 @@
       }
     ],
     "target_weights": {
-      "VFIFX": 0.4,
-      "VTI": 0.6
+      "VTI": 0.2959,
+      "BSV": 0.1124,
+      "VWOB": 0.1813,
+      "VGLT": 0.1703,
+      "VCIT": 0.0436,
+      "BCI": 0.0254,
+      "CASH": 0.171
     },
-    "expected_return": 0.044383,
-    "expected_volatility": 0.150221,
-    "stress_loss_dollars": 2892.96,
+    "expected_return": 0.007054,
+    "expected_volatility": 0.066005,
+    "stress_loss_dollars": 2100.73,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $16,500 vs required emergency fund $19,200 (already short by $2,700; the proposal must not draw it down) [hard]"
+        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $17,353 vs required emergency fund $19,200 (already short by $2,700; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "deposit",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve $4,000 for the June 2027 security deposit: Liquid cash after trades $16,500 vs required emergency fund + near-term purchases $23,200 (already short by $6,700; the proposal must not draw it down) [hard]"
+        "detail": "Reserve $4,000 for the June 2027 security deposit: Liquid cash after trades $17,353 vs required emergency fund + near-term purchases $23,200 (already short by $6,700; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 30% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 14.6% vs limit 30.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Portfolio should not lose more than 30% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 6.9% vs limit 30.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "aapl-cap",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep employer stock under 10% (look-through): AAPL look-through weight 4.0% vs cap 10.0% [soft]"
+        "detail": "Keep employer stock under 10% (look-through): AAPL look-through weight 2.0% vs cap 10.0% [soft]"
       }
     ],
     "tradeoffs": [
-      "Limited by the default single-fund cap.",
       "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
@@ -502,12 +1004,16 @@
       "agent": "advisor",
       "severity": "info",
       "title": "Recommendation explained (template)",
-      "detail": "Rebalance: buy VTI, VFIFX and reduce AAPL, QQQ",
+      "detail": "Rebalance: buy VWOB, VGLT, BSV, VCIT, BCI and reduce AAPL, QQQ, VFIFX",
       "tickers": [
-        "VTI",
-        "VFIFX",
+        "VWOB",
+        "VGLT",
+        "BSV",
+        "VCIT",
+        "BCI",
         "AAPL",
-        "QQQ"
+        "QQQ",
+        "VFIFX"
       ],
       "constraint_ids": [],
       "sources": [

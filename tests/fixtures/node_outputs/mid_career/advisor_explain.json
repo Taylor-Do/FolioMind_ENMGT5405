@@ -1,7 +1,7 @@
 {
   "recommendation": {
     "headline": "Rebalance: reduce MSFT, NVDA, VTI",
-    "summary": "Proposed: sell $6,921 of MSFT in taxable-1; sell $7,130 of NVDA in taxable-1; sell $15,687 of VTI in trad-ira-1. Expected return above cash is 3.2% a year with 11.8% volatility. In a 2022-style decline the portfolio could lose about $23,632 (19.9%). Costs: turnover 25%, estimated tax $1,948.",
+    "summary": "Proposed: sell $6,921 of MSFT in taxable-1; sell $7,130 of NVDA in taxable-1; sell $15,687 of VTI in trad-ira-1. Expected return above cash is 2.8% a year with 12.0% volatility. In a 2022-style decline the portfolio could lose about $23,632 (19.9%). Costs: turnover 25%, estimated tax $1,948.",
     "securities": [
       {
         "ticker": "MSFT",
@@ -16,13 +16,13 @@
           "stress_loss_dollars": 3597.8,
           "limiting_factor": "exposure_cap",
           "limiting_constraint_id": "risk-cap-MSFT",
-          "explanation": "1.7 months of expenses; could lose about $3,598 in a 2022-style decline; 9% of dollars but 19% of portfolio risk; capped at $10,279 by exposure cap",
+          "explanation": "1.7 months of expenses; could lose about $3,598 in a 2022-style decline; 9% of dollars but 18% of portfolio risk; capped at $10,279 by exposure cap",
           "current_dollars": 17200.0,
           "trade_dollars": -6920.58,
           "pct_of_investable": null,
           "near_optimal_range": [
-            10247.26,
-            10279.43
+            10182.51,
+            10279.51
           ],
           "max_allowed_dollars": 10279.39,
           "waterfall": [
@@ -35,14 +35,14 @@
             },
             {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 14501.72,
+              "cap_dollars": 14615.89,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
-              "cap_dollars": 10732.05,
+              "cap_dollars": 10562.12,
               "factor": "optimizer",
               "constraint_id": "dd-2022",
               "binding": false
@@ -55,7 +55,7 @@
               "binding": true
             }
           ],
-          "risk_contribution": 0.186,
+          "risk_contribution": 0.1848,
           "size_by_confidence": {},
           "funding": [],
           "staging_plan": [],
@@ -82,7 +82,8 @@
         "tax_impact": 586.64,
         "peers": [
           "AAPL",
-          "NVDA"
+          "NVDA",
+          "GCT"
         ],
         "has_equity_report": true,
         "sources": [
@@ -141,8 +142,8 @@
           "trade_dollars": -7130.08,
           "pct_of_investable": null,
           "near_optimal_range": [
-            9654.57,
-            9669.95
+            9624.76,
+            9670.06
           ],
           "max_allowed_dollars": 9669.89,
           "waterfall": [
@@ -155,21 +156,21 @@
             },
             {
               "name": "Portfolio should not lose more than 20% in a 2022-style decline",
-              "cap_dollars": 40367.52,
+              "cap_dollars": 40706.34,
               "factor": "drawdown",
               "constraint_id": "dd",
               "binding": false
             },
             {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 14718.33,
+              "cap_dollars": 14831.94,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
-              "cap_dollars": 10122.55,
+              "cap_dollars": 9952.62,
               "factor": "optimizer",
               "constraint_id": "dd-2022",
               "binding": false
@@ -182,7 +183,7 @@
               "binding": true
             }
           ],
-          "risk_contribution": 0.1737,
+          "risk_contribution": 0.1727,
           "size_by_confidence": {},
           "funding": [],
           "staging_plan": [],
@@ -209,7 +210,8 @@
         "tax_impact": 1361.34,
         "peers": [
           "AAPL",
-          "MSFT"
+          "MSFT",
+          "GCT"
         ],
         "has_equity_report": true,
         "sources": [
@@ -268,8 +270,8 @@
           "trade_dollars": -15686.76,
           "pct_of_investable": null,
           "near_optimal_range": [
-            7512.4,
-            7683.62
+            7510.86,
+            7879.76
           ],
           "max_allowed_dollars": 7512.63,
           "waterfall": [
@@ -282,14 +284,14 @@
             },
             {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 27684.34,
+              "cap_dollars": 27115.61,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
-              "cap_dollars": 8146.92,
+              "cap_dollars": 7909.02,
               "factor": "optimizer",
               "constraint_id": "dd-2022",
               "binding": false
@@ -309,7 +311,7 @@
               "binding": true
             }
           ],
-          "risk_contribution": 0.0815,
+          "risk_contribution": 0.083,
           "size_by_confidence": {},
           "funding": [],
           "staging_plan": [],
@@ -388,9 +390,9 @@
       "VTI": 0.0632,
       "CASH": 0.2668
     },
-    "expected_return": 0.031723,
-    "expected_volatility": 0.118258,
-    "stress_loss_dollars": 23631.94,
+    "expected_return": 0.027855,
+    "expected_volatility": 0.120373,
+    "stress_loss_dollars": 23631.95,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
@@ -411,7 +413,7 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 20% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 12.1% vs limit 20.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
+        "detail": "Portfolio should not lose more than 20% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 12.3% vs limit 20.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "tax",

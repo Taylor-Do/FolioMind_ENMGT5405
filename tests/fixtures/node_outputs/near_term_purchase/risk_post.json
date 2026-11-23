@@ -1,19 +1,19 @@
 {
   "risk_post": {
     "stage": "post",
-    "annual_volatility": 0.094908,
-    "var_95": 0.009834,
-    "cvar_95": 0.012332,
-    "max_drawdown": 0.14998,
+    "annual_volatility": 0.09103,
+    "var_95": 0.009432,
+    "cvar_95": 0.011828,
+    "max_drawdown": 0.149509,
     "beta": null,
     "sharpe": null,
     "stress_test": {
       "scenario": "2022",
-      "portfolio_loss": 0.14998,
-      "portfolio_loss_dollars": 3824.32,
+      "portfolio_loss": 0.149509,
+      "portfolio_loss_dollars": 3812.35,
       "per_ticker_loss": {
         "VTI": 0.25,
-        "VXUS": 0.29
+        "VGLT": 0.33
       }
     },
     "suitability": {
@@ -26,11 +26,11 @@
       {
         "agent": "risk",
         "severity": "info",
-        "title": "Proposal: volatility 9.5%/yr, 1-day VaR 1.0%, 2022 loss 15% ($3,824) (estimated)",
+        "title": "Proposal: volatility 9.1%/yr, 1-day VaR 0.9%, 2022 loss 15% ($3,812) (estimated)",
         "detail": "Historical max drawdown 15%.",
         "tickers": [
-          "VTI",
-          "VXUS"
+          "VGLT",
+          "VTI"
         ],
         "constraint_ids": [],
         "sources": [
@@ -75,7 +75,7 @@
         "agent": "risk",
         "severity": "info",
         "title": "Some risk figures are estimates",
-        "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for VTI, VXUS are asset-class estimates.",
+        "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for VTI, VGLT are asset-class estimates.",
         "tickers": [],
         "constraint_ids": [],
         "sources": [
@@ -162,11 +162,11 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Proposal: volatility 9.5%/yr, 1-day VaR 1.0%, 2022 loss 15% ($3,824) (estimated)",
+      "title": "Proposal: volatility 9.1%/yr, 1-day VaR 0.9%, 2022 loss 15% ($3,812) (estimated)",
       "detail": "Historical max drawdown 15%.",
       "tickers": [
-        "VTI",
-        "VXUS"
+        "VGLT",
+        "VTI"
       ],
       "constraint_ids": [],
       "sources": [
@@ -211,7 +211,7 @@
       "agent": "risk",
       "severity": "info",
       "title": "Some risk figures are estimates",
-      "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for VTI, VXUS are asset-class estimates.",
+      "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for VTI, VGLT are asset-class estimates.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [

@@ -15,6 +15,8 @@ import pytest
 from app.agents import risk
 from app.fixtures import load_persona
 from app.schemas import (
+    Constraint,
+    ConstraintKind,
     ExposureReport,
     FolioState,
     ProposedTrades,
@@ -247,6 +249,32 @@ def test_risk_post_suitability_veto_asks_for_a_tighter_limit(monkeypatch):
     assert veto is not None and veto.kind == "suitability"
     assert veto.constraint_ids == ["dd"]
     assert veto.required_changes == ["Keep historical max drawdown and the 2022 stress loss at or below 17.8%"]
+
+
+def test_repeat_veto_uses_the_users_tolerance_not_the_last_veto(monkeypatch):
+    use_fakes(monkeypatch)
+    base = state_for("mid_career")  # tolerance 20%
+    earlier_veto = Constraint(
+        id="veto-r1-1",
+        kind=ConstraintKind.MAX_DRAWDOWN,
+        hard=True,
+        value=0.15,
+        description="Risk veto (round 1)",
+        source="risk",
+    )
+    state = base.model_copy(
+        update={
+            "constraints": [*base.constraints, earlier_veto],
+            "exposure": exposure_report(10_000, {"VTI": 1.0}),
+            "proposal": proposal({"VTI": 0.9, "CASH": 0.1}, rnd=2),
+            "negotiation_round": 2,
+        }
+    )
+    veto = risk.risk_post_node(state)["risk_post"].veto
+    # Same ask as round 1 (20% x 20% / 22.5% = 17.8%), not one derived from the 15% the veto itself created
+    assert veto.required_changes == ["Keep historical max drawdown and the 2022 stress loss at or below 17.8%"]
+    assert veto.constraint_ids == ["dd"]
+    assert "tolerance of 20%" in veto.reason
 
 
 def test_risk_post_does_not_veto_fund_only_concentration(monkeypatch):

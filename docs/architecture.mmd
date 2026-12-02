@@ -1,0 +1,100 @@
+flowchart TB
+    classDef claude fill:#331B0D,stroke:#331B0D,color:#FAF7F0
+    classDef code fill:#FFFDF8,stroke:#A89C86,color:#331B0D
+    classDef guard fill:#FFFDF8,stroke:#8C7753,stroke-width:3px,color:#331B0D
+    classDef human fill:#F1EBDF,stroke:#8C7753,stroke-width:2px,stroke-dasharray:5 3,color:#331B0D
+    classDef ext fill:#E8EEF4,stroke:#5B7083,color:#1B2A38
+    classDef term fill:#F1EBDF,stroke:#331B0D,color:#331B0D
+
+    subgraph IN["Dashboard input"]
+        direction LR
+        form["Profile form<br/>ui/profile_form.py<br/>goals, loss limit,<br/>preferences, amount"]
+        persona["Example investor<br/>accounts and holdings<br/>tests/fixtures/personas/"]
+        rules["Constraints<br/>hard and soft rules"]
+        form ~~~ persona ~~~ rules
+    end
+
+    subgraph PIPE["LangGraph pipeline"]
+        direction TB
+        subgraph S1["① Intake"]
+            direction LR
+            n1["1 · sanitize<br/>guardrails/sanitize.py<br/>prompt-injection check"]
+            n2["2 · cashflow<br/>engines/cashflow.py<br/>safe amount to invest"]
+            n3["3 · advisor_plan<br/>Financial Advisor<br/>goal, questions,<br/>stocks to research"]
+            n4{{"4 · approve_plan<br/>human pause"}}
+            stop(["Stopped<br/>by the user"])
+            n1 --> n2 --> n3 --> n4
+            n4 -->|stop| stop
+        end
+        subgraph S2["② Research and risk"]
+            direction LR
+            n5["5 · exposure<br/>tools/exposure.py<br/>look-through by fund,<br/>sector, employer"]
+            n6["6 · risk_pre<br/>risk_metrics.py<br/>suitability.py<br/>volatility, 2022 replay"]
+            n7["7 · vehicle_scout<br/>tools/vehicle_scout.py<br/>fund shortlist,<br/>Claude review"]
+            n8["8 · equity_analyst<br/>filings.py · valuation.py<br/>filing scores, DCF,<br/>10-K changes"]
+            n5 --> n6 --> n7 --> n8
+        end
+        subgraph S3["③ Optimize and negotiate"]
+            direction LR
+            n9["9 · optimizer<br/>Claude picks objective, relax order<br/>black_litterman.py · optimize.py · tax.py<br/>cvxpy: tax, turnover, CVaR, 2022 limit"]
+            n10["10 · risk_post<br/>re-tests the proposal<br/>accept or veto"]
+            n9 --> n10
+            n10 -->|"veto, up to 3 rounds"| n9
+        end
+        subgraph S4["④ Check, explain, approve"]
+            direction LR
+            n11["11 · constraint_checker<br/>every hard and soft rule"]
+            n12["12 · advisor_explain<br/>sizing.py · peers.py<br/>Claude rewrites the draft"]
+            n13["13 · verifier<br/>every figure traced<br/>to a source"]
+            n14{{"14 · approve_recommendation<br/>human pause"}}
+            done(["Decision logged<br/>no trades placed"])
+            n11 --> n12 --> n13 --> n14 --> done
+            n13 -->|"unsupported figure,<br/>up to 2 rewrites"| n12
+        end
+        S1 ==>|"plan approved"| S2
+        S2 ==>|"exposure, risk, shortlist, equity views"| S3
+        S3 ==>|"accepted, or rounds used up"| S4
+    end
+
+    subgraph OUT["Dashboard results"]
+        direction LR
+        feed["Live activity feed<br/>every agent step"]
+        cards["Approval cards<br/>both human pauses"]
+        report["Report · what-if lab<br/>evaluation tab"]
+        pdf["PDF reports<br/>app/report/latex.py"]
+        chat["Ask FolioMind chat<br/>app/agents/chat.py"]
+        feed ~~~ cards ~~~ report ~~~ pdf ~~~ chat
+    end
+
+    subgraph SVC["AI services"]
+        direction LR
+        claude["Claude · Anthropic API<br/>config/models.yaml<br/>reads, interprets, explains;<br/>picks from fixed options,<br/>never sets a number"]
+        mcp["FolioMind MCP server<br/>app/mcp/ · 16 read-only tools<br/>market_scan · price_stats<br/>company_financials<br/>news_search · what_if<br/>goal_check · projection ..."]
+        claude ~~~ mcp
+    end
+
+    subgraph DATA["Data sources"]
+        direction LR
+        yf["Yahoo Finance<br/>prices, profiles,<br/>fund holdings"]
+        sec["SEC EDGAR<br/>XBRL facts,<br/>10-K text"]
+        fred["FRED<br/>10-year Treasury"]
+        fh["Finnhub<br/>analyst, insider"]
+        tv["Tavily<br/>news"]
+        scan["Daily market scan<br/>app/discovery/"]
+        rec["Recorded responses<br/>data/recorded/"]
+        yf ~~~ sec ~~~ fred ~~~ fh ~~~ tv ~~~ scan ~~~ rec
+    end
+
+    IN ==>|"profile, accounts, constraints, request"| PIPE
+    PIPE ==>|"live events, approval pauses, final recommendation"| OUT
+    PIPE -.->|"Advisor, Vehicle Scout, Equity Analyst, Optimizer:<br/>Claude calls and MCP tool calls"| SVC
+    OUT -.->|"chat questions"| SVC
+    PIPE -->|"prices, filings, scan"| DATA
+    SVC -->|"tool results"| DATA
+
+    class n3,n7,n8,n9,n12,chat,claude claude
+    class n2,n5,n6,form,persona,rules,feed,report,pdf code
+    class n1,n10,n11,n13 guard
+    class n4,n14,cards human
+    class mcp,yf,sec,fred,fh,tv,scan,rec ext
+    class stop,done term

@@ -166,10 +166,20 @@ def _fetch_fund_holdings(funds: Iterable[str]) -> tuple[dict[str, dict[str, floa
 
 
 def _fetch_market_caps(stocks: Iterable[str]) -> dict[str, float]:
+    from app.config import load_config
     from app.data.yfinance_client import profile
 
+    scanned = {  # market caps the daily scan already fetched
+        i["ticker"]: float(i["market_cap"])
+        for block in load_config("universe").get("asset_classes", {}).values()
+        for i in block.get("instruments", [])
+        if i.get("market_cap")
+    }
     caps = {}
     for s in stocks:
+        if s in scanned:
+            caps[s] = scanned[s]
+            continue
         result = _try(lambda s=s: profile(s))
         cap = (result or {}).get("data", {}).get("marketCap") if result else None
         if isinstance(cap, int | float) and cap > 0:

@@ -1,0 +1,7 @@
+persona,status,elapsed_seconds,recommendation_present,hard_constraint_violations,unchecked_hard_constraints,constraints_passed,verifier_passed,supported_claim_fraction,claim_count,stress_loss_pct,drawdown_tolerance,stress_within_tolerance,turnover,estimated_tax,negotiation_rounds,risk_veto_standing,final_approval,approval_note,placeholder_sources,token_usage,llm_cost_usd
+cash_constrained,ok,2.2636572000046726,True,[],[],True,True,1.0,24,0.066975,0.043,False,0.732103,14.04,3,True,rejected,Blocked by guardrails: Risk suitability veto still standing after 3 negotiation round(s): historical worst loss 7% exceeds the stated tolerance of 4% (estimated),38,,
+employer_concentrated,ok,2.2295097000023816,True,[],[],True,True,1.0,39,0.209,0.25,True,1.384615,12740.24,1,False,auto_approved,auto_approve=True,26,,
+mid_career,ok,3.7353980999905616,True,[],[],True,True,1.0,53,0.198675,0.2,True,0.25,1947.98,1,False,auto_approved,auto_approve=True,28,,
+near_retirement,ok,1.054979500011541,True,[],[],True,True,1.0,21,0.096,0.12,True,0.033558,0.0,1,False,auto_approved,auto_approve=True,24,,
+near_term_purchase,ok,0.6296451999805868,True,[],[],True,True,1.0,23,0.09035,0.058,False,0.207276,557.53,3,True,rejected,Blocked by guardrails: Risk suitability veto still standing after 3 negotiation round(s): historical worst loss 9% exceeds the stated tolerance of 6% (estimated),38,,
+new_grad,ok,3.643454800010659,True,[],[],True,True,1.0,60,0.246,0.3,True,0.846939,173.1,1,False,auto_approved,auto_approve=True,30,,

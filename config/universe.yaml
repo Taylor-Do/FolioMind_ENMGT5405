@@ -33,6 +33,31 @@ asset_classes:
     instruments:
       - {ticker: SGOV, name: iShares 0-3 Month Treasury Bond ETF, type: etf, expense_ratio: 0.0009}
       - {ticker: BIL, name: SPDR Bloomberg 1-3 Month T-Bill ETF, type: etf, expense_ratio: 0.0014}
+  short_term_treasuries:
+    description: US Treasury bonds maturing in 1-3 years; little interest-rate risk
+    instruments:
+      - {ticker: VGSH, name: Vanguard Short-Term Treasury ETF, type: etf, expense_ratio: 0.0004}
+      - {ticker: SCHO, name: Schwab Short-Term US Treasury ETF, type: etf, expense_ratio: 0.0003}
+  long_term_treasuries:
+    description: US Treasury bonds maturing in 10+ years; high interest-rate risk, often rises when stocks fall
+    instruments:
+      - {ticker: VGLT, name: Vanguard Long-Term Treasury ETF, type: etf, expense_ratio: 0.0004}
+      - {ticker: TLT, name: iShares 20+ Year Treasury Bond ETF, type: etf, expense_ratio: 0.0015}
+  corporate_bonds:
+    description: Investment-grade US corporate bonds; more yield than Treasuries for some credit risk
+    instruments:
+      - {ticker: VCIT, name: Vanguard Intermediate-Term Corporate Bond ETF, type: etf, expense_ratio: 0.0004}
+      - {ticker: LQD, name: iShares iBoxx Investment Grade Corporate Bond ETF, type: etf, expense_ratio: 0.0014}
+  high_yield_bonds:
+    description: Below-investment-grade corporate bonds; high yield, behaves partly like stocks in a downturn
+    instruments:
+      - {ticker: USHY, name: iShares Broad USD High Yield Corporate Bond ETF, type: etf, expense_ratio: 0.0008}
+      - {ticker: HYG, name: iShares iBoxx High Yield Corporate Bond ETF, type: etf, expense_ratio: 0.0049}
+  municipal_bonds:
+    description: US state and local government bonds; interest is generally exempt from federal income tax
+    instruments:
+      - {ticker: VTEB, name: Vanguard Tax-Exempt Bond ETF, type: etf, expense_ratio: 0.0003}
+      - {ticker: MUB, name: iShares National Muni Bond ETF, type: etf, expense_ratio: 0.0005}
   inflation_protected_bonds:
     description: Treasury inflation protected securities with duration risk
     instruments:
@@ -43,6 +68,16 @@ asset_classes:
     instruments:
       - {ticker: VNQ, name: Vanguard Real Estate ETF, type: etf, expense_ratio: 0.0013}
       - {ticker: SCHH, name: Schwab US REIT ETF, type: etf, expense_ratio: 0.0007}
+  gold:
+    description: Physical gold held in trust; no income, low correlation with stocks and bonds
+    instruments:
+      - {ticker: IAU, name: iShares Gold Trust, type: etf, expense_ratio: 0.0025}
+      - {ticker: GLD, name: SPDR Gold Shares, type: etf, expense_ratio: 0.0040}
+  commodities:
+    description: Broad commodity futures (energy, metals, agriculture); can rise with inflation when stocks and bonds fall
+    instruments:
+      - {ticker: PDBC, name: Invesco Optimum Yield Diversified Commodity Strategy ETF, type: etf, expense_ratio: 0.0059}
+      - {ticker: DBC, name: Invesco DB Commodity Index Tracking Fund, type: etf, expense_ratio: 0.0085}
   target_date:
     description: Diversified lifecycle mutual funds; vintages have different glide paths
     instruments:

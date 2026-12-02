@@ -1,16 +1,16 @@
 {
   "proposal": {
-    "round": 2,
+    "round": 1,
     "objective": "mean_variance",
     "trades": [
       {
         "account_id": "taxable-1",
         "ticker": "AAPL",
         "action": "sell",
-        "dollars": 146440.0,
-        "shares": 636.6957,
-        "est_tax_cost": 13064.99,
-        "rationale": "Trim AAPL to 8.0% of the portfolio (taxable-1); estimated tax $13,065."
+        "dollars": 142800.0,
+        "shares": 620.8696,
+        "est_tax_cost": 12740.24,
+        "rationale": "Sell in taxable-1; AAPL becomes 10.0% of your whole portfolio; estimated tax $12,740."
       },
       {
         "account_id": "taxable-1",
@@ -19,20 +19,21 @@
         "dollars": 109200.0,
         "shares": 1654.5455,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VXUS to 60.0% of the portfolio (taxable-1)."
+        "rationale": "Buy in taxable-1; VXUS becomes 60.0% of your whole portfolio."
       }
     ],
     "target_weights": {
-      "AAPL": 0.08,
+      "AAPL": 0.1,
       "VXUS": 0.6,
-      "CASH": 0.32
+      "CASH": 0.3
     },
-    "expected_return": 0.041457,
-    "expected_volatility": 0.119006,
-    "turnover": 1.404615,
-    "total_tax_cost": 13064.99,
+    "expected_return": 0.041749,
+    "expected_volatility": 0.12362,
+    "turnover": 1.384615,
+    "total_tax_cost": 12740.24,
     "binding_constraints": [
-      "veto-r1-1",
+      "employer-cap",
+      "risk-cap-AAPL",
       "default-fund-cap"
     ],
     "relaxed_constraints": [],
@@ -42,7 +43,7 @@
       "Assumed market inputs (illustrative, not market data): prices for AAPL, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
       "$21,000 of investable cash is moved into taxable-1 to be invested.",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, employer-cap satisfied, veto-r1-1 binding, risk-cap-AAPL satisfied, default-fund-cap binding."
+      "Constraints: dd satisfied, dd-2022 satisfied, employer-cap binding, risk-cap-AAPL binding, default-fund-cap binding."
     ],
     "sources": [
       {
@@ -124,32 +125,20 @@
       }
     ]
   },
-  "negotiation_round": 2,
+  "negotiation_round": 1,
   "activity": [
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Round 2: Risk veto turned into 1 new constraint(s)",
-      "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; AAPL capped 20% below its proposed 10.0%",
-      "tickers": [
-        "AAPL"
-      ],
-      "constraint_ids": [
-        "veto-r1-1"
-      ],
-      "sources": []
-    },
-    {
-      "agent": "optimizer",
-      "severity": "info",
-      "title": "Proposal round 2: 2 trade(s), expected excess return 4.1%, volatility 11.9%",
+      "title": "Proposal round 1: 2 trade(s), expected excess return 4.2%, volatility 12.4%",
       "detail": "Objective: maximize risk-adjusted return (risk aversion 0.94; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated growth tolerance.",
       "tickers": [
         "AAPL",
         "VXUS"
       ],
       "constraint_ids": [
-        "veto-r1-1",
+        "employer-cap",
+        "risk-cap-AAPL",
         "default-fund-cap"
       ],
       "sources": [
@@ -178,48 +167,6 @@
           "is_placeholder": true
         }
       ]
-    }
-  ],
-  "constraints": [
-    {
-      "id": "ef",
-      "kind": "emergency_fund",
-      "hard": true,
-      "value": 6.0,
-      "ticker": null,
-      "sector": null,
-      "description": "Keep six months of essential expenses in cash",
-      "source": "user"
-    },
-    {
-      "id": "dd",
-      "kind": "max_drawdown",
-      "hard": true,
-      "value": 0.25,
-      "ticker": null,
-      "sector": null,
-      "description": "Respect the profile drawdown tolerance",
-      "source": "user"
-    },
-    {
-      "id": "employer-cap",
-      "kind": "max_position_weight",
-      "hard": true,
-      "value": 0.1,
-      "ticker": "AAPL",
-      "sector": null,
-      "description": "Cap employer exposure at 10 percent",
-      "source": "user"
-    },
-    {
-      "id": "veto-r1-1",
-      "kind": "max_position_weight",
-      "hard": true,
-      "value": 0.08,
-      "ticker": "AAPL",
-      "sector": null,
-      "description": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; AAPL capped 20% below its proposed 10.0%",
-      "source": "risk"
     }
   ]
 }

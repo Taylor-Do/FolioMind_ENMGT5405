@@ -1,30 +1,30 @@
 {
   "recommendation": {
-    "headline": "Placeholder recommendation",
-    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+    "headline": "Rebalance: buy VXUS",
+    "summary": "Proposed: buy $690 of VXUS in taxable-1. Expected return above cash is 3.7% a year with 9.5% volatility. In a 2022-style decline the portfolio could lose about $3,824 (15.0%). Costs: turnover 2.7%, estimated tax $0.",
     "securities": [
       {
         "ticker": "VXUS",
-        "name": "VXUS",
+        "name": "Vanguard Total International Stock ETF",
         "action": "buy",
         "account_id": "taxable-1",
         "sizing": {
           "ticker": "VXUS",
-          "dollars": 4705.95,
-          "weight": 0.184547,
-          "months_of_expenses": 1.18,
-          "stress_loss_dollars": 958.13,
-          "limiting_factor": "drawdown",
-          "limiting_constraint_id": "veto-r1-1",
-          "explanation": "1.2 months of expenses; could lose about $958 in a 2022-style decline; 18% of dollars but 24% of portfolio risk; capped at $4,706 by drawdown",
+          "dollars": 689.65,
+          "weight": 0.027045,
+          "months_of_expenses": 0.17,
+          "stress_loss_dollars": 200.0,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": "dd-2022",
+          "explanation": "0.2 months of expenses; could lose about $200 in a 2022-style decline; 3% of dollars but 4% of portfolio risk",
           "current_dollars": 0.0,
-          "trade_dollars": 4705.95,
-          "pct_of_investable": 0.4278,
+          "trade_dollars": 689.65,
+          "pct_of_investable": 0.0627,
           "near_optimal_range": [
-            3628.9,
-            4773.82
+            0.0,
+            742.29
           ],
-          "max_allowed_dollars": 4705.97,
+          "max_allowed_dollars": 689.67,
           "waterfall": [
             {
               "name": "Investable cash",
@@ -48,30 +48,26 @@
               "binding": false
             },
             {
-              "name": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
-              "cap_dollars": 4705.97,
-              "factor": "drawdown",
-              "constraint_id": "veto-r1-1",
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 689.67,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
               "binding": true
             }
           ],
-          "risk_contribution": 0.2416,
+          "risk_contribution": 0.0418,
           "size_by_confidence": {},
           "funding": [
             {
               "source": "cash",
               "account_id": "taxable-1",
-              "dollars": 4705.95
+              "dollars": 689.66
             }
           ],
           "staging_plan": [
             {
               "month": 1,
-              "dollars": 2500.0
-            },
-            {
-              "month": 2,
-              "dollars": 2205.95
+              "dollars": 689.65
             }
           ],
           "sources": [
@@ -91,63 +87,87 @@
             }
           ]
         },
-        "rationale": "Placeholder rationale",
-        "risk_summary": "",
+        "rationale": "Buy $690 of VXUS in taxable-1. That brings VXUS (Vanguard Total International Stock ETF) to $690, 2.7% of the portfolio. It fills the international equity gap in your current holdings at low cost. Why not more? The size is set by your rule to lose at most 15% in a 2022-style decline.",
+        "risk_summary": "In the 2022 decline VXUS fell about 29%. At the target size it could lose about $200 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
-        "peers": [],
+        "peers": [
+          "IXUS"
+        ],
         "has_equity_report": false,
         "sources": [
           {
-            "name": "placeholder",
+            "name": "sizing",
             "url": null,
             "retrieved_at": null,
-            "detail": "Fake scaffold data",
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
             "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
           }
         ]
       }
     ],
     "target_weights": {
       "VTI": 0.5686,
-      "VXUS": 0.1845,
-      "CASH": 0.2468
+      "VXUS": 0.027,
+      "CASH": 0.4043
     },
-    "expected_return": 0.046715,
-    "expected_volatility": 0.118803,
-    "stress_loss_dollars": 1980.7,
+    "expected_return": 0.036701,
+    "expected_volatility": 0.094919,
+    "stress_loss_dollars": 3824.32,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash (placeholder check)"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $114,310 vs required emergency fund $24,000 [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance (placeholder check)"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 9.5% vs limit 15.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "house",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve the home down payment (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+        "detail": "Reserve the home down payment: Liquid cash after trades $114,310 vs required emergency fund + near-term purchases $104,000 [hard]"
       }
     ],
     "tradeoffs": [
-      "Placeholder trade-off"
+      "Limited by your rule to lose at most 15% in a 2022-style decline.",
+      "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
     "benchmark_expected_return": null,
@@ -155,11 +175,18 @@
     "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
     "sources": [
       {
-        "name": "placeholder",
+        "name": "advisor",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
-        "is_placeholder": true
+        "detail": "Narrative written from tool outputs; every figure fact-checked",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer_agent",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
       }
     ]
   },
@@ -167,11 +194,21 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Recommendation explained (placeholder)",
-      "detail": "",
-      "tickers": [],
+      "title": "Recommendation explained (template)",
+      "detail": "Rebalance: buy VXUS",
+      "tickers": [
+        "VXUS"
+      ],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

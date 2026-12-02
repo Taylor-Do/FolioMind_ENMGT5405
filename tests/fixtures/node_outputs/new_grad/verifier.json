@@ -3,10 +3,724 @@
     "passed": true,
     "checks": [
       {
-        "claim": "1.9 months of expenses; could lose about $1,207 in a 2022-style decline; 50% of dollars but 54% of portfolio risk",
+        "claim": "[summary] Proposed: sell $3,450 of AAPL in taxable-1",
         "status": "supported",
-        "evidence": "Placeholder: not actually checked",
-        "source": null
+        "evidence": "$3,450 = recommendation.securities[2].sizing.current_dollars (3,450)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] buy $1,108 of VFIFX in taxable-1",
+        "status": "supported",
+        "evidence": "$1,108 = recommendation.securities[1].sizing.funding[0].dollars (1,108.22)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] buy $2,342 of VTI in taxable-1",
+        "status": "supported",
+        "evidence": "$2,342 = recommendation.securities[0].sizing.funding[0].dollars (2,341.78)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] sell $1,530 of QQQ in roth-1",
+        "status": "supported",
+        "evidence": "$1,530 = recommendation.securities[3].sizing.current_dollars (1,530)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Expected return above cash is 4.4% a year with 15.0% volatility.",
+        "status": "supported",
+        "evidence": "4.4% = proposal.expected_return (0.044383); 15.0% = proposal.expected_volatility (0.150221)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $2,893 (24.6%).",
+        "status": "supported",
+        "evidence": "$2,893 = risk_post.stress_test.portfolio_loss_dollars (2,892.96); 24.6% = risk_post.max_drawdown (0.246)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Costs: turnover 84.7%, estimated tax $173.",
+        "status": "supported",
+        "evidence": "$173 = recommendation.securities[2].tax_impact (173.1); 84.7% = proposal.turnover (0.846939)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Your emergency fund is $2,700 short of its $19,200 target, so new savings should go there first.",
+        "status": "supported",
+        "evidence": "$2,700 = cashflow.emergency_fund_gap (2,700); $19,200 = cashflow.emergency_fund_target (19,200)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI rationale] Buy $2,342 of VTI in taxable-1",
+        "status": "supported",
+        "evidence": "$2,342 = recommendation.securities[0].sizing.funding[0].dollars (2,341.78)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI rationale] buy $1,234 of VTI in roth-1.",
+        "status": "supported",
+        "evidence": "$1,234 = recommendation.securities[0].sizing.funding[1].dollars (1,234.22)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI rationale] That brings VTI (Vanguard Total Stock Market ETF) to $7,056, 60% of the portfolio.",
+        "status": "supported",
+        "evidence": "$7,056, = recommendation.securities[0].sizing.dollars (7,056); 60% = recommendation.securities[0].sizing.weight (0.6)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI risk summary] In the 2022 decline VTI fell about 25%.",
+        "status": "supported",
+        "evidence": "25% = risk_post.max_drawdown (0.246)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI risk summary] At the target size it could lose about $1,764 in a similar decline.",
+        "status": "supported",
+        "evidence": "$1,764 = recommendation.securities[0].sizing.stress_loss_dollars (1,764)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] 2.2 months of expenses",
+        "status": "supported",
+        "evidence": "2.2 months = recommendation.securities[0].sizing.months_of_expenses (2.21)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] could lose about $1,764 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$1,764 = recommendation.securities[0].sizing.stress_loss_dollars (1,764)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] 60% of dollars but 63% of portfolio risk",
+        "status": "supported",
+        "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 63% = recommendation.securities[0].sizing.risk_contribution (0.6347)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX rationale] Buy $1,108 of VFIFX in taxable-1",
+        "status": "supported",
+        "evidence": "$1,108 = recommendation.securities[1].sizing.funding[0].dollars (1,108.22)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX rationale] buy $296 of VFIFX in roth-1.",
+        "status": "supported",
+        "evidence": "$296 = recommendation.securities[1].sizing.funding[1].dollars (295.78)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX rationale] That brings VFIFX (Vanguard Target Retirement 2050 Fund) to $4,704, 40% of the portfolio.",
+        "status": "supported",
+        "evidence": "$4,704, = recommendation.securities[1].sizing.dollars (4,704); 40% = recommendation.securities[1].sizing.weight (0.4)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX risk summary] In the 2022 decline VFIFX fell about 24%.",
+        "status": "supported",
+        "evidence": "24% = risk_post.stress_test.per_ticker_loss.VFIFX (0.24)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX risk summary] At the target size it could lose about $1,129 in a similar decline.",
+        "status": "supported",
+        "evidence": "$1,129 = recommendation.securities[1].sizing.stress_loss_dollars (1,128.96)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX sizing] 1.5 months of expenses",
+        "status": "supported",
+        "evidence": "1.5 months = recommendation.securities[1].sizing.months_of_expenses (1.47)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX sizing] could lose about $1,129 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$1,129 = recommendation.securities[1].sizing.stress_loss_dollars (1,128.96)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VFIFX sizing] 40% of dollars but 37% of portfolio risk",
+        "status": "supported",
+        "evidence": "40% = recommendation.securities[1].sizing.weight (0.4); 37% = recommendation.securities[1].sizing.risk_contribution (0.3653)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL rationale] Sell $3,450 of AAPL in taxable-1.",
+        "status": "supported",
+        "evidence": "$3,450 = recommendation.securities[2].sizing.current_dollars (3,450)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL rationale] Estimated tax on the sale: $173.",
+        "status": "supported",
+        "evidence": "$173 = recommendation.securities[2].tax_impact (173.1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL exposure notes] Today you hold 31.3% in AAPL, counting what sits inside your funds.",
+        "status": "supported",
+        "evidence": "31.3% = exposure.top_underlying[0].total_weight (0.312991)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] 0.0 months of expenses",
+        "status": "supported",
+        "evidence": "0.0 months = recommendation.securities[2].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] could lose about $0 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$0 = recommendation.securities[2].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] 0% of dollars but 0% of portfolio risk",
+        "status": "supported",
+        "evidence": "0% = recommendation.securities[2].sizing.dollars (0); 0% = recommendation.securities[2].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[AAPL sizing] capped at $0 by investable cash",
+        "status": "supported",
+        "evidence": "$0 = recommendation.securities[2].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[QQQ rationale] Sell $1,530 of QQQ in roth-1.",
+        "status": "supported",
+        "evidence": "$1,530 = recommendation.securities[3].sizing.current_dollars (1,530)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[QQQ sizing] 0.0 months of expenses",
+        "status": "supported",
+        "evidence": "0.0 months = recommendation.securities[3].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[QQQ sizing] could lose about $0 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$0 = recommendation.securities[3].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[QQQ sizing] 0% of dollars but 0% of portfolio risk",
+        "status": "supported",
+        "evidence": "0% = recommendation.securities[3].sizing.dollars (0); 0% = recommendation.securities[3].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[QQQ sizing] capped at $0 by investable cash",
+        "status": "supported",
+        "evidence": "$0 = recommendation.securities[3].sizing.dollars (0)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Target weights equal the optimizer's proposal",
+        "status": "supported",
+        "evidence": "proposal round 1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Expected return 4.44% and volatility 15.02%",
+        "status": "supported",
+        "evidence": "optimizer: 4.44% / 15.02%",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Scenario loss $2,893",
+        "status": "supported",
+        "evidence": "risk review (2022): $2,893",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Constraint statuses shown to the user equal the checker's",
+        "status": "supported",
+        "evidence": "4/4 met per the constraint checker",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The proposal respects every hard constraint",
+        "status": "supported",
+        "evidence": "deterministic checker passed",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The fixed educational disclaimer is attached",
+        "status": "supported",
+        "evidence": "disclaimer text is set by code, not by the Advisor",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: sizing panel is for VTI",
+        "status": "supported",
+        "evidence": "sizing.ticker = VTI",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: action 'add' matches a proposed buy",
+        "status": "supported",
+        "evidence": "buy $2,342 in taxable-1, buy $1,234 in roth-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): roth-1, taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VFIFX: sizing panel is for VFIFX",
+        "status": "supported",
+        "evidence": "sizing.ticker = VFIFX",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VFIFX: action 'add' matches a proposed buy",
+        "status": "supported",
+        "evidence": "buy $1,108 in taxable-1, buy $296 in roth-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VFIFX: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): roth-1, taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VFIFX: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "AAPL: sizing panel is for AAPL",
+        "status": "supported",
+        "evidence": "sizing.ticker = AAPL",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "AAPL: action 'sell' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $3,450 in taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "AAPL: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "AAPL: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "QQQ: sizing panel is for QQQ",
+        "status": "supported",
+        "evidence": "sizing.ticker = QQQ",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "QQQ: action 'sell' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $1,530 in roth-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "QQQ: account roth-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): roth-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "QQQ: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "View eq-AAPL-1 (AAPL) is within the caps",
+        "status": "supported",
+        "evidence": "return -15.0% (cap \u00b115%), confidence 0.40 (cap 0.80)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "View eq-AAPL-1 cites evidence",
+        "status": "supported",
+        "evidence": "company_facts: {\"cik\": \"0000320193\"}, submissions: {\"cik\": \"0000320193\"}, profile: {\"ticker\": \"AAPL\"}, accession 0000320193-26-000026, filed 2026-11-03, rule_based_view: base gap -55.9% over 3y",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
       }
     ]
   },
@@ -14,11 +728,19 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 1 claim(s) (placeholder)",
+      "title": "Verified 60/60 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

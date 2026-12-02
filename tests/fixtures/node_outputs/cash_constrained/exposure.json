@@ -6,37 +6,139 @@
     },
     "top_underlying": [
       {
-        "ticker": "AAPL",
-        "total_weight": 0.06,
+        "ticker": "NVDA",
+        "total_weight": 0.071343,
         "via": {
-          "VTI": 0.02
+          "VTI": 0.071343
+        }
+      },
+      {
+        "ticker": "AAPL",
+        "total_weight": 0.066314,
+        "via": {
+          "VTI": 0.066314
+        }
+      },
+      {
+        "ticker": "MSFT",
+        "total_weight": 0.051965,
+        "via": {
+          "VTI": 0.051965
+        }
+      },
+      {
+        "ticker": "GOOGL",
+        "total_weight": 0.04939,
+        "via": {
+          "VTI": 0.04939
+        }
+      },
+      {
+        "ticker": "AMZN",
+        "total_weight": 0.033001,
+        "via": {
+          "VTI": 0.033001
+        }
+      },
+      {
+        "ticker": "AVGO",
+        "total_weight": 0.022797,
+        "via": {
+          "VTI": 0.022797
+        }
+      },
+      {
+        "ticker": "META",
+        "total_weight": 0.021819,
+        "via": {
+          "VTI": 0.021819
+        }
+      },
+      {
+        "ticker": "MU",
+        "total_weight": 0.016413,
+        "via": {
+          "VTI": 0.016413
+        }
+      },
+      {
+        "ticker": "TSLA",
+        "total_weight": 0.013655,
+        "via": {
+          "VTI": 0.013655
         }
       }
     ],
     "sector_weights": {
-      "Technology": 0.32,
-      "Financials": 0.12,
-      "Health Care": 0.11,
-      "Other": 0.45
+      "Not visible (inside funds)": 0.653302,
+      "Unknown": 0.280383,
+      "Technology": 0.066314
     },
     "asset_class_weights": {
-      "us_equity": 0.8,
-      "international_equity": 0.05,
-      "bonds": 0.15
+      "us_equity": 1.0
     },
     "fund_overlaps": [],
     "job_risk_flag": null,
-    "exposure_gaps": [
-      "international_equity"
+    "exposure_gaps": [],
+    "findings": [
+      {
+        "agent": "risk",
+        "severity": "warning",
+        "title": "NVDA is 7.1% of the portfolio after looking inside funds (near the 10% cap)",
+        "detail": "Effective weight 7.1% (VTI 7.1%). Lower bound: only top holdings were visible for VTI.",
+        "tickers": [
+          "NVDA"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through: direct weight + fund weight x holding weight",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Estimated prices for VTI: no recent close was available",
+        "detail": "Portfolio values for these holdings use indicative prices from config/market_assumptions.yaml.",
+        "tickers": [],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          }
+        ]
+      }
     ],
-    "findings": [],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "market_assumptions",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
         "is_placeholder": true
+      },
+      {
+        "name": "yfinance",
+        "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+        "retrieved_at": "2026-11-12T01:33:00.681204Z",
+        "detail": "holdings: {\"ticker\": \"VTI\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "exposure",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "look-through exposure, overlap, sector and asset-class weights",
+        "is_placeholder": false
       }
     ]
   },
@@ -44,11 +146,38 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Look-through exposure computed (placeholder)",
+      "title": "Look-through exposure: $580 across 1 holding(s), 9 underlying companies visible",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through exposure",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "warning",
+      "title": "NVDA is 7.1% of the portfolio after looking inside funds (near the 10% cap)",
+      "detail": "Effective weight 7.1% (VTI 7.1%). Lower bound: only top holdings were visible for VTI.",
+      "tickers": [
+        "NVDA"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through: direct weight + fund weight x holding weight",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

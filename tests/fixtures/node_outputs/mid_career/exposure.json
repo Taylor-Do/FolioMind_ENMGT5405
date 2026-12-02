@@ -2,79 +2,193 @@
   "exposure": {
     "total_value": 116950.0,
     "holdings_weights": {
-      "NVDA": 0.1437,
-      "MSFT": 0.1471,
-      "VOO": 0.277,
-      "QQQ": 0.109,
-      "BND": 0.1248,
-      "VTI": 0.1984
+      "NVDA": 0.143651,
+      "MSFT": 0.147071,
+      "VOO": 0.277041,
+      "QQQ": 0.109021,
+      "BND": 0.12484,
+      "VTI": 0.198375
     },
     "top_underlying": [
       {
-        "ticker": "AAPL",
-        "total_weight": 0.06,
+        "ticker": "NVDA",
+        "total_weight": 0.157804,
         "via": {
-          "VOO": 0.02,
-          "QQQ": 0.02,
-          "BND": 0.02
+          "NVDA": 0.143651,
+          "VTI": 0.014153
+        }
+      },
+      {
+        "ticker": "MSFT",
+        "total_weight": 0.15738,
+        "via": {
+          "MSFT": 0.147071,
+          "VTI": 0.010309
+        }
+      },
+      {
+        "ticker": "AAPL",
+        "total_weight": 0.013155,
+        "via": {
+          "VTI": 0.013155
+        }
+      },
+      {
+        "ticker": "GOOGL",
+        "total_weight": 0.009798,
+        "via": {
+          "VTI": 0.009798
+        }
+      },
+      {
+        "ticker": "AMZN",
+        "total_weight": 0.006547,
+        "via": {
+          "VTI": 0.006547
+        }
+      },
+      {
+        "ticker": "AVGO",
+        "total_weight": 0.004522,
+        "via": {
+          "VTI": 0.004522
+        }
+      },
+      {
+        "ticker": "META",
+        "total_weight": 0.004328,
+        "via": {
+          "VTI": 0.004328
+        }
+      },
+      {
+        "ticker": "MU",
+        "total_weight": 0.003256,
+        "via": {
+          "VTI": 0.003256
+        }
+      },
+      {
+        "ticker": "TSLA",
+        "total_weight": 0.002709,
+        "via": {
+          "VTI": 0.002709
         }
       }
     ],
     "sector_weights": {
-      "Technology": 0.32,
-      "Financials": 0.12,
-      "Health Care": 0.11,
-      "Other": 0.45
+      "Not visible (inside funds)": 0.640501,
+      "Unknown": 0.346344,
+      "Technology": 0.013155
     },
     "asset_class_weights": {
-      "us_equity": 0.8,
-      "international_equity": 0.05,
-      "bonds": 0.15
+      "us_equity": 0.475417,
+      "technology_stocks": 0.290723,
+      "us_bonds": 0.12484,
+      "technology_equity": 0.109021
     },
-    "fund_overlaps": [
+    "fund_overlaps": [],
+    "job_risk_flag": null,
+    "exposure_gaps": [],
+    "findings": [
       {
-        "fund_a": "VOO",
-        "fund_b": "QQQ",
-        "overlap": 0.745
+        "agent": "risk",
+        "severity": "critical",
+        "title": "NVDA is 15.8% of the portfolio after looking inside funds (above the 10% cap)",
+        "detail": "Effective weight 15.8% (NVDA 14.4%, VTI 1.4%). Lower bound: only top holdings were visible for VTI.",
+        "tickers": [
+          "NVDA"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through: direct weight + fund weight x holding weight",
+            "is_placeholder": false
+          }
+        ]
       },
       {
-        "fund_a": "VOO",
-        "fund_b": "BND",
-        "overlap": 0.6999
+        "agent": "risk",
+        "severity": "critical",
+        "title": "MSFT is 15.7% of the portfolio after looking inside funds (above the 10% cap)",
+        "detail": "Effective weight 15.7% (MSFT 14.7%, VTI 1.0%). Lower bound: only top holdings were visible for VTI.",
+        "tickers": [
+          "MSFT"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through: direct weight + fund weight x holding weight",
+            "is_placeholder": false
+          }
+        ]
       },
       {
-        "fund_a": "VOO",
-        "fund_b": "VTI",
-        "overlap": 0.4172
+        "agent": "risk",
+        "severity": "info",
+        "title": "Holdings unavailable for BND, QQQ, VOO",
+        "detail": "These funds could not be looked through, so concentration inside them is unknown, not zero.",
+        "tickers": [
+          "BND",
+          "QQQ",
+          "VOO"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "exposure",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "look-through coverage",
+            "is_placeholder": false
+          }
+        ]
       },
       {
-        "fund_a": "QQQ",
-        "fund_b": "BND",
-        "overlap": 0.2684
-      },
-      {
-        "fund_a": "QQQ",
-        "fund_b": "VTI",
-        "overlap": 0.3413
-      },
-      {
-        "fund_a": "BND",
-        "fund_b": "VTI",
-        "overlap": 0.5244
+        "agent": "risk",
+        "severity": "info",
+        "title": "Estimated prices for BND, MSFT, NVDA, QQQ, VOO, VTI: no recent close was available",
+        "detail": "Portfolio values for these holdings use indicative prices from config/market_assumptions.yaml.",
+        "tickers": [],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          }
+        ]
       }
     ],
-    "job_risk_flag": null,
-    "exposure_gaps": [
-      "international_equity"
-    ],
-    "findings": [],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "market_assumptions",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
         "is_placeholder": true
+      },
+      {
+        "name": "yfinance",
+        "url": "https://finance.yahoo.com/quote/VTI/holdings/",
+        "retrieved_at": "2026-11-12T01:33:00.681204Z",
+        "detail": "holdings: {\"ticker\": \"VTI\"}",
+        "is_placeholder": false
+      },
+      {
+        "name": "exposure",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "look-through exposure, overlap, sector and asset-class weights",
+        "is_placeholder": false
       }
     ]
   },
@@ -82,11 +196,57 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Look-through exposure computed (placeholder)",
-      "detail": "",
+      "title": "Look-through exposure: $116,950 across 6 holding(s), 9 underlying companies visible",
+      "detail": "Funds without holdings data: BND, QQQ, VOO.",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through exposure",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "critical",
+      "title": "NVDA is 15.8% of the portfolio after looking inside funds (above the 10% cap)",
+      "detail": "Effective weight 15.8% (NVDA 14.4%, VTI 1.4%). Lower bound: only top holdings were visible for VTI.",
+      "tickers": [
+        "NVDA"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through: direct weight + fund weight x holding weight",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "critical",
+      "title": "MSFT is 15.7% of the portfolio after looking inside funds (above the 10% cap)",
+      "detail": "Effective weight 15.7% (MSFT 14.7%, VTI 1.0%). Lower bound: only top holdings were visible for VTI.",
+      "tickers": [
+        "MSFT"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through: direct weight + fund weight x holding weight",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

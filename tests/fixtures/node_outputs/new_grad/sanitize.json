@@ -4,11 +4,19 @@
     {
       "agent": "sanitizer",
       "severity": "info",
-      "title": "Request checked for prompt injection (placeholder)",
+      "title": "Request checked for prompt injection: nothing found",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "sanitizer",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "pattern-based prompt-injection and secret filter (app/guardrails/sanitize.py)",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

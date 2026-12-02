@@ -1,13 +1,13 @@
 {
   "plan": {
-    "goal_summary": "Placeholder plan for Riley (near retirement): I plan to retire in five years. Help me reduce portfolio risk.",
+    "goal_summary": "Review Riley (near retirement)'s portfolio for a 5-year horizon at conservative risk, within the stated limits.",
     "steps": [
-      "Check exposure",
-      "Review risk",
-      "Scout vehicles",
-      "Research stocks",
-      "Optimize",
-      "Explain"
+      "Measure look-through exposure and hidden concentration",
+      "Review current risk and set position caps",
+      "Shortlist low-cost funds for exposure gaps",
+      "Optimize from the current portfolio within your limits",
+      "Risk review of the proposal (veto and re-solve if needed)",
+      "Check every constraint, explain, and fact-check the explanation"
     ],
     "tickers_to_research": [],
     "questions_for_user": []
@@ -16,11 +16,19 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Plan drafted (placeholder)",
-      "detail": "",
+      "title": "Plan drafted (rules): 6 steps",
+      "detail": "Review Riley (near retirement)'s portfolio for a 5-year horizon at conservative risk, within the stated limits. Stocks to research: none.",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

@@ -1,40 +1,156 @@
 {
   "recommendation": {
-    "headline": "Placeholder recommendation",
-    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
-    "securities": [],
+    "headline": "Rebalance: reduce VTI",
+    "summary": "Proposed: sell $348 of VTI in taxable-1. Expected return above cash is 2.5% a year with 6.4% volatility. In a 2022-style decline the portfolio could lose about $58 (10%). Costs: turnover 60%, estimated tax $12. Your emergency fund is $18,500 short of its $21,000 target, so new savings should go there first.",
+    "securities": [
+      {
+        "ticker": "VTI",
+        "name": "Vanguard Total Stock Market ETF",
+        "action": "trim",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VTI",
+          "dollars": 232.0,
+          "weight": 0.4,
+          "months_of_expenses": 0.07,
+          "stress_loss_dollars": 58.0,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "0.1 months of expenses; could lose about $58 in a 2022-style decline; 40% of dollars but 100% of portfolio risk",
+          "current_dollars": 580.0,
+          "trade_dollars": -348.0,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            230.84,
+            232.0
+          ],
+          "max_allowed_dollars": 0.0,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 580.0,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance",
+              "cap_dollars": 361.35,
+              "factor": "drawdown",
+              "constraint_id": "dd",
+              "binding": false
+            },
+            {
+              "name": "Respect the profile drawdown tolerance (2022 replay)",
+              "cap_dollars": 232.0,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 0.0,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 1.0,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $348 of VTI in taxable-1. That leaves $232 of VTI, 40% of the portfolio. Estimated tax on the sale: $12.",
+        "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $58 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 11.51,
+        "peers": [
+          "ITOT",
+          "SCHB",
+          "VOO"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      }
+    ],
     "target_weights": {
-      "VTI": 0.4984,
-      "CASH": 0.5016
+      "VTI": 0.4,
+      "CASH": 0.6
     },
-    "expected_return": 0.030662,
-    "expected_volatility": 0.079746,
-    "stress_loss_dollars": 129.98,
+    "expected_return": 0.024608,
+    "expected_volatility": 0.064,
+    "stress_loss_dollars": 58.0,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash (placeholder check)"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $2,848 vs required emergency fund $21,000 (already short by $18,500; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 6.4% vs limit 10.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       }
     ],
     "tradeoffs": [
-      "Placeholder trade-off"
+      "Limited by your rule to lose at most 10% in a 2022-style decline.",
+      "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
     "benchmark_expected_return": null,
@@ -42,11 +158,18 @@
     "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
     "sources": [
       {
-        "name": "placeholder",
+        "name": "advisor",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
-        "is_placeholder": true
+        "detail": "Narrative written from tool outputs; every figure fact-checked",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer_agent",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
       }
     ]
   },
@@ -54,11 +177,21 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Recommendation explained (placeholder)",
-      "detail": "",
-      "tickers": [],
+      "title": "Recommendation explained (template)",
+      "detail": "Rebalance: reduce VTI",
+      "tickers": [
+        "VTI"
+      ],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

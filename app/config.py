@@ -16,9 +16,21 @@ CONFIG_DIR = ROOT / "config"
 load_dotenv(ROOT / ".env")
 
 
-@cache
 def load_config(name: str) -> dict[str, Any]:
-    """Load config/<name>.yaml, e.g. load_config("thresholds")."""
+    """Load config/<name>.yaml, e.g. load_config("thresholds").
+
+    "universe" is special: the curated config/universe.yaml merged with the latest daily market scan
+    (app/discovery), so every agent sees today's candidates. Treat the result as read-only.
+    """
+    if name == "universe":
+        from app.discovery.universe import merged_universe
+
+        return merged_universe()
+    return _load_yaml(name)
+
+
+@cache
+def _load_yaml(name: str) -> dict[str, Any]:
     path = CONFIG_DIR / f"{name}.yaml"
     with path.open() as f:
         return yaml.safe_load(f) or {}
@@ -34,5 +46,9 @@ def offline_mode() -> bool:
 
 
 def placeholder_mode() -> bool:
-    """True: nodes return scaffold data. Real implementations should ignore this once merged."""
-    return _flag("FOLIOMIND_PLACEHOLDER", "1")
+    """True: run without Claude. Agents use their rule-based and template paths even if ANTHROPIC_API_KEY is set.
+
+    Off by default, so Claude is used whenever an API key is configured; with no key the same rule-based paths
+    run. Tests and CI set FOLIOMIND_PLACEHOLDER=1 for deterministic, free runs.
+    """
+    return _flag("FOLIOMIND_PLACEHOLDER", "0")

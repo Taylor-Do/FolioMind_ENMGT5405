@@ -1,47 +1,40 @@
 {
   "proposal": {
-    "round": 2,
+    "round": 1,
     "objective": "income",
     "trades": [
       {
         "account_id": "taxable-1",
         "ticker": "BND",
         "action": "sell",
-        "dollars": 11513.94,
-        "shares": 157.7252,
+        "dollars": 3480.0,
+        "shares": 47.6712,
         "est_tax_cost": 0.0,
-        "rationale": "Trim BND to 52.3% of the portfolio (taxable-1); no tax in this account."
-      },
-      {
-        "account_id": "taxable-1",
-        "ticker": "VXUS",
-        "action": "buy",
-        "dollars": 27839.52,
-        "shares": 421.8109,
-        "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VXUS to 26.8% of the portfolio (taxable-1)."
+        "rationale": "Sell in taxable-1; BND becomes 60.0% of your whole portfolio; no tax in this account."
       }
     ],
     "target_weights": {
-      "BND": 0.5225,
-      "VXUS": 0.2685,
-      "CASH": 0.209
+      "BND": 0.6,
+      "CASH": 0.4
     },
-    "expected_return": 0.013803,
-    "expected_volatility": 0.057466,
-    "turnover": 0.379493,
+    "expected_return": 0.004537,
+    "expected_volatility": 0.033,
+    "turnover": 0.033558,
     "total_tax_cost": 0.0,
     "binding_constraints": [
+      "default-fund-cap"
+    ],
+    "relaxed_constraints": [
       "income-target"
     ],
-    "relaxed_constraints": [],
     "notes": [
       "Objective: income-oriented (risk aversion 2.50; chosen by rules on the profile). A conservative investor near or in retirement: favour steady income and low risk. Risk aversion follows the stated conservative tolerance.",
       "Expected return is the Black-Litterman excess return over cash, with 0 agent view(s).",
-      "Assumed market inputs (illustrative, not market data): prices for BND, VXUS; covariance and CVaR scenarios (not enough price history for all tickers).",
+      "Assumed market inputs (illustrative, not market data): prices for BND; covariance and CVaR scenarios (not enough price history for all tickers).",
       "$38,000 of investable cash is moved into taxable-1 to be invested.",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, veto-r1-1 satisfied, default-fund-cap satisfied, income-target binding."
+      "Constraints: dd satisfied, dd-2022 satisfied, default-fund-cap binding, income-target relaxed.",
+      "Relaxed income-target by 0.0048 (Income objective: portfolio yield of at least 3.0% (indicative yields))."
     ],
     "sources": [
       {
@@ -88,30 +81,18 @@
       }
     ]
   },
-  "negotiation_round": 2,
+  "negotiation_round": 1,
   "activity": [
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Round 2: Risk veto turned into 1 new constraint(s)",
-      "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
-      "tickers": [],
-      "constraint_ids": [
-        "veto-r1-1"
-      ],
-      "sources": []
-    },
-    {
-      "agent": "optimizer",
-      "severity": "info",
-      "title": "Proposal round 2: 2 trade(s), expected excess return 1.4%, volatility 5.7%",
+      "title": "Proposal round 1: 1 trade(s), expected excess return 0.5%, volatility 3.3%",
       "detail": "Objective: income-oriented (risk aversion 2.50; chosen by rules on the profile). A conservative investor near or in retirement: favour steady income and low risk. Risk aversion follows the stated conservative tolerance.",
       "tickers": [
-        "BND",
-        "VXUS"
+        "BND"
       ],
       "constraint_ids": [
-        "income-target"
+        "default-fund-cap"
       ],
       "sources": [
         {
@@ -126,8 +107,19 @@
     {
       "agent": "optimizer",
       "severity": "warning",
+      "title": "Relaxed soft constraint income-target",
+      "detail": "Income objective: portfolio yield of at least 3.0% (indicative yields): relaxed by 0.0048",
+      "tickers": [],
+      "constraint_ids": [
+        "income-target"
+      ],
+      "sources": []
+    },
+    {
+      "agent": "optimizer",
+      "severity": "warning",
       "title": "Optimizer used assumed market inputs",
-      "detail": "prices for BND, VXUS; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
+      "detail": "prices for BND; covariance and CVaR scenarios (not enough price history for all tickers). Numbers are illustrative until market data is recorded.",
       "tickers": [],
       "constraint_ids": [],
       "sources": [
@@ -139,38 +131,6 @@
           "is_placeholder": true
         }
       ]
-    }
-  ],
-  "constraints": [
-    {
-      "id": "ef",
-      "kind": "emergency_fund",
-      "hard": true,
-      "value": 6.0,
-      "ticker": null,
-      "sector": null,
-      "description": "Keep six months of essential expenses in cash",
-      "source": "user"
-    },
-    {
-      "id": "dd",
-      "kind": "max_drawdown",
-      "hard": true,
-      "value": 0.12,
-      "ticker": null,
-      "sector": null,
-      "description": "Respect the profile drawdown tolerance",
-      "source": "user"
-    },
-    {
-      "id": "veto-r1-1",
-      "kind": "max_drawdown",
-      "hard": true,
-      "value": 0.096,
-      "ticker": null,
-      "sector": null,
-      "description": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
-      "source": "risk"
     }
   ]
 }

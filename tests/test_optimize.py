@@ -155,12 +155,12 @@ def test_tax_budget():
 
 
 def test_small_trades_are_dropped_and_cash_absorbs_them():
-    # Start at the optimum except B is $50 over: the $50 sell is dropped.
+    # Start at the optimum except B is $50 over: the $50 sell is too small to place. The optimizer re-solves with B
+    # held where it is (so floors elsewhere still hold), and no trade is proposed.
     holdings = {"A": 25_000, "B": 29_679.63, "C": 33_333.33}
     holdings[CASH] = 100_000 - sum(holdings.values())
     res = optimize(problem(accounts=[AccountInput("ira", holdings)], min_trade=100))
     assert res.trades == []
-    assert any("Dropped $50 sell of B" in n for n in res.notes)
     assert res.weights["B"] == pytest.approx(0.2967963, abs=1e-6)
     assert sum(res.account_targets["ira"].values()) == pytest.approx(100_000, abs=0.01)
 

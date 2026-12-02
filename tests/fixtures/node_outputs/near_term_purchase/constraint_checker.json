@@ -7,28 +7,21 @@
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep six months of essential expenses in cash (placeholder check)"
+        "detail": "Keep six months of essential expenses in cash: Liquid cash after trades $114,310 vs required emergency fund $24,000 [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Respect the profile drawdown tolerance (placeholder check)"
+        "detail": "Respect the profile drawdown tolerance: CVaR-95 of assumed quarterly scenarios 9.5% vs limit 15.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "house",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve the home down payment (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+        "detail": "Reserve the home down payment: Liquid cash after trades $114,310 vs required emergency fund + near-term purchases $104,000 [hard]"
       }
     ]
   },
@@ -36,11 +29,19 @@
     {
       "agent": "constraint_checker",
       "severity": "info",
-      "title": "4/4 constraints met (placeholder)",
-      "detail": "",
+      "title": "3/3 constraints met",
+      "detail": "ef: met; dd: met; house: met",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "constraint_checker",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic recomputation from the proposal and accounts",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

@@ -3,10 +3,256 @@
     "passed": true,
     "checks": [
       {
-        "claim": "6.2 months of expenses; could lose about $5,668 in a 2022-style decline; 27% of dollars but 69% of portfolio risk",
+        "claim": "[summary] Proposed: sell $3,480 of BND in taxable-1.",
         "status": "supported",
-        "evidence": "Placeholder: not actually checked",
-        "source": null
+        "evidence": "$3,480 = recommendation.securities[0].sizing.trade_dollars (-3,480)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Expected return above cash is 0.5% a year with 3.3% volatility.",
+        "status": "supported",
+        "evidence": "0.5% = proposal.expected_return (0.004537); 3.3% = proposal.expected_volatility (0.033)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $9,955 (9.6%).",
+        "status": "supported",
+        "evidence": "$9,955 = recommendation.securities[0].sizing.stress_loss_dollars (9,955.2); 9.6% = risk_post.max_drawdown (0.096)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Costs: turnover 3.4%, estimated tax $0.",
+        "status": "supported",
+        "evidence": "$0 = recommendation.securities[0].sizing.max_allowed_dollars (0); 3.4% = proposal.turnover (0.033558)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BND rationale] Sell $3,480 of BND in taxable-1.",
+        "status": "supported",
+        "evidence": "$3,480 = recommendation.securities[0].sizing.trade_dollars (-3,480)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BND rationale] That leaves $62,220 of BND, 60% of the portfolio.",
+        "status": "supported",
+        "evidence": "$62,220 = recommendation.securities[0].sizing.dollars (62,220); 60% = recommendation.securities[0].sizing.weight (0.6)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BND risk summary] In the 2022 decline BND fell about 16%.",
+        "status": "supported",
+        "evidence": "16% = risk_post.stress_test.per_ticker_loss.BND (0.16)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BND risk summary] At the target size it could lose about $9,955 in a similar decline.",
+        "status": "supported",
+        "evidence": "$9,955 = recommendation.securities[0].sizing.stress_loss_dollars (9,955.2)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BND sizing] 13.8 months of expenses",
+        "status": "supported",
+        "evidence": "13.8 months = recommendation.securities[0].sizing.months_of_expenses (13.83)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BND sizing] could lose about $9,955 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$9,955 = recommendation.securities[0].sizing.stress_loss_dollars (9,955.2)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[BND sizing] 60% of dollars but 100% of portfolio risk",
+        "status": "supported",
+        "evidence": "60% = recommendation.securities[0].sizing.weight (0.6); 100% = recommendation.securities[0].sizing.risk_contribution (1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Target weights equal the optimizer's proposal",
+        "status": "supported",
+        "evidence": "proposal round 1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Expected return 0.45% and volatility 3.30%",
+        "status": "supported",
+        "evidence": "optimizer: 0.45% / 3.30%",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Scenario loss $9,955",
+        "status": "supported",
+        "evidence": "risk review (2022): $9,955",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Constraint statuses shown to the user equal the checker's",
+        "status": "supported",
+        "evidence": "2/2 met per the constraint checker",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The proposal respects every hard constraint",
+        "status": "supported",
+        "evidence": "deterministic checker passed",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The fixed educational disclaimer is attached",
+        "status": "supported",
+        "evidence": "disclaimer text is set by code, not by the Advisor",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BND: sizing panel is for BND",
+        "status": "supported",
+        "evidence": "sizing.ticker = BND",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BND: action 'trim' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $3,480 in taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BND: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "BND: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
       }
     ]
   },
@@ -14,11 +260,19 @@
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 1 claim(s) (placeholder)",
+      "title": "Verified 21/21 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

@@ -10,8 +10,8 @@
     {
       "agent": "human",
       "severity": "info",
-      "title": "Plan approved (auto_approve=True)",
-      "detail": "",
+      "title": "Plan approved automatically (auto_approve)",
+      "detail": "auto_approve=True",
       "tickers": [],
       "constraint_ids": [],
       "sources": []

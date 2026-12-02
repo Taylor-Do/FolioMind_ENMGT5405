@@ -1,29 +1,29 @@
 {
   "proposal": {
-    "round": 2,
+    "round": 1,
     "objective": "mean_variance",
     "trades": [
       {
         "account_id": "taxable-1",
         "ticker": "VXUS",
         "action": "buy",
-        "dollars": 4705.95,
-        "shares": 71.3023,
+        "dollars": 689.66,
+        "shares": 10.4494,
         "est_tax_cost": 0.0,
-        "rationale": "Buy to bring VXUS to 18.5% of the portfolio (taxable-1)."
+        "rationale": "Buy in taxable-1; VXUS becomes 2.7% of your whole portfolio."
       }
     ],
     "target_weights": {
       "VTI": 0.5686,
-      "VXUS": 0.1845,
-      "CASH": 0.2468
+      "VXUS": 0.027,
+      "CASH": 0.4043
     },
-    "expected_return": 0.046715,
-    "expected_volatility": 0.118803,
-    "turnover": 0.184547,
+    "expected_return": 0.036701,
+    "expected_volatility": 0.094919,
+    "turnover": 0.027045,
     "total_tax_cost": 0.0,
     "binding_constraints": [
-      "veto-r1-1"
+      "dd-2022"
     ],
     "relaxed_constraints": [],
     "notes": [
@@ -33,7 +33,7 @@
       "$11,000 of investable cash is moved into taxable-1 to be invested.",
       "ef: met by the cash-flow engine (money set aside before optimizing).",
       "house: met by the cash-flow engine (money set aside before optimizing).",
-      "Constraints: dd satisfied, veto-r1-1 binding, default-fund-cap satisfied."
+      "Constraints: dd satisfied, dd-2022 binding, default-fund-cap satisfied."
     ],
     "sources": [
       {
@@ -87,29 +87,18 @@
       }
     ]
   },
-  "negotiation_round": 2,
+  "negotiation_round": 1,
   "activity": [
     {
       "agent": "optimizer",
       "severity": "info",
-      "title": "Round 2: Risk veto turned into 1 new constraint(s)",
-      "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
-      "tickers": [],
-      "constraint_ids": [
-        "veto-r1-1"
-      ],
-      "sources": []
-    },
-    {
-      "agent": "optimizer",
-      "severity": "info",
-      "title": "Proposal round 2: 1 trade(s), expected excess return 4.7%, volatility 11.9%",
+      "title": "Proposal round 1: 1 trade(s), expected excess return 3.7%, volatility 9.5%",
       "detail": "Objective: maximize risk-adjusted return (risk aversion 1.25; chosen by rules on the profile). A long horizon: maximize return for the risk taken. Risk aversion follows the stated moderate tolerance.",
       "tickers": [
         "VXUS"
       ],
       "constraint_ids": [
-        "veto-r1-1"
+        "dd-2022"
       ],
       "sources": [
         {
@@ -137,48 +126,6 @@
           "is_placeholder": true
         }
       ]
-    }
-  ],
-  "constraints": [
-    {
-      "id": "ef",
-      "kind": "emergency_fund",
-      "hard": true,
-      "value": 6.0,
-      "ticker": null,
-      "sector": null,
-      "description": "Keep six months of essential expenses in cash",
-      "source": "user"
-    },
-    {
-      "id": "dd",
-      "kind": "max_drawdown",
-      "hard": true,
-      "value": 0.15,
-      "ticker": null,
-      "sector": null,
-      "description": "Respect the profile drawdown tolerance",
-      "source": "user"
-    },
-    {
-      "id": "house",
-      "kind": "planned_purchase",
-      "hard": true,
-      "value": 80000.0,
-      "ticker": null,
-      "sector": null,
-      "description": "Reserve the home down payment",
-      "source": "user"
-    },
-    {
-      "id": "veto-r1-1",
-      "kind": "max_drawdown",
-      "hard": true,
-      "value": 0.12,
-      "ticker": null,
-      "sector": null,
-      "description": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20%",
-      "source": "risk"
     }
   ]
 }

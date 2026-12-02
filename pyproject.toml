@@ -7,6 +7,7 @@ requires-python = ">=3.11"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["with_scan: run with today's market scan merged into the universe"]
 
 [tool.ruff]
 line-length = 120
@@ -14,3 +15,6 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/report/latex.py" = ["E501"]  # LaTeX templates: long literal lines

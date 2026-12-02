@@ -1,66 +1,438 @@
 {
   "recommendation": {
-    "headline": "Placeholder recommendation",
-    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
-    "securities": [],
+    "headline": "Rebalance: reduce MSFT, NVDA, VTI",
+    "summary": "Proposed: sell $6,921 of MSFT in taxable-1; sell $7,130 of NVDA in taxable-1; sell $15,687 of VTI in trad-ira-1. Expected return above cash is 3.2% a year with 11.8% volatility. In a 2022-style decline the portfolio could lose about $23,632 (19.9%). Costs: turnover 25%, estimated tax $1,948.",
+    "securities": [
+      {
+        "ticker": "MSFT",
+        "name": "MSFT",
+        "action": "trim",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "MSFT",
+          "dollars": 10279.42,
+          "weight": 0.086418,
+          "months_of_expenses": 1.71,
+          "stress_loss_dollars": 3597.8,
+          "limiting_factor": "exposure_cap",
+          "limiting_constraint_id": "risk-cap-MSFT",
+          "explanation": "1.7 months of expenses; could lose about $3,598 in a 2022-style decline; 9% of dollars but 19% of portfolio risk; capped at $10,279 by exposure cap",
+          "current_dollars": 17200.0,
+          "trade_dollars": -6920.58,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            10247.26,
+            10279.43
+          ],
+          "max_allowed_dollars": 10279.39,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 42016.83,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 14501.72,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
+              "cap_dollars": 10732.05,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
+              "name": "Risk review: MSFT at most 9%",
+              "cap_dollars": 10279.39,
+              "factor": "exposure_cap",
+              "constraint_id": "risk-cap-MSFT",
+              "binding": true
+            }
+          ],
+          "risk_contribution": 0.186,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $6,921 of MSFT in taxable-1. That leaves $10,279 of MSFT, 8.6% of the portfolio. Estimated tax on the sale: $587. The Equity Analyst's deep dive is under 'Each position'.",
+        "risk_summary": "In the 2022 decline MSFT fell about 35%. At the target size it could lose about $3,598 in a similar decline.",
+        "exposure_notes": "Today you hold 15.7% in MSFT, counting what sits inside your funds.",
+        "tax_impact": 586.64,
+        "peers": [
+          "AAPL",
+          "NVDA"
+        ],
+        "has_equity_report": true,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "NVDA",
+        "name": "NVDA",
+        "action": "trim",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "NVDA",
+          "dollars": 9669.92,
+          "weight": 0.081294,
+          "months_of_expenses": 1.61,
+          "stress_loss_dollars": 3384.47,
+          "limiting_factor": "exposure_cap",
+          "limiting_constraint_id": "risk-cap-NVDA",
+          "explanation": "1.6 months of expenses; could lose about $3,384 in a 2022-style decline; 8% of dollars but 17% of portfolio risk; capped at $9,670 by exposure cap",
+          "current_dollars": 16800.0,
+          "trade_dollars": -7130.08,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            9654.57,
+            9669.95
+          ],
+          "max_allowed_dollars": 9669.89,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 41407.33,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Portfolio should not lose more than 20% in a 2022-style decline",
+              "cap_dollars": 40367.52,
+              "factor": "drawdown",
+              "constraint_id": "dd",
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 14718.33,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
+              "cap_dollars": 10122.55,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
+              "name": "Risk review: NVDA at most 9%",
+              "cap_dollars": 9669.89,
+              "factor": "exposure_cap",
+              "constraint_id": "risk-cap-NVDA",
+              "binding": true
+            }
+          ],
+          "risk_contribution": 0.1737,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $7,130 of NVDA in taxable-1. That leaves $9,670 of NVDA, 8.1% of the portfolio. Estimated tax on the sale: $1,361. The Equity Analyst's deep dive is under 'Each position'.",
+        "risk_summary": "In the 2022 decline NVDA fell about 35%. At the target size it could lose about $3,384 in a similar decline.",
+        "exposure_notes": "Today you hold 15.8% in NVDA, counting what sits inside your funds.",
+        "tax_impact": 1361.34,
+        "peers": [
+          "AAPL",
+          "MSFT"
+        ],
+        "has_equity_report": true,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VTI",
+        "name": "Vanguard Total Stock Market ETF",
+        "action": "trim",
+        "account_id": "trad-ira-1",
+        "sizing": {
+          "ticker": "VTI",
+          "dollars": 7513.24,
+          "weight": 0.063163,
+          "months_of_expenses": 1.25,
+          "stress_loss_dollars": 1878.31,
+          "limiting_factor": "exposure_cap",
+          "limiting_constraint_id": "risk-cap-MSFT",
+          "explanation": "1.2 months of expenses; could lose about $1,878 in a 2022-style decline; 6% of dollars but 8% of portfolio risk; capped at $7,513 by exposure cap",
+          "current_dollars": 23200.0,
+          "trade_dollars": -15686.76,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            7512.4,
+            7683.62
+          ],
+          "max_allowed_dollars": 7512.63,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 39250.65,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 27684.34,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Portfolio should not lose more than 20% in a 2022-style decline (2022 replay)",
+              "cap_dollars": 8146.92,
+              "factor": "optimizer",
+              "constraint_id": "dd-2022",
+              "binding": false
+            },
+            {
+              "name": "Risk review: NVDA at most 9%",
+              "cap_dollars": 7512.84,
+              "factor": "exposure_cap",
+              "constraint_id": "risk-cap-NVDA",
+              "binding": false
+            },
+            {
+              "name": "Risk review: MSFT at most 9%",
+              "cap_dollars": 7512.63,
+              "factor": "exposure_cap",
+              "constraint_id": "risk-cap-MSFT",
+              "binding": true
+            }
+          ],
+          "risk_contribution": 0.0815,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $15,687 of VTI in trad-ira-1. That leaves $7,513 of VTI, 6.3% of the portfolio. The sale is in an account where selling costs no tax.",
+        "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $1,878 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "ITOT",
+          "SCHB",
+          "VOO"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      }
+    ],
     "target_weights": {
       "BND": 0.1227,
-      "MSFT": 0.0755,
-      "NVDA": 0.0957,
+      "MSFT": 0.0864,
+      "NVDA": 0.0813,
       "QQQ": 0.1072,
       "VOO": 0.2724,
-      "VTI": 0.0597,
+      "VTI": 0.0632,
       "CASH": 0.2668
     },
-    "expected_return": 0.034671,
-    "expected_volatility": 0.118644,
-    "stress_loss_dollars": 19904.89,
+    "expected_return": 0.031723,
+    "expected_volatility": 0.118258,
+    "stress_loss_dollars": 23631.94,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep 6 months of expenses in cash (placeholder check)"
+        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $94,051 vs required emergency fund $36,000 [hard]"
       },
       {
         "constraint_id": "house",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve $80,000 for the Sept 2028 down payment (placeholder check)"
+        "detail": "Reserve $80,000 for the Sept 2028 down payment: Liquid cash after trades $94,051 vs required emergency fund + near-term purchases $116,000 (already short by $36,000; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 20% in a 2022-style decline (placeholder check)"
+        "detail": "Portfolio should not lose more than 20% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 12.1% vs limit 20.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "tax",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Realize at most $5,000 in taxes this year (placeholder check)"
+        "detail": "Realize at most $5,000 in taxes this year: Estimated tax on sales $1,948 vs budget $5,000 [soft]"
       },
       {
         "constraint_id": "turnover",
         "met": true,
         "binding": true,
         "relaxed": false,
-        "detail": "Trade at most 25% of the portfolio (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": true,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; MSFT capped 20% below its proposed 9.8% (placeholder check)"
+        "detail": "Trade at most 25% of the portfolio: Turnover 25.0% ($29,738 traded of $118,950) vs limit 25.0% [soft]"
       }
     ],
     "tradeoffs": [
-      "Placeholder trade-off"
+      "Limited by your rule to trade at most 25% of the portfolio.",
+      "Limited by the Risk agent's cap on NVDA.",
+      "Limited by the Risk agent's cap on MSFT.",
+      "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
     "benchmark_expected_return": null,
@@ -68,11 +440,18 @@
     "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
     "sources": [
       {
-        "name": "placeholder",
+        "name": "advisor",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
-        "is_placeholder": true
+        "detail": "Narrative written from tool outputs; every figure fact-checked",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer_agent",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
       }
     ]
   },
@@ -80,11 +459,23 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Recommendation explained (placeholder)",
-      "detail": "",
-      "tickers": [],
+      "title": "Recommendation explained (template)",
+      "detail": "Rebalance: reduce MSFT, NVDA, VTI",
+      "tickers": [
+        "MSFT",
+        "NVDA",
+        "VTI"
+      ],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

@@ -1,17 +1,314 @@
 {
   "verification": {
     "passed": true,
-    "checks": []
+    "checks": [
+      {
+        "claim": "[summary] Proposed: sell $348 of VTI in taxable-1.",
+        "status": "supported",
+        "evidence": "$348 = recommendation.securities[0].sizing.trade_dollars (-348)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Expected return above cash is 2.5% a year with 6.4% volatility.",
+        "status": "supported",
+        "evidence": "2.5% = proposal.expected_return (0.024608); 6.4% = proposal.expected_volatility (0.064)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] In a 2022-style decline the portfolio could lose about $58 (10%).",
+        "status": "supported",
+        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (58); 10% = risk_post.max_drawdown (0.1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Costs: turnover 60%, estimated tax $12.",
+        "status": "supported",
+        "evidence": "$12 = recommendation.securities[0].tax_impact (11.51); 60% = proposal.target_weights.CASH (0.6)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[summary] Your emergency fund is $18,500 short of its $21,000 target, so new savings should go there first.",
+        "status": "supported",
+        "evidence": "$18,500 = cashflow.emergency_fund_gap (18,500); $21,000 = cashflow.emergency_fund_target (21,000)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[tradeoffs[0]] Limited by your rule to lose at most 10% in a 2022-style decline.",
+        "status": "supported",
+        "evidence": "10% = risk_post.max_drawdown (0.1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI rationale] Sell $348 of VTI in taxable-1.",
+        "status": "supported",
+        "evidence": "$348 = recommendation.securities[0].sizing.trade_dollars (-348)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI rationale] That leaves $232 of VTI, 40% of the portfolio.",
+        "status": "supported",
+        "evidence": "$232 = recommendation.securities[0].sizing.dollars (232); 40% = recommendation.securities[0].sizing.weight (0.4)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI rationale] Estimated tax on the sale: $12.",
+        "status": "supported",
+        "evidence": "$12 = recommendation.securities[0].tax_impact (11.51)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI risk summary] In the 2022 decline VTI fell about 25%.",
+        "status": "supported",
+        "evidence": "25% = risk_post.stress_test.per_ticker_loss.VTI (0.25)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI risk summary] At the target size it could lose about $58 in a similar decline.",
+        "status": "supported",
+        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (58)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] 0.1 months of expenses",
+        "status": "supported",
+        "evidence": "0.1 months = recommendation.securities[0].sizing.months_of_expenses (0.07)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] could lose about $58 in a 2022-style decline",
+        "status": "supported",
+        "evidence": "$58 = recommendation.securities[0].sizing.stress_loss_dollars (58)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "[VTI sizing] 40% of dollars but 100% of portfolio risk",
+        "status": "supported",
+        "evidence": "40% = recommendation.securities[0].sizing.weight (0.4); 100% = recommendation.securities[0].sizing.risk_contribution (1)",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Target weights equal the optimizer's proposal",
+        "status": "supported",
+        "evidence": "proposal round 1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Expected return 2.46% and volatility 6.40%",
+        "status": "supported",
+        "evidence": "optimizer: 2.46% / 6.40%",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Scenario loss $58",
+        "status": "supported",
+        "evidence": "risk review (2022): $58",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "Constraint statuses shown to the user equal the checker's",
+        "status": "supported",
+        "evidence": "2/2 met per the constraint checker",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The proposal respects every hard constraint",
+        "status": "supported",
+        "evidence": "deterministic checker passed",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "The fixed educational disclaimer is attached",
+        "status": "supported",
+        "evidence": "disclaimer text is set by code, not by the Advisor",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: sizing panel is for VTI",
+        "status": "supported",
+        "evidence": "sizing.ticker = VTI",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: action 'trim' matches a proposed sell",
+        "status": "supported",
+        "evidence": "sell $348 in taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: account taxable-1 matches the trade",
+        "status": "supported",
+        "evidence": "trade account(s): taxable-1",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      },
+      {
+        "claim": "VTI: recommendation cites a source",
+        "status": "supported",
+        "evidence": "sizing, market_assumptions, optimizer_agent, tax_engine, risk_metrics, sizing, market_assumptions",
+        "source": {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      }
+    ]
   },
   "activity": [
     {
       "agent": "verifier",
       "severity": "info",
-      "title": "Verified 0 claim(s) (placeholder)",
+      "title": "Verified 24/24 claims and checks",
       "detail": "",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "verifier",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Deterministic grounding and consistency checks",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

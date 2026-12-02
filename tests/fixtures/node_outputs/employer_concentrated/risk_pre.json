@@ -1,35 +1,163 @@
 {
   "risk_pre": {
     "stage": "pre",
-    "annual_volatility": 0.1993,
-    "var_95": 0.0183,
-    "cvar_95": 0.0218,
-    "max_drawdown": 0.2053,
-    "beta": 1.0,
-    "sharpe": 0.6,
+    "annual_volatility": 0.3,
+    "var_95": 0.031085,
+    "cvar_95": 0.038982,
+    "max_drawdown": 0.35,
+    "beta": null,
+    "sharpe": null,
     "stress_test": {
       "scenario": "2022",
-      "portfolio_loss": 0.224,
-      "portfolio_loss_dollars": 36064.0,
+      "portfolio_loss": 0.35,
+      "portfolio_loss_dollars": 56350.0,
       "per_ticker_loss": {
-        "AAPL": 0.2692
+        "AAPL": 0.35
       }
     },
     "suitability": {
-      "passed": true,
-      "issues": []
+      "passed": false,
+      "issues": [
+        "Your current portfolio historically fell 35% at its worst; you said you could tolerate about 25%.",
+        "Your current portfolio would have lost 35% in the 2022 decline (2022-01-03 to 2022-10-12); you said you could tolerate about 25%.",
+        "These figures are partly estimated."
+      ]
     },
     "position_caps": {
       "AAPL": 0.1
     },
     "veto": null,
-    "findings": [],
+    "findings": [
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Current portfolio: volatility 30.0%/yr, 1-day VaR 3.1%, 2022 loss 35% ($56,350) (estimated)",
+        "detail": "Historical max drawdown 35%.",
+        "tickers": [
+          "AAPL"
+        ],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "market_inputs",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+            "is_placeholder": true
+          },
+          {
+            "name": "risk_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
+            "is_placeholder": true
+          }
+        ]
+      },
+      {
+        "agent": "risk",
+        "severity": "warning",
+        "title": "Current portfolio suitability: exceeds your drawdown tolerance",
+        "detail": "Your current portfolio historically fell 35% at its worst; you said you could tolerate about 25%. Your current portfolio would have lost 35% in the 2022 decline (2022-01-03 to 2022-10-12); you said you could tolerate about 25%. These figures are partly estimated.",
+        "tickers": [],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "suitability: historical drawdown and 2022 loss vs stated tolerance",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "agent": "risk",
+        "severity": "info",
+        "title": "Some risk figures are estimates",
+        "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for AAPL are asset-class estimates.",
+        "tickers": [],
+        "constraint_ids": [],
+        "sources": [
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "risk_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+            "is_placeholder": true
+          },
+          {
+            "name": "risk_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
+            "is_placeholder": true
+          }
+        ]
+      }
+    ],
     "sources": [
       {
-        "name": "placeholder",
+        "name": "risk_metrics",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
+        "detail": "historical risk metrics and 2022 stress test",
+        "is_placeholder": false
+      },
+      {
+        "name": "market_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+        "is_placeholder": true
+      },
+      {
+        "name": "market_inputs",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+        "is_placeholder": false
+      },
+      {
+        "name": "risk_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+        "is_placeholder": true
+      },
+      {
+        "name": "risk_assumptions",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
         "is_placeholder": true
       }
     ]
@@ -38,11 +166,116 @@
     {
       "agent": "risk",
       "severity": "info",
-      "title": "Pre-optimization risk review (placeholder)",
-      "detail": "",
+      "title": "Current portfolio: volatility 30.0%/yr, 1-day VaR 3.1%, 2022 loss 35% ($56,350) (estimated)",
+      "detail": "Historical max drawdown 35%.",
+      "tickers": [
+        "AAPL"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "risk_metrics",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "historical risk metrics and 2022 stress test",
+          "is_placeholder": false
+        },
+        {
+          "name": "market_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+          "is_placeholder": true
+        },
+        {
+          "name": "market_inputs",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Black-Litterman reference weights: config class split, stock market caps where available",
+          "is_placeholder": false
+        },
+        {
+          "name": "risk_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+          "is_placeholder": true
+        },
+        {
+          "name": "risk_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
+          "is_placeholder": true
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "warning",
+      "title": "Current portfolio suitability: exceeds your drawdown tolerance",
+      "detail": "Your current portfolio historically fell 35% at its worst; you said you could tolerate about 25%. Your current portfolio would have lost 35% in the 2022 decline (2022-01-03 to 2022-10-12); you said you could tolerate about 25%. These figures are partly estimated.",
       "tickers": [],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "risk_metrics",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "suitability: historical drawdown and 2022 loss vs stated tolerance",
+          "is_placeholder": false
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "info",
+      "title": "Some risk figures are estimates",
+      "detail": "volatility, VaR and CVaR from the optimizer's covariance (normal approximation), and max drawdown from asset-class 2022 losses: not enough price history; 2022 losses for AAPL are asset-class estimates.",
+      "tickers": [],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "market_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+          "is_placeholder": true
+        },
+        {
+          "name": "risk_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/risk_assumptions.yaml: drawdown approximated by asset-class 2022 losses",
+          "is_placeholder": true
+        },
+        {
+          "name": "risk_assumptions",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "config/risk_assumptions.yaml: approximate 2022 peak-to-trough loss by asset class",
+          "is_placeholder": true
+        }
+      ]
+    },
+    {
+      "agent": "risk",
+      "severity": "info",
+      "title": "Position caps for the optimizer: AAPL 10.0%",
+      "detail": "Single-stock cap minus what is already owned through funds (look-through).",
+      "tickers": [
+        "AAPL"
+      ],
+      "constraint_ids": [],
+      "sources": [
+        {
+          "name": "exposure",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "look-through position caps",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

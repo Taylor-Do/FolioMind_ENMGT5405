@@ -1,13 +1,14 @@
 {
   "plan": {
-    "goal_summary": "Placeholder plan for Sam (mid-career): I have a house down payment coming up in two years and some big tech winners. Should I rebalance?",
+    "goal_summary": "Review Sam (mid-career)'s portfolio for a 25-year horizon at moderate risk, within the stated limits.",
     "steps": [
-      "Check exposure",
-      "Review risk",
-      "Scout vehicles",
-      "Research stocks",
-      "Optimize",
-      "Explain"
+      "Measure look-through exposure and hidden concentration",
+      "Review current risk and set position caps",
+      "Shortlist low-cost funds for exposure gaps",
+      "Deep-dive individual stocks: MSFT, NVDA",
+      "Optimize from the current portfolio within your limits",
+      "Risk review of the proposal (veto and re-solve if needed)",
+      "Check every constraint, explain, and fact-check the explanation"
     ],
     "tickers_to_research": [
       "MSFT",
@@ -19,11 +20,22 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Plan drafted (placeholder)",
-      "detail": "",
-      "tickers": [],
+      "title": "Plan drafted (rules): 7 steps",
+      "detail": "Review Sam (mid-career)'s portfolio for a 25-year horizon at moderate risk, within the stated limits. Stocks to research: MSFT, NVDA.",
+      "tickers": [
+        "MSFT",
+        "NVDA"
+      ],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

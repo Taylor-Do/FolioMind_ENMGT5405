@@ -18,6 +18,25 @@ def test_tolerance_uses_tightest_hard_limit():
     assert drawdown_constraint_ids(constraints) == ["dd"]
 
 
+def test_limits_added_after_a_risk_veto_are_not_the_users_tolerance():
+    # Regression: the optimizer turns a Risk veto into a hard max_drawdown constraint with source "risk".
+    # Reading it back as the user's tolerance made each round's veto ask for a tighter limit than the last.
+    profile = load_persona("mid_career").profile  # states 20%
+    constraints = [
+        Constraint(id="dd", kind=ConstraintKind.MAX_DRAWDOWN, hard=True, value=0.20, description="Max 20%"),
+        Constraint(
+            id="veto-r1-1",
+            kind=ConstraintKind.MAX_DRAWDOWN,
+            hard=True,
+            value=0.12,
+            description="Risk veto (round 1)",
+            source="risk",
+        ),
+    ]
+    assert drawdown_tolerance(profile, constraints) == pytest.approx(0.20)
+    assert drawdown_constraint_ids(constraints) == ["dd"]
+
+
 def test_persona_constraints():
     persona = load_persona("mid_career")
     assert drawdown_tolerance(persona.profile, persona.constraints) == pytest.approx(0.20)

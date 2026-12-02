@@ -1,63 +1,58 @@
 {
   "recommendation": {
-    "headline": "Placeholder recommendation",
-    "summary": "This is fake scaffold output. Real explanations arrive with the Nov 20 integration merge.",
+    "headline": "Rebalance: buy VTI, VFIFX and reduce AAPL, QQQ",
+    "summary": "Proposed: sell $3,450 of AAPL in taxable-1; buy $1,108 of VFIFX in taxable-1; buy $2,342 of VTI in taxable-1; sell $1,530 of QQQ in roth-1; and 2 more trades. Expected return above cash is 4.4% a year with 15.0% volatility. In a 2022-style decline the portfolio could lose about $2,893 (24.6%). Costs: turnover 84.7%, estimated tax $173. Your emergency fund is $2,700 short of its $19,200 target, so new savings should go there first.",
     "securities": [
       {
-        "ticker": "VXUS",
-        "name": "VXUS",
-        "action": "buy",
+        "ticker": "VTI",
+        "name": "Vanguard Total Stock Market ETF",
+        "action": "add",
         "account_id": "taxable-1",
         "sizing": {
-          "ticker": "VXUS",
-          "dollars": 5928.45,
-          "weight": 0.50412,
-          "months_of_expenses": 1.85,
-          "stress_loss_dollars": 1207.03,
+          "ticker": "VTI",
+          "dollars": 7056.0,
+          "weight": 0.6,
+          "months_of_expenses": 2.21,
+          "stress_loss_dollars": 1764.0,
           "limiting_factor": "optimizer",
           "limiting_constraint_id": null,
-          "explanation": "1.9 months of expenses; could lose about $1,207 in a 2022-style decline; 50% of dollars but 54% of portfolio risk",
-          "current_dollars": 0.0,
-          "trade_dollars": 5928.45,
+          "explanation": "2.2 months of expenses; could lose about $1,764 in a 2022-style decline; 60% of dollars but 63% of portfolio risk",
+          "current_dollars": 3480.0,
+          "trade_dollars": 3576.0,
           "pct_of_investable": null,
           "near_optimal_range": [
-            4762.62,
-            7056.47
+            6283.75,
+            7056.9
           ],
-          "max_allowed_dollars": 1825.71,
+          "max_allowed_dollars": 1406.95,
           "waterfall": [
             {
               "name": "Investable cash",
-              "cap_dollars": 5928.45,
+              "cap_dollars": 7056.0,
               "factor": "investable_cash",
               "constraint_id": null,
               "binding": false
             },
             {
               "name": "Risk budget (25% of portfolio risk)",
-              "cap_dollars": 1825.71,
+              "cap_dollars": 1406.95,
               "factor": "optimizer",
               "constraint_id": null,
               "binding": false
             }
           ],
-          "risk_contribution": 0.5374,
+          "risk_contribution": 0.6347,
           "size_by_confidence": {},
           "funding": [
             {
               "source": "sell:AAPL",
               "account_id": "taxable-1",
-              "dollars": 3450.0
+              "dollars": 2341.78
             },
             {
               "source": "sell:QQQ",
               "account_id": "roth-1",
-              "dollars": 1530.0
-            },
-            {
-              "source": "sell:VFIFX",
-              "account_id": "401k-1",
-              "dollars": 948.45
+              "dollars": 1234.22
             }
           ],
           "staging_plan": [],
@@ -78,70 +73,408 @@
             }
           ]
         },
-        "rationale": "Placeholder rationale",
-        "risk_summary": "",
+        "rationale": "Buy $2,342 of VTI in taxable-1; buy $1,234 of VTI in roth-1. That brings VTI (Vanguard Total Stock Market ETF) to $7,056, 60% of the portfolio.",
+        "risk_summary": "In the 2022 decline VTI fell about 25%. At the target size it could lose about $1,764 in a similar decline.",
         "exposure_notes": "",
         "tax_impact": 0.0,
-        "peers": [],
+        "peers": [
+          "ITOT",
+          "SCHB",
+          "VOO"
+        ],
         "has_equity_report": false,
         "sources": [
           {
-            "name": "placeholder",
+            "name": "sizing",
             "url": null,
             "retrieved_at": null,
-            "detail": "Fake scaffold data",
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
             "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "VFIFX",
+        "name": "Vanguard Target Retirement 2050 Fund",
+        "action": "add",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "VFIFX",
+          "dollars": 4704.0,
+          "weight": 0.4,
+          "months_of_expenses": 1.47,
+          "stress_loss_dollars": 1128.96,
+          "limiting_factor": "optimizer",
+          "limiting_constraint_id": null,
+          "explanation": "1.5 months of expenses; could lose about $1,129 in a 2022-style decline; 40% of dollars but 37% of portfolio risk",
+          "current_dollars": 3300.0,
+          "trade_dollars": 1404.0,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            4079.95,
+            5476.27
+          ],
+          "max_allowed_dollars": 2756.48,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 4704.0,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": false
+            },
+            {
+              "name": "Risk budget (25% of portfolio risk)",
+              "cap_dollars": 2756.48,
+              "factor": "optimizer",
+              "constraint_id": null,
+              "binding": false
+            }
+          ],
+          "risk_contribution": 0.3653,
+          "size_by_confidence": {},
+          "funding": [
+            {
+              "source": "sell:AAPL",
+              "account_id": "taxable-1",
+              "dollars": 1108.22
+            },
+            {
+              "source": "sell:QQQ",
+              "account_id": "roth-1",
+              "dollars": 295.78
+            }
+          ],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Buy $1,108 of VFIFX in taxable-1; buy $296 of VFIFX in roth-1. That brings VFIFX (Vanguard Target Retirement 2050 Fund) to $4,704, 40% of the portfolio.",
+        "risk_summary": "In the 2022 decline VFIFX fell about 24%. At the target size it could lose about $1,129 in a similar decline.",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "VLXVX"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "AAPL",
+        "name": "Apple Inc.",
+        "action": "sell",
+        "account_id": "taxable-1",
+        "sizing": {
+          "ticker": "AAPL",
+          "dollars": 0.0,
+          "weight": 0.0,
+          "months_of_expenses": 0.0,
+          "stress_loss_dollars": 0.0,
+          "limiting_factor": "investable_cash",
+          "limiting_constraint_id": null,
+          "explanation": "0.0 months of expenses; could lose about $0 in a 2022-style decline; 0% of dollars but 0% of portfolio risk; capped at $0 by investable cash",
+          "current_dollars": 3450.0,
+          "trade_dollars": -3450.0,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            0.0,
+            96.89
+          ],
+          "max_allowed_dollars": 0.0,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 0.0,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": true
+            }
+          ],
+          "risk_contribution": 0.0,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $3,450 of AAPL in taxable-1. That sells the whole AAPL position. Estimated tax on the sale: $173. The Equity Analyst's deep dive is under 'Each position'.",
+        "risk_summary": "",
+        "exposure_notes": "Today you hold 31.3% in AAPL, counting what sits inside your funds.",
+        "tax_impact": 173.1,
+        "peers": [
+          "MSFT",
+          "NVDA"
+        ],
+        "has_equity_report": true,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
+          }
+        ]
+      },
+      {
+        "ticker": "QQQ",
+        "name": "Invesco QQQ Trust",
+        "action": "sell",
+        "account_id": "roth-1",
+        "sizing": {
+          "ticker": "QQQ",
+          "dollars": 0.0,
+          "weight": 0.0,
+          "months_of_expenses": 0.0,
+          "stress_loss_dollars": 0.0,
+          "limiting_factor": "investable_cash",
+          "limiting_constraint_id": null,
+          "explanation": "0.0 months of expenses; could lose about $0 in a 2022-style decline; 0% of dollars but 0% of portfolio risk; capped at $0 by investable cash",
+          "current_dollars": 1530.0,
+          "trade_dollars": -1530.0,
+          "pct_of_investable": null,
+          "near_optimal_range": [
+            0.0,
+            60.1
+          ],
+          "max_allowed_dollars": 0.0,
+          "waterfall": [
+            {
+              "name": "Investable cash",
+              "cap_dollars": 0.0,
+              "factor": "investable_cash",
+              "constraint_id": null,
+              "binding": true
+            }
+          ],
+          "risk_contribution": 0.0,
+          "size_by_confidence": {},
+          "funding": [],
+          "staging_plan": [],
+          "sources": [
+            {
+              "name": "sizing",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+              "is_placeholder": false
+            },
+            {
+              "name": "market_assumptions",
+              "url": null,
+              "retrieved_at": null,
+              "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+              "is_placeholder": true
+            }
+          ]
+        },
+        "rationale": "Sell $1,530 of QQQ in roth-1. That sells the whole QQQ position. The sale is in an account where selling costs no tax.",
+        "risk_summary": "",
+        "exposure_notes": "",
+        "tax_impact": 0.0,
+        "peers": [
+          "QQQM"
+        ],
+        "has_equity_report": false,
+        "sources": [
+          {
+            "name": "sizing",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Re-solved optimizer limits, cash-flow engine and risk metrics",
+            "is_placeholder": false
+          },
+          {
+            "name": "market_assumptions",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "config/market_assumptions.yaml: asset-class volatilities and correlations; synthetic quarterly scenarios",
+            "is_placeholder": true
+          },
+          {
+            "name": "optimizer_agent",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+            "is_placeholder": false
+          },
+          {
+            "name": "tax_engine",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "Tax per dollar sold, highest-cost lots first (2026 federal + state)",
+            "is_placeholder": false
+          },
+          {
+            "name": "risk_metrics",
+            "url": null,
+            "retrieved_at": null,
+            "detail": "historical risk metrics and 2022 stress test",
+            "is_placeholder": false
           }
         ]
       }
     ],
     "target_weights": {
-      "VFIFX": 0.2,
-      "VTI": 0.2959,
-      "VXUS": 0.5041
+      "VFIFX": 0.4,
+      "VTI": 0.6
     },
-    "expected_return": 0.047237,
-    "expected_volatility": 0.155257,
-    "stress_loss_dollars": 1659.34,
+    "expected_return": 0.044383,
+    "expected_volatility": 0.150221,
+    "stress_loss_dollars": 2892.96,
     "constraint_statuses": [
       {
         "constraint_id": "ef",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep 6 months of expenses in cash (placeholder check)"
+        "detail": "Keep 6 months of expenses in cash: Liquid cash after trades $16,500 vs required emergency fund $19,200 (already short by $2,700; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "deposit",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Reserve $4,000 for the June 2027 security deposit (placeholder check)"
+        "detail": "Reserve $4,000 for the June 2027 security deposit: Liquid cash after trades $16,500 vs required emergency fund + near-term purchases $23,200 (already short by $6,700; the proposal must not draw it down) [hard]"
       },
       {
         "constraint_id": "dd",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Portfolio should not lose more than 30% in a 2022-style decline (placeholder check)"
+        "detail": "Portfolio should not lose more than 30% in a 2022-style decline: CVaR-95 of assumed quarterly scenarios 14.6% vs limit 30.0% (proxy: the post-trade stress test uses estimated inputs) [hard]"
       },
       {
         "constraint_id": "aapl-cap",
         "met": true,
         "binding": false,
         "relaxed": false,
-        "detail": "Keep employer stock under 10% (look-through) (placeholder check)"
-      },
-      {
-        "constraint_id": "veto-r1-1",
-        "met": true,
-        "binding": false,
-        "relaxed": false,
-        "detail": "Risk veto (round 1): Placeholder veto to exercise the negotiation loop; drawdown limit tightened by 20% (placeholder check)"
+        "detail": "Keep employer stock under 10% (look-through): AAPL look-through weight 4.0% vs cap 10.0% [soft]"
       }
     ],
     "tradeoffs": [
-      "Placeholder trade-off"
+      "Limited by the default single-fund cap.",
+      "Some market inputs are estimates (marked in the sources), so treat figures as illustrative."
     ],
     "benchmark_ticker": null,
     "benchmark_expected_return": null,
@@ -149,11 +482,18 @@
     "disclaimer": "FolioMind is educational decision support, not investment advice. It never places trades; you make the final call.",
     "sources": [
       {
-        "name": "placeholder",
+        "name": "advisor",
         "url": null,
         "retrieved_at": null,
-        "detail": "Fake scaffold data",
-        "is_placeholder": true
+        "detail": "Narrative written from tool outputs; every figure fact-checked",
+        "is_placeholder": false
+      },
+      {
+        "name": "optimizer_agent",
+        "url": null,
+        "retrieved_at": null,
+        "detail": "Black-Litterman + cvxpy; formulation validated against fixed options",
+        "is_placeholder": false
       }
     ]
   },
@@ -161,11 +501,24 @@
     {
       "agent": "advisor",
       "severity": "info",
-      "title": "Recommendation explained (placeholder)",
-      "detail": "",
-      "tickers": [],
+      "title": "Recommendation explained (template)",
+      "detail": "Rebalance: buy VTI, VFIFX and reduce AAPL, QQQ",
+      "tickers": [
+        "VTI",
+        "VFIFX",
+        "AAPL",
+        "QQQ"
+      ],
       "constraint_ids": [],
-      "sources": []
+      "sources": [
+        {
+          "name": "advisor",
+          "url": null,
+          "retrieved_at": null,
+          "detail": "Narrative written from tool outputs; every figure fact-checked",
+          "is_placeholder": false
+        }
+      ]
     }
   ]
 }

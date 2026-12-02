@@ -46,5 +46,9 @@ def offline_mode() -> bool:
 
 
 def placeholder_mode() -> bool:
-    """True: nodes return scaffold data. Real implementations should ignore this once merged."""
-    return _flag("FOLIOMIND_PLACEHOLDER", "1")
+    """True: run without Claude. Agents use their rule-based and template paths even if ANTHROPIC_API_KEY is set.
+
+    Off by default, so Claude is used whenever an API key is configured; with no key the same rule-based paths
+    run. Tests and CI set FOLIOMIND_PLACEHOLDER=1 for deterministic, free runs.
+    """
+    return _flag("FOLIOMIND_PLACEHOLDER", "0")

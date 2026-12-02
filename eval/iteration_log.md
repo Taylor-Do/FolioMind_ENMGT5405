@@ -2,6 +2,8 @@
 
 One entry per evaluation iteration. Owner: Anjana Solipuram (everyone contributes).
 
+Iterations 1a and 1b are the two halves of Iteration 1: the first end-to-end run, then the first harness run.
+
 ## Template
 
 ### Iteration N (YYYY-MM-DD)
@@ -20,7 +22,7 @@ One entry per evaluation iteration. Owner: Anjana Solipuram (everyone contribute
 - **Personas / cases run:** `new_grad`, `mid_career`
 - **Results:** Graph runs end to end; all outputs are placeholder data. No real evaluation yet.
 
-### Iteration 1 (2026-11-18): first full end-to-end run
+### Iteration 1a (2026-11-18): first full end-to-end run
 - **Change tested:** Merge #12 (`feat/taylor-integration`): real Advisor planner and explainer, verifier -> Advisor
   regeneration loop, streaming, on top of every real node (#2 to #11 merged, Risk agent and sanitizer included).
 - **Personas / cases run:** all 6 personas, offline mode (`FOLIOMIND_OFFLINE=1`), no API key (rule-based plan,
@@ -49,7 +51,7 @@ One entry per evaluation iteration. Owner: Anjana Solipuram (everyone contribute
   stress tests replace estimates. Run once with an API key to exercise the Claude plan and narrative live.
 
 
-### Iteration 1 (2026-11-19)
+### Iteration 1b (2026-11-19): dashboard v2 and the evaluation harness
 - **Change tested:** Anjana dashboard v2 on top of integrated main 2da63aa: what-if lab, guardrail/risk panels, constraint editing, evaluation harness and exports.
 - **Personas / cases run:** All six fictional profiles: cash_constrained, employer_concentrated, mid_career, near_retirement, near_term_purchase, new_grad.
 - **Configuration:** FOLIOMIND_OFFLINE=1, FOLIOMIND_PLACEHOLDER=1, FOLIOMIND_AS_OF=2026-11-19. The flags and illustrative source counts are retained in the JSON report.
@@ -92,3 +94,36 @@ One entry per evaluation iteration. Owner: Anjana Solipuram (everyone contribute
 - **Fix / next step:** Anjana: rerun `python -m eval.harness` so `eval/results/` reflects Iteration 2 (the saved
   v2 results still show two blocked personas). Max and Anastasia: review the 2022-replay constraint in
   `app/agents/optimizer.py` (`stress_losses`, `STRESS_SUFFIX`). Tests: 748 passed, 6 skipped.
+
+
+### Iteration 3 (2026-12-01): the Risk agent's own limits no longer shrink the user's tolerance
+- **Change tested:** PR #18 (Max, found in rehearsal on 2026-11-23). The suitability check and the harness read
+  every hard max-drawdown constraint as the user's tolerance, including the tighter limits the optimizer adds after
+  a Risk veto (`source="risk"`). Each veto then asked for a limit below the one it had just created, so the
+  tolerance shrank every negotiation round. This is where Iteration 1's 4% and 6% tolerances came from. The fix
+  counts only the user's own limits (`app/engines/suitability.py`, `eval/harness.py`); two regression tests fail
+  without it and pass with it.
+- **Personas / cases run:** all six fictional profiles, with baselines.
+- **Configuration:** `FOLIOMIND_OFFLINE=1`, `FOLIOMIND_PLACEHOLDER=1` (no Claude: rule-based plans, template
+  narratives), `FOLIOMIND_AS_OF=2026-12-01`. Command:
+  `python -m eval.harness --output eval/results/latest.json`.
+
+| Persona | Final approval | Negotiation rounds | 2022 loss (after) | User's loss limit | Verifier checks supported | Turnover | Est. tax |
+|---|---|---|---|---|---|---|---|
+| cash_constrained | auto approved | 1 | 10.0% | 10% | 24/24 | 60% | $12 |
+| employer_concentrated | auto approved | 1 | 17.3% | 25% | 117/117 | 147% | $12,740 |
+| mid_career | auto approved | 1 | 19.9% | 20% | 53/53 | 25% | $1,948 |
+| near_retirement | auto approved | 1 | 11.9% | 12% | 81/81 | 86% | $0 |
+| near_term_purchase | auto approved | 1 | 15.0% | 15% | 23/23 | 2% | $0 |
+| new_grad | auto approved | 1 | 17.9% | 30% | 106/106 | 124% | $173 |
+
+- **Results:** 6/6 graph runs completed with no errors; 0 blocked; 6/6 within the user's loss limit; constraint and
+  verifier pass rates 6/6. The harness's tolerance column now shows each profile's own limit (10% to 30%), not the
+  shrunken 4% and 6% seen in `eval/results/dashboard_v2.json` (Iteration 1b, kept for comparison). Figures differ
+  from Iteration 2 because the code since then also includes dashboard v3 and the recorded daily scan.
+- **Failures found / limits:** (1) This run, like every run above, is without Claude, so the verifier result
+  checks template narratives, not model output. (2) Offline market inputs are still illustrative estimates (no
+  recorded price history). (3) Turnover is above 100% for `employer_concentrated` and `new_grad` (large one-time
+  moves out of concentrated or unsuitable holdings); neither profile sets a turnover limit.
+- **Fix / next step:** run the harness once with Claude (`FOLIOMIND_PLACEHOLDER=0`, API key set) and record which
+  agents used the model and which fell back to rules. Tests: 793 passed, 6 skipped; ruff clean.

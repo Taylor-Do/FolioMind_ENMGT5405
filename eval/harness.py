@@ -2,7 +2,7 @@
 
 Usage: python -m eval.harness --output eval/results/latest.json
 Offline/placeholder flags are explicit in the report; failed cases remain in the denominator.
-No token usage or dollar cost is invented when the graph does not expose it.
+Claude calls and tokens per agent come from app.llm's usage tracker; dollar cost is not invented.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from time import perf_counter
 
 from app.config import offline_mode, placeholder_mode
 from app.fixtures import list_personas, load_persona
+from app.llm import reset_usage, usage_snapshot
 from app.schemas import FolioState
 
 
@@ -66,9 +67,41 @@ def score(state: FolioState) -> dict:
         "final_approval": final.status if final else None,
         "approval_note": final.note if final else None,
         "placeholder_sources": sum(s.is_placeholder for s in sources),
-        "token_usage": None,
+        "token_usage": None,  # filled by evaluate() from app.llm's usage tracker
         "llm_cost_usd": None,
+        "llm_modes": llm_modes(state),
     }
+
+
+# Activity titles that say whether an agent's output came from Claude or from its rule-based fallback.
+_MODE_MARKERS = {
+    "advisor_plan": ("Plan drafted (Claude)", "Plan drafted (rules)"),
+    "advisor_explain": ("Recommendation explained (Claude)", "Recommendation explained (template"),
+    "optimizer_setup": ("Claude, validated", "rules on the profile"),
+}
+
+
+def llm_modes(state: FolioState) -> dict:
+    """For each step with a Claude path: "claude", "rules", or None if the step left no marker.
+
+    advisor_explain reports the final attempt (the last explanation the verifier saw). Equity Analyst text that
+    contained figures not in the evidence and was replaced is counted separately.
+    """
+    modes: dict = {}
+    for step, (claude, rules) in _MODE_MARKERS.items():
+        found = None
+        for finding in state.activity:
+            text = f"{finding.title} {finding.detail}"
+            if claude in text:
+                found = "claude"
+            elif rules in text:
+                found = "rules"
+        modes[step] = found
+    modes["explain_attempts"] = sum(f.title.startswith("Recommendation explained") for f in state.activity)
+    modes["equity_text_replaced"] = sum(
+        "model text with numbers not in the evidence was replaced" in f.title for f in state.activity
+    )
+    return modes
 
 
 def evaluate(
@@ -91,8 +124,11 @@ def evaluate(
         started = perf_counter()
         case = {"persona": persona_id, "status": "error", "metrics": None, "baselines": []}
         try:
+            reset_usage()
             state = runner(load_persona(persona_id))
             case.update(status="ok", metrics=score(state))
+            usage = usage_snapshot()
+            case["metrics"]["token_usage"] = usage or None
             case["graph_latency_seconds"] = perf_counter() - started
             if include_baselines:
                 try:
@@ -131,7 +167,8 @@ def evaluate(
         "limitations": [
             "Expected returns and scenario losses are model estimates, not realized investment performance.",
             "Baseline quarterly CVaR and historical stress loss measure different risks; do not equate them.",
-            "Token usage and LLM cost are unavailable from the current graph interface.",
+            "Token usage counts the graph run only (Claude calls made through app.llm), not the baselines; "
+            "dollar cost is not computed. With placeholder mode on, no Claude calls are made.",
             "Single-agent ablation is unavailable; rule-based and view ablations use the team's baseline module.",
             "No walk-forward backtest is claimed by this harness.",
         ],

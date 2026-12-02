@@ -18,7 +18,7 @@ Feature-complete for the final presentation (Dec 4, 2026). The 14-step graph run
 streaming activity, two human approvals, a Risk veto loop and a verifier rewrite loop. The dashboard
 (v3) has the profile form, an interactive report, a what-if lab, the evaluation tab, PDF reports and
 the Ask FolioMind chat. The daily market scan and the MCP server are live. Tests: 793 passed,
-6 skipped; ruff clean. Latest evaluation: [Iteration 3](eval/iteration_log.md).
+6 skipped; ruff clean. Latest evaluation: [Iteration 4](eval/iteration_log.md), the first run with Claude on.
 
 ## Quick start
 
@@ -72,7 +72,8 @@ python -m eval.harness --output eval/results/latest.json
 
 The harness writes JSON and CSV, keeps failed cases in pass-rate denominators and
 reports blocked recommendations separately. The latest recorded results are
-[`eval/results/latest.json`](eval/results/latest.json) (Iteration 3, Dec 1, offline, without Claude);
+[`eval/results/latest_claude.json`](eval/results/latest_claude.json) (Iteration 4, Dec 1, with Claude, offline
+data) and [`eval/results/latest.json`](eval/results/latest.json) (Iteration 3, the same run without Claude);
 [`dashboard_v2.json`](eval/results/dashboard_v2.json) is Iteration 1b, kept for comparison. Every
 iteration, what changed and what it fixed is in [eval/iteration_log.md](eval/iteration_log.md).
 

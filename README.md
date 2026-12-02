@@ -30,6 +30,28 @@ pytest                        # all green on a fresh clone (tests force offline,
 streamlit run ui/app.py       # pick a persona, press "Run FolioMind"
 ```
 
+## Run with Docker (for grading)
+
+Requires only Docker. No API keys or network are needed: the image runs in offline replay mode by default.
+
+```bash
+docker compose up --build            # then open http://localhost:8501
+# or, without compose:
+docker build -t foliomind .
+docker run --rm -p 8501:8501 foliomind
+```
+
+Other commands in the same image:
+
+```bash
+docker run --rm foliomind pytest                    # test suite
+docker run --rm foliomind python -m eval.baselines  # evaluation baselines
+docker run --rm foliomind python -m app.data.demo_mode  # data-layer replay demo
+```
+
+To use live data or Claude, copy `.env.example` to `.env`, add your keys and set the `FOLIOMIND_*`
+flags. `docker compose` reads `.env` automatically; with plain `docker run`, add `--env-file .env`.
+The `.env` file is never copied into the image.
 ### Run modes
 
 Two flags in `.env` decide what a run uses:

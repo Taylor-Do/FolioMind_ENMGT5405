@@ -88,7 +88,12 @@ def emergency_fund_months(state: FolioState) -> float:
 
 
 def analyze_cashflow(state: FolioState, as_of: date | None = None) -> CashFlowDetail:
-    as_of = as_of or date.today()
+    if as_of is None:
+        # The shared analysis date: FOLIOMIND_AS_OF if set, else today. Months to each planned purchase depend on it,
+        # so it must match the date the rest of the review (market data, goal checks) uses.
+        from app.tools.market_inputs import as_of_date  # imported here: market_inputs loads pandas and data clients
+
+        as_of = as_of_date()
     horizon, refill_months = _settings()
     p = state.profile
 

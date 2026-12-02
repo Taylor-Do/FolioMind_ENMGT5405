@@ -127,3 +127,41 @@ Iterations 1a and 1b are the two halves of Iteration 1: the first end-to-end run
   moves out of concentrated or unsuitable holdings); neither profile sets a turnover limit.
 - **Fix / next step:** run the harness once with Claude (`FOLIOMIND_PLACEHOLDER=0`, API key set) and record which
   agents used the model and which fell back to rules. Tests: 793 passed, 6 skipped; ruff clean.
+
+
+### Iteration 4 (2026-12-01): first evaluation with Claude on
+- **Change tested:** the same code as Iteration 3, with Claude switched on (`FOLIOMIND_PLACEHOLDER=0`, API key set).
+  New in the harness: `app/llm.py` counts each agent's Claude calls, errors and tokens, and each case records
+  whether the Advisor's plan and explanation and the Optimizer's setup came from Claude or from rules
+  (`llm_modes`), how many explanation attempts the verifier needed, and how often Equity Analyst text was replaced
+  for citing figures not in its evidence.
+- **Personas / cases run:** all six fictional profiles, with baselines. One run per profile.
+- **Configuration:** `FOLIOMIND_OFFLINE=1` (the same recorded data as Iteration 3), `FOLIOMIND_PLACEHOLDER=0`,
+  `FOLIOMIND_AS_OF=2026-12-01`, models from `config/models.yaml` (claude-sonnet-5-5). Command:
+  `python -m eval.harness --output eval/results/latest_claude.json`.
+
+| Persona | Final approval | Rounds | 2022 loss / limit | Verifier checks supported | Explanation attempts | Claude calls (errors) | Tokens in / out | Time (no Claude) |
+|---|---|---|---|---|---|---|---|---|
+| cash_constrained | auto approved | 1 | 10.0% / 10% | 24/24 | 1 | 6 (0) | 9,577 / 3,419 | 32s (3s) |
+| employer_concentrated | auto approved | 1 | 17.1% / 25% | 125/125 | 1 | 8 (0) | 17,485 / 4,372 | 37s (4s) |
+| mid_career | auto approved | 1 | 19.9% / 20% | 53/53 | 1 | 4 (0) | 6,419 / 1,690 | 19s (4s) |
+| near_retirement | auto approved | 1 | 10.0% / 12% | 77/77 | 1 | 4 (0) | 6,214 / 2,379 | 22s (4s) |
+| near_term_purchase | auto approved | 1 | 15.0% / 15% | 23/23 | 1 | 6 (0) | 10,120 / 2,711 | 24s (1s) |
+| new_grad | auto approved | 1 | 17.7% / 30% | 88/88 | 1 | 6 (0) | 14,780 / 3,607 | 36s (11s) |
+
+- **Results:** 6/6 completed, 0 blocked, 6/6 within the user's loss limit, constraint and verifier pass rates 6/6.
+  Every step with a Claude path used Claude (plan, explanation and optimizer setup on all six; Vehicle Scout on the
+  three profiles with fund gaps; Equity Analyst on the two with individual stocks), with 0 API errors and no
+  fallbacks. The verifier accepted every Claude explanation on the first attempt: 390 figure checks, all traced to a
+  source, no rewrites needed. No Equity Analyst text was replaced. Totals: 34 Claude calls, 64,595 input and 18,178
+  output tokens for six reviews (about 14,000 tokens per review); about 28 seconds per review versus 4 seconds without
+  Claude.
+- **Claude changes some decisions, within the guardrails.** Where Claude chose the optimizer's objective and risk
+  setting, three profiles got a different portfolio than the rule-based setup in Iteration 3: `near_retirement`
+  became more cautious (2022 loss 10.0% instead of 11.9%, turnover 90.5% instead of 85.6%), `new_grad` traded less
+  (turnover 110% instead of 124%, estimated tax $153 instead of $173), and `employer_concentrated` traded slightly less
+  (141% instead of 147%). Same constraints, same verifier result. The other three were identical.
+- **Limits:** one run per profile, so run-to-run variation in Claude's choices is not measured; offline market inputs
+  are still estimates; dollar cost is not computed (token counts are recorded); the narrative's readability was not
+  rated by people, only checked for supported figures.
+- **Fix / next step:** repeat runs to measure variation; a small user test of the explanations.

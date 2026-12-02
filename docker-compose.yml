@@ -1,0 +1,11 @@
+# docker compose up --build   -> http://localhost:8501
+# Optional: create .env from .env.example to add API keys or change FOLIOMIND_* flags.
+services:
+  foliomind:
+    build: .
+    image: foliomind
+    ports:
+      - "127.0.0.1:8501:8501"
+    env_file:
+      - path: .env
+        required: false

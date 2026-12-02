@@ -1,0 +1,21 @@
+# Keep secrets, local environments and caches out of the image
+.env
+.env.*
+!.env.example
+.git
+.github
+.venv
+venv
+.cache
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ruff_cache
+.mypy_cache
+data/cache/*
+!data/cache/.gitkeep
+.vscode
+.idea
+*.pdf
+Dockerfile
+docker-compose.yml

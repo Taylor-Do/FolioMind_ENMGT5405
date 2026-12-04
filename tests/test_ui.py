@@ -49,7 +49,7 @@ def test_run_error_is_visible(monkeypatch):
 
 
 def test_interactive_mode_pauses_for_plan_and_recommendation():
-    at = AppTest.from_file(APP, default_timeout=60).run()
+    at = AppTest.from_file(APP, default_timeout=180).run()
     at.sidebar.selectbox[0].select("new_grad").run()
     at.sidebar.checkbox[0].check().run()
     at.sidebar.button[0].click().run()

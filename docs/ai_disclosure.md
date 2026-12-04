@@ -3,7 +3,7 @@
 Required for the report and individual reflections. Add an entry whenever you use an AI tool for
 code, text or design, and whenever you fix a failure it caused.
 
-## Summary (fill in before submission)
+## Summary
 
 <!-- Which AI tools the team used, for what, and how outputs were checked. -->
 

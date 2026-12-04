@@ -18,6 +18,21 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
+# Tectonic (LaTeX engine) so the dashboard can offer the PDF reports, not just the .tex.
+# Static build for the image's architecture (amd64 or arm64, e.g. Apple Silicon).
+ARG TECTONIC_VERSION=0.17.0
+ARG TARGETARCH
+RUN case "${TARGETARCH:-amd64}" in \
+        amd64) triple=x86_64-unknown-linux-musl ;; \
+        arm64) triple=aarch64-unknown-linux-musl ;; \
+        *) echo "unsupported architecture: $TARGETARCH" && exit 1 ;; \
+    esac \
+    && python -c "import sys, urllib.request; urllib.request.urlretrieve(sys.argv[1], '/tmp/tectonic.tar.gz')" \
+        "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/tectonic-${TECTONIC_VERSION}-${triple}.tar.gz" \
+    && tar -xzf /tmp/tectonic.tar.gz -C /usr/local/bin tectonic \
+    && rm /tmp/tectonic.tar.gz \
+    && tectonic --version
+
 # Dependencies first so code edits don't invalidate the pip layer.
 COPY requirements.txt .
 RUN pip install -r requirements.txt
@@ -29,6 +44,10 @@ RUN useradd --create-home --uid 1000 folio \
     && mkdir -p /app/data/cache \
     && chown -R folio:folio /app
 USER folio
+
+# Compile both reports once at build time so Tectonic's LaTeX packages are cached in the image
+# and PDFs work at run time without network access.
+RUN python -m pytest -q -p no:cacheprovider tests/test_latex.py
 
 EXPOSE 8501
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
